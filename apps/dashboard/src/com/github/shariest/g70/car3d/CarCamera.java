@@ -16,6 +16,8 @@ public final class CarCamera {
         { 3.20f,9.1f,-4.7f, 0,.42f,.28f,43,    5.35f,6.25f,2.6f, 0,.45f,.14f,41 }
     };
     public final float[] pose = new float[7];
+    /** Metres the front wheel shot moves forward: the rails were set on the Veloster N mesh, the G70's front axle is ahead of it. */
+    public float wheelAhead;
     public int shot = -1;
     private long start, last;
     private float lean;
@@ -39,6 +41,7 @@ public final class CarCamera {
         t = t * t * (3f - 2f * t);
         float[] rail = RAILS[shot];
         for (int i = 0; i < pose.length; i++) pose[i] = rail[i] + (rail[i + 7] - rail[i]) * t;
+        if (shot == WHEEL) { pose[2] += wheelAhead; pose[5] += wheelAhead; }
         // Small, damped lateral drift in bends, bounded separately for the cabin and exterior.
         if (shot == DRIVER) { pose[0] += .022f * lean; pose[3] -= .065f * lean; }
         else if (shot != WHEEL) { pose[0] += .22f * lean; pose[3] -= .1f * lean; }

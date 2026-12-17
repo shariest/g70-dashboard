@@ -22,15 +22,19 @@ public final class CarState {
     /** Test buttons (bit mask). */
     public static final int TEST_LEFT = 1, TEST_RIGHT = 2, TEST_HAZARD = 4, TEST_TAIL = 8, TEST_HEAD = 16, TEST_STOP = 32,
         TEST_REVERSE = 64, TEST_STEER = 128,
-        TEST_DOOR_L = 256, TEST_DOOR_RF = 512, TEST_DOOR_RR = 1024, TEST_BONNET = 2048, TEST_HATCH = 4096, TEST_MIRRORS = 8192;
+        TEST_DOOR_L = 256, TEST_DOOR_RF = 512, TEST_DOOR_RR = 1024, TEST_BONNET = 2048, TEST_HATCH = 4096, TEST_MIRRORS = 8192,
+        TEST_DOOR_LR = 16384, TEST_WINDOWS = 32768;
     /** Hinged parts (CarModel.DOOR_L .. MIRROR_R) and how each opens: the axis through its hinge point (right-handed, the
      *  model's axes: +X the car's left, +Y up, +Z forward) and how far, degrees. Doors swing out about a vertical axis at
-     *  their front edge, the bonnet lifts at its rear edge, the hatch at the roof, the mirrors fold back against the doors. */
-    public static final int OPENINGS = 7;
-    public static final float[][] HINGE_AXIS = {{0, -1, 0}, {0, 1, 0}, {0, 1, 0}, {-1, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, -1, 0}};
-    public static final float[] HINGE_DEG = {62, 62, 60, 52, 72, 68, 68};
+     *  their front edge, the bonnet lifts at its rear edge, the hatch at the roof, the mirrors fold back against the doors.
+     *  The tables are indexed by hinge number: row ENGINE (the bay, which never swings) repeats the bonnet's and stays
+     *  shut; the last row is the G70's rear left door, the mirror image of the rear right one. */
+    public static final int OPENINGS = CarModel.HINGES;
+    public static final float[][] HINGE_AXIS = {{0, -1, 0}, {0, 1, 0}, {0, 1, 0}, {-1, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, -1, 0},
+        {-1, 0, 0}, {0, -1, 0}};
+    public static final float[] HINGE_DEG = {62, 62, 60, 52, 72, 68, 68, 52, 60};
     /** The part each hinged part is mounted on (-1: the body): the mirrors sit on the front doors and swing with them. */
-    public static final int[] HINGE_PARENT = {-1, -1, -1, -1, -1, CarModel.DOOR_L, CarModel.DOOR_RF};
+    public static final int[] HINGE_PARENT = {-1, -1, -1, -1, -1, CarModel.DOOR_L, CarModel.DOOR_RF, -1, -1};
     /** Seconds a door / bonnet / hatch takes to open or close; the mirrors fold a little faster. */
     public static final float OPEN_S = 0.9f, FOLD_S = 0.6f;
     /** Steering wheel degrees per road-wheel degree (approximate rack ratio; unverified for the N). */
@@ -62,6 +66,22 @@ public final class CarState {
     /** How far each hinged part is open, 0 (shut) .. 1, moving at a steady pace (the renderer eases it). */
     public final float[] open = new float[OPENINGS];
     private final boolean[] openTarget = new boolean[OPENINGS];
+    /** What the car itself reports, set before update(): bit h of opened = hinged part h is open, bit h of windows = door
+     *  h's window is down. CarView fills them on a Genesis G70 once a bit is mapped (Telemetry.G70_BODY); else 0. */
+    public int opened, windows;
+    /** The doors whose glass is not drawn this frame (bit per door hinge): windows plus the 창문 test button. */
+    public int windowsDown;
+    private static final int[] BODY_HINGE = {CarModel.DOOR_L, CarModel.DOOR_RF, CarModel.DOOR_LR, CarModel.DOOR_RR, CarModel.HATCH, CarModel.BONNET,
+        CarModel.DOOR_L, CarModel.DOOR_RF, CarModel.DOOR_LR, CarModel.DOOR_RR};
+    /** Sets opened and windows from the car's report, a bit per part in the guided capture's order (Telemetry.BODY_*):
+     *  front left, front right, rear left, rear right door, boot, bonnet, then the four windows in the door order. */
+    public void body(int parts) {
+        opened = windows = 0;
+        for (int p = 0; p < BODY_HINGE.length; p++) if ((parts >> p & 1) != 0) {
+            if (p < 6) opened |= 1 << BODY_HINGE[p]; else windows |= 1 << BODY_HINGE[p];
+        }
+    }
+    private static final int DOOR_BITS = 1 << CarModel.DOOR_L | 1 << CarModel.DOOR_RF | 1 << CarModel.DOOR_RR | 1 << CarModel.DOOR_LR;
     /** Shown values. */
     public boolean live, left, right, leftActive, rightActive, hazard, tail, head, stop, reverse;
     /** Steering wheel degrees (positive = right) and km/h; NaN when unknown. */
@@ -148,11 +168,13 @@ public final class CarState {
         openTarget[CarModel.DOOR_L] = (tests & TEST_DOOR_L) != 0;
         openTarget[CarModel.DOOR_RF] = (tests & TEST_DOOR_RF) != 0;
         openTarget[CarModel.DOOR_RR] = (tests & TEST_DOOR_RR) != 0;
+        openTarget[CarModel.DOOR_LR] = (tests & TEST_DOOR_LR) != 0;
         openTarget[CarModel.BONNET] = (tests & TEST_BONNET) != 0;
         openTarget[CarModel.HATCH] = (tests & TEST_HATCH) != 0;
         openTarget[CarModel.MIRROR_L] = openTarget[CarModel.MIRROR_R] = (tests & TEST_MIRRORS) != 0;
+        windowsDown = (windows | ((tests & TEST_WINDOWS) != 0 ? DOOR_BITS : 0)) & DOOR_BITS;
         for (int h = 0; h < OPENINGS; h++) {
-            float step = dt / (h >= CarModel.MIRROR_L ? FOLD_S : OPEN_S), to = openTarget[h] ? 1f : 0f;
+            float step = dt / (h == CarModel.MIRROR_L || h == CarModel.MIRROR_R ? FOLD_S : OPEN_S), to = openTarget[h] || (opened >> h & 1) != 0 ? 1f : 0f;
             open[h] = dt <= 0 ? to : open[h] < to ? Math.min(to, open[h] + step) : Math.max(to, open[h] - step);
         }
     }

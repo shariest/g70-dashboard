@@ -134,7 +134,8 @@ public class Car3DTest {
         }
         for (int k = 0; k < 4; k++) check(wheels[k] == 1 && callipers[k] == 1, "every corner has a wheel and a calliper: " + k);
         check(lamp && glass, "lamp and glass parts present");
-        for (int h = 0; h < CarModel.HINGES; h++) check(hinged[h] > 0, "hinged part present: " + h);
+        for (int h = 0; h <= CarModel.ENGINE; h++) check(hinged[h] > 0, "hinged part present: " + h);
+        check(hinged[CarModel.DOOR_LR] == 0, "the Veloster N has no rear left door (the G70 mesh does: Car3DG70Test)");
         int plates = 0;
         for (CarModel.Chunk c : m.chunks) if (c.program == CarModel.PLATE) {
             check(c.motion == CarModel.FIXED, "number plates are fixed (the rear one is on the bumper, not the hatch)");

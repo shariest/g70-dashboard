@@ -17,6 +17,10 @@ import android.widget.FrameLayout;
 import com.github.shariest.g70.i18n.UiText;
 import com.github.shariest.g70.neondrive.CarPaint;
 import com.github.shariest.g70.neondrive.DriveSignals;
+import com.github.shariest.g70.vehicle.G70Silhouette;
+import com.github.shariest.g70.vehicle.TpmsCar;
+import com.github.shariest.g70.vehicle.VehicleDash;
+import com.github.shariest.g70.vehicle.VehicleProfile;
 import java.io.InputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -27,6 +31,9 @@ import javax.microedition.khronos.opengles.GL10;
  * 내 차: the 3D Veloster N over the whole screen, lamps / steering / wheels following the car (CarState), with a
  * HUD on top - back, view presets, factory colour, live readout and test buttons that light lamps by hand.
  * Drag to turn the car around, two fingers to zoom, tap to show / hide the test buttons.
+ * A Genesis G70 head unit shows the fork's own G70 model instead (assets/car3d/g70.bin, scripts/car3d_g70.py): four
+ * doors and a boot lid, the G70's six paints. Its doors and lamps move by the test buttons only: no G70 signal for
+ * them is decoded yet.
  */
 final class CarView extends FrameLayout implements Runnable {
     static final String PREFS = "car3d";
@@ -37,11 +44,25 @@ final class CarView extends FrameLayout implements Runnable {
     private static final int[] CHIP_TESTS = {CarState.TEST_LEFT, CarState.TEST_HAZARD, CarState.TEST_TAIL, CarState.TEST_HEAD,
         CarState.TEST_STOP, CarState.TEST_REVERSE, CarState.TEST_STEER, CarState.TEST_RIGHT};
     private static final String[] CHIP_NAMES = {"좌", "비상", "미등", "전조등", "브레이크", "후진", "핸들", "우"};
-    /** Second row: open / shut each hinged part by hand (no car signal for them yet). */
-    private static final int[] OPEN_TESTS = {CarState.TEST_DOOR_L, CarState.TEST_DOOR_RF, CarState.TEST_DOOR_RR, CarState.TEST_BONNET,
-        CarState.TEST_HATCH, CarState.TEST_MIRRORS};
-    private static final int[] OPEN_PART = {CarModel.DOOR_L, CarModel.DOOR_RF, CarModel.DOOR_RR, CarModel.BONNET, CarModel.HATCH, CarModel.MIRROR_L};
-    private static final String[] OPEN_NAMES = {"운전석 문", "조수석 문", "뒷문", "후드", "트렁크", "미러 접기"};
+    private static final boolean G70 = VehicleProfile.active == VehicleProfile.G70;
+    /** Second row: open / shut each hinged part by hand (no car signal for them yet). The G70 has a rear door on each side. */
+    private static final int[] OPEN_TESTS = G70
+        ? new int[] {CarState.TEST_DOOR_L, CarState.TEST_DOOR_RF, CarState.TEST_DOOR_LR, CarState.TEST_DOOR_RR, CarState.TEST_BONNET,
+            CarState.TEST_HATCH, CarState.TEST_WINDOWS, CarState.TEST_MIRRORS}
+        : new int[] {CarState.TEST_DOOR_L, CarState.TEST_DOOR_RF, CarState.TEST_DOOR_RR, CarState.TEST_BONNET, CarState.TEST_HATCH, CarState.TEST_MIRRORS};
+    private static final int[] OPEN_PART = G70
+        ? new int[] {CarModel.DOOR_L, CarModel.DOOR_RF, CarModel.DOOR_LR, CarModel.DOOR_RR, CarModel.BONNET, CarModel.HATCH, -1, CarModel.MIRROR_L}   // -1: the windows, no hinge
+        : new int[] {CarModel.DOOR_L, CarModel.DOOR_RF, CarModel.DOOR_RR, CarModel.BONNET, CarModel.HATCH, CarModel.MIRROR_L};
+    private static final String[] OPEN_NAMES = G70
+        ? new String[] {"운전석 문", "조수석 문", "왼쪽 뒷문", "오른쪽 뒷문", "후드", "트렁크", "창문", "미러 접기"}
+        : new String[] {"운전석 문", "조수석 문", "뒷문", "후드", "트렁크", "미러 접기"};
+    /** The colour list: the Veloster N's factory colours, or the G70's (the choice the dashboard's other G70 drawings use). */
+    private static int paints() { return G70 ? G70Silhouette.PAINTS : CarPaint.COUNT; }
+    private static int paintColor(int i) { return G70 ? G70Silhouette.body(i) : CarPaint.RGB[i]; }
+    private static String paintName(int i) {
+        boolean ko = "ko".equals(UiText.language());
+        return G70 ? (ko ? G70Silhouette.NAME_KO : G70Silhouette.NAME_EN)[i] : (ko ? CarPaint.NAME_KO : CarPaint.NAME_EN)[i];
+    }
 
     private final DriveSignals signals;
     private final DriveSignals.Snapshot snap = new DriveSignals.Snapshot();
@@ -88,7 +109,8 @@ final class CarView extends FrameLayout implements Runnable {
         prefs = context.getSharedPreferences(PREFS, 0);
         auto = prefs.getBoolean("automatic_camera", false);
         yaw = prefs.getFloat("yaw", DEFAULT_YAW); pitch = prefs.getFloat("pitch", DEFAULT_PITCH); dist = prefs.getFloat("dist", DEFAULT_DIST);
-        paint = Math.max(0, Math.min(CarPaint.COUNT - 1, prefs.getInt("paint", 0)));
+        paint = G70 ? TpmsCar.paint() : Math.max(0, Math.min(CarPaint.COUNT - 1, prefs.getInt("paint", 0)));
+        if (G70) tour.wheelAhead = 0.26f;   // front axle at z 1.51 m on the G70 mesh, 1.25 m on the Veloster N's
         applyPaint();
         applyPlate();
         scene = CarScene.valid(prefs.getInt("scene", CarScene.STUDIO));
@@ -151,23 +173,27 @@ final class CarView extends FrameLayout implements Runnable {
             .setNegativeButton(UiText.t("취소"), null).show();
     }
 
-    /** Shooting Star (T5R) is the matte factory colour. */
-    private void applyPaint() { renderer.setPaint(paint == 0 ? 0 : CarPaint.RGB[paint], "T5R".equals(CarPaint.CODE[paint])); }
+    /** Shooting Star (T5R) is the matte factory colour. The G70 mesh is always repainted: its own colour is paint 0. */
+    private void applyPaint() {
+        if (G70) renderer.setPaint(G70Silhouette.body(paint), false);
+        else renderer.setPaint(paint == 0 ? 0 : CarPaint.RGB[paint], "T5R".equals(CarPaint.CODE[paint]));
+    }
 
     /** Reads the mesh and lamp atlas off the UI thread. */
     private void load(final Context app) {
         Thread t = new Thread(new Runnable() { public void run() {
             try {
-                InputStream in = app.getAssets().open("car3d/veloster_n.bin");
+                InputStream in = app.getAssets().open(G70 ? "car3d/g70.bin" : "car3d/veloster_n.bin");
                 CarModel m;
                 try { m = CarModel.read(in); } finally { in.close(); }
-                try {
+                if (!G70) try {   // the G70 mesh is a quarter of the size: drawn whole while moving too
                     InputStream motion = app.getAssets().open("car3d/motion.idx");
                     try { m.readMotion(motion); } finally { motion.close(); }
                 } catch (java.io.IOException e) {
                     android.util.Log.w("Car3D", "Using detailed model only", e);
                 }
-                Bitmap base = bitmap(app, "car3d/lamp_base.png"), glow = bitmap(app, "car3d/lamp_glow.png");
+                String lamp = G70 ? "car3d/g70_lamp_" : "car3d/lamp_";
+                Bitmap base = bitmap(app, lamp + "base.png"), glow = bitmap(app, lamp + "glow.png");
                 renderer.setModel(m, base, glow);
                 meshPrepared = true;
                 android.util.Log.i("Car3D", "mesh " + m.chunks.length + " chunks, " + m.triangles + " triangles");
@@ -251,7 +277,9 @@ final class CarView extends FrameLayout implements Runnable {
         running = false; removeCallbacks(this);
         gl.onPause();
         frameGate.paused();
-        prefs.edit().putFloat("yaw", yaw).putFloat("pitch", pitch).putFloat("dist", dist).putInt("paint", paint).apply();
+        SharedPreferences.Editor e = prefs.edit().putFloat("yaw", yaw).putFloat("pitch", pitch).putFloat("dist", dist);
+        if (!G70) e.putInt("paint", paint);   // the G70's paint is saved with the dashboard's own (VehicleDash.saveCarPaint)
+        e.apply();
     }
 
     @Override protected void onDetachedFromWindow() {
@@ -275,6 +303,7 @@ final class CarView extends FrameLayout implements Runnable {
         if (Float.isNaN(snap.steerDeg)) snap.steerDeg = readings[3];
         snap.speedKmh = speed;
         snap.live |= !Float.isNaN(speed) || !Float.isNaN(snap.steerDeg);
+        if (G70) state.body(VehicleDash.carBody(now));   // what the car reports open: nothing until Telemetry.G70_BODY has rows
         state.update(snap.live ? snap : null, readings[0], readings[1], tests, now);
         int previous = tour.shot;
         boolean tracking = tour.update(auto && frameGate.ready() && !chipsShown && !snap.parkBrake && snap.gear != DriveSignals.GEAR_R, speed, readings[1], now);
@@ -316,6 +345,7 @@ final class CarView extends FrameLayout implements Runnable {
     }
     private long lastHud;
     private float lastPitch, lastRollBody;
+    private int lastWindows;
     /** A lamp or an opening changed: the HUD's test chips show them. */
     private boolean hudDirty;
 
@@ -326,6 +356,7 @@ final class CarView extends FrameLayout implements Runnable {
         lastWheel = state.wheelDeg; lastHandwheel = state.handwheelDeg; lastRoll = state.rollDeg;
         for (int g = 0; g < CarState.GROUPS; g++) if (state.glow[g] != lastGlow[g]) { c = true; hudDirty = true; lastGlow[g] = state.glow[g]; }
         for (int h = 0; h < CarState.OPENINGS; h++) if (state.open[h] != lastOpen[h]) { c = true; hudDirty = true; lastOpen[h] = state.open[h]; }
+        if (state.windowsDown != lastWindows) { c = true; hudDirty = true; lastWindows = state.windowsDown; }
         return c;
     }
 
@@ -490,7 +521,7 @@ final class CarView extends FrameLayout implements Runnable {
             path.reset(); path.moveTo(39,21); path.lineTo(28,32); path.lineTo(39,43);
             c.drawPath(path,p); p.setStyle(Paint.Style.FILL);
             text(c, UiText.t("내 차"), 63, 29, 19, WHITE, Paint.Align.LEFT);
-            text(c, "VELOSTER N", 63, 48, 11, BLUE, Paint.Align.LEFT);
+            text(c, G70 ? "GENESIS G70" : "VELOSTER N", 63, 48, 11, BLUE, Paint.Align.LEFT);
         }
 
         private void toolbar(Canvas c) {
@@ -515,7 +546,7 @@ final class CarView extends FrameLayout implements Runnable {
             } else panel(c, x, TOP, width, KEY_H, false);
             if (index == PAINT) {
                 p.setColor(0xff0a121c); c.drawCircle(x + 19, 32, 12, p);
-                p.setColor(CarPaint.RGB[paint]); c.drawCircle(x + 19, 32, 10, p);
+                p.setColor(paintColor(paint)); c.drawCircle(x + 19, 32, 10, p);
                 x += 25; width -= 25;
             }
             fit(c, UiText.t(label), x + width / 2, 38, width - 10, active ? 0xff081322 : WHITE);
@@ -532,9 +563,8 @@ final class CarView extends FrameLayout implements Runnable {
                 text(c, UiText.t(label), 39, 422, 21, WHITE, Paint.Align.LEFT);
                 return;
             }
-            String color = "ko".equals(UiText.language()) ? CarPaint.NAME_KO[paint] : CarPaint.NAME_EN[paint];
-            p.setColor(CarPaint.RGB[paint]); c.drawCircle(29, 443, 9, p);
-            text(c, color + "  ·  " + UiText.t(CarScene.NAMES[scene]), 49, 449, 17, WHITE, Paint.Align.LEFT);
+            p.setColor(paintColor(paint)); c.drawCircle(29, 443, 9, p);
+            text(c, paintName(paint) + "  ·  " + UiText.t(CarScene.NAMES[scene]), 49, 449, 17, WHITE, Paint.Align.LEFT);
             String status = tests != 0 ? "시험 중" : !feedAvailable ? "미리보기" : state.live ? "실시간" : "신호 없음";
             text(c, UiText.t(status), 777, 449, 16, tests != 0 ? AMBER : BLUE, Paint.Align.RIGHT);
         }
@@ -563,21 +593,21 @@ final class CarView extends FrameLayout implements Runnable {
 
         /** The six factory colours in a list under the swatch; the current one is outlined. */
         private void palette(Canvas c) {
-            r.set(PAL_L, PAL_T, PAL_R, PAL_T + 12 + CarPaint.COUNT * PAL_ROW);
+            r.set(PAL_L, PAL_T, PAL_R, PAL_T + 12 + paints() * PAL_ROW);
             p.setColor(0xf0101620); c.drawRoundRect(r, 12, 12, p);
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.2f); p.setColor(EDGE); c.drawRoundRect(r, 12, 12, p); p.setStyle(Paint.Style.FILL);
             boolean ko = "ko".equals(UiText.language());
-            for (int i = 0; i < CarPaint.COUNT; i++) {
+            for (int i = 0; i < paints(); i++) {
                 float top = paletteRow(i), cy = top + PAL_ROW / 2;
                 if (i == paint) {
                     r.set(PAL_L + 6, top + 2, PAL_R - 6, top + PAL_ROW - 2);
                     p.setColor(0x334aa3ff); c.drawRoundRect(r, 9, 9, p);
                     p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f); p.setColor(BLUE); c.drawRoundRect(r, 9, 9, p); p.setStyle(Paint.Style.FILL);
                 }
-                p.setColor(CarPaint.RGB[i]); c.drawCircle(PAL_L + 30, cy, 13, p);
+                p.setColor(paintColor(i)); c.drawCircle(PAL_L + 30, cy, 13, p);
                 p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.2f); p.setColor(EDGE); c.drawCircle(PAL_L + 30, cy, 13, p); p.setStyle(Paint.Style.FILL);
-                text(c, ko ? CarPaint.NAME_KO[i] : CarPaint.NAME_EN[i], PAL_L + 54, cy + 6, 16, WHITE, Paint.Align.LEFT);
-                text(c, CarPaint.CODE[i] + ("T5R".equals(CarPaint.CODE[i]) ? (ko ? " · 무광" : " · matte") : ""), PAL_R - 14, cy + 5, 12, MUTED, Paint.Align.RIGHT);
+                text(c, paintName(i), PAL_L + 54, cy + 6, 16, WHITE, Paint.Align.LEFT);
+                if (!G70) text(c, CarPaint.CODE[i] + ("T5R".equals(CarPaint.CODE[i]) ? (ko ? " · 무광" : " · matte") : ""), PAL_R - 14, cy + 5, 12, MUTED, Paint.Align.RIGHT);
             }
         }
 
@@ -618,7 +648,7 @@ final class CarView extends FrameLayout implements Runnable {
         /** A door / bonnet / hatch / mirror button: lit while that part is open (or folded), outlined while it moves. */
         private void openChip(Canvas c, int i) {
             float x = openX(i), w = openW();
-            float o = state.open[OPEN_PART[i]];
+            float o = OPEN_PART[i] < 0 ? (state.windowsDown != 0 ? 1 : 0) : state.open[OPEN_PART[i]];
             boolean on = o > 0.5f, held = (tests & OPEN_TESTS[i]) != 0, moving = o > 0 && o < 1;
             r.set(x, OPEN_Y, x + w, OPEN_Y + CHIP_H);
             p.setColor(on ? 0xef133853 : PANEL); c.drawRoundRect(r, 10, 10, p);
@@ -723,7 +753,7 @@ final class CarView extends FrameLayout implements Runnable {
     private static float spread(MotionEvent e) { return (float) Math.hypot(e.getX(0) - e.getX(1), e.getY(0) - e.getY(1)); }
 
     private boolean onControl(float x, float y) {
-        if (paletteOpen && x >= PAL_L && x <= PAL_R && y >= PAL_T && y <= PAL_T + 12 + CarPaint.COUNT * PAL_ROW) return true;
+        if (paletteOpen && x >= PAL_L && x <= PAL_R && y >= PAL_T && y <= PAL_T + 12 + paints() * PAL_ROW) return true;
         if (sceneOpen && x >= BGL_L && x <= BGL_R && y >= PAL_T && y <= PAL_T + 12 + CarScene.COUNT * PAL_ROW) return true;
         return chipsShown && y >= OPEN_Y - 4 || y <= BAR_H;
     }
@@ -749,9 +779,10 @@ final class CarView extends FrameLayout implements Runnable {
             int row = (int) Math.floor((y - paletteRow(0)) / PAL_ROW);
             if (sceneOpen && x >= BGL_L && x <= BGL_R && row >= 0 && row < CarScene.COUNT) {
                 loadBackdrop(getContext().getApplicationContext(), row);
-            } else if (paletteOpen && x >= PAL_L && x <= PAL_R && row >= 0 && row < CarPaint.COUNT) {
+            } else if (paletteOpen && x >= PAL_L && x <= PAL_R && row >= 0 && row < paints()) {
                 paint = row; applyPaint();
-                prefs.edit().putInt("paint", paint).apply();
+                if (G70) VehicleDash.saveCarPaint(getContext(), paint);
+                else prefs.edit().putInt("paint", paint).apply();
                 gl.requestRender();
             }
             sceneOpen = paletteOpen = false;

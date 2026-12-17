@@ -30,6 +30,7 @@ final class CarRenderer {
     private final float[] glow = new float[CarState.GROUPS];
     /** Swing of each hinged part, degrees (CarState.hingeDeg); hinge points from the mesh. */
     private final float[] hinge = new float[CarState.OPENINGS];
+    private int windowsDown, frameWindowsDown;
     private final float[][] hingeAt = new float[CarModel.HINGES][3];
     private final float[] hingeM = new float[16 * CarState.OPENINGS];
     private float handwheelDeg, frameHandwheel;
@@ -81,6 +82,7 @@ final class CarRenderer {
             handwheelDeg = s.handwheelDeg;
             System.arraycopy(s.glow, 0, glow, 0, glow.length); wheelDeg = s.wheelDeg; rollDeg = s.rollDeg; blur = s.blur; bodyPitch = s.pitchDeg; bodyRoll = s.rollBodyDeg; distance = s.distanceM;
             for (int h = 0; h < CarState.OPENINGS; h++) hinge[h] = s.hingeDeg(h);
+            windowsDown = s.windowsDown;
         }
     }
     void setPlate(Bitmap b) { synchronized (lock) { plateBmp = b; plateUploaded = false; } }
@@ -139,6 +141,7 @@ final class CarRenderer {
             drawMotion = motion && currentShot != CarCamera.WHEEL && currentShot != CarCamera.DRIVER
                 && (currentShot >= 0 || dist >= 5f);
             bonnetOpen = hinge[CarModel.BONNET] >= 0.5f;
+            frameWindowsDown = windowsDown;
             if (m != null && !uploaded) { base = lampBase; lamps = lampGlow; uploaded = true; }
             if (plateBmp != null && !plateUploaded) { plate = plateBmp; plateUploaded = true; }
             if (sc == CarScene.TRACK && texAsphalt == 0) asphalt = asphaltBmp;
@@ -338,7 +341,9 @@ final class CarRenderer {
     private void drawChunk(Program p, CarModel m, int i, float wheel, float roll) {
         CarModel.Chunk c = m.chunks[i];
         if (c.motion == CarModel.HINGE && c.corner == CarModel.ENGINE && !bonnetOpen) return;   // the bay only shows under an open bonnet
-        if (c.motion == CarModel.HINGE && c.corner < CarState.OPENINGS) System.arraycopy(hingeM, c.corner * 16, modelM, 0, 16);
+        // shortcut: an open window is its glass left out, not glass sliding into the door; animate it once a window signal exists.
+        if (c.motion == CarModel.HINGE && c.program == CarModel.GLASS && (frameWindowsDown >> c.corner & 1) != 0) return;
+        if (c.motion == CarModel.HINGE && c.corner != CarModel.ENGINE) System.arraycopy(hingeM, c.corner * 16, modelM, 0, 16);
         else if (c.motion == CarModel.FIXED || c.motion == CarModel.HINGE) System.arraycopy(bodyM, 0, modelM, 0, 16);
         else Matrix.setIdentityM(modelM, 0);
         if (c.motion == CarModel.WHEEL || c.motion == CarModel.CALLIPER) {
@@ -421,6 +426,8 @@ final class CarRenderer {
         return b;
     }
 
+    // shortcut: the shadow, headlamp beams and lamp pools in FLOOR_FS sit at the Veloster N's ends, about 0.2 m short of the
+    // nose and tail of the 0.4 m longer G70 mesh; give the shader the car's half length when that shows on the head unit.
     private void drawFloor(float[] g, int sc, float road) {
         GLES20.glEnable(GLES20.GL_BLEND);   // the floor fades out into the panorama's own ground far away
         GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA);

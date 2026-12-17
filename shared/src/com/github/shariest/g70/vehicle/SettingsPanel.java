@@ -390,7 +390,7 @@ public final class SettingsPanel {
         label(c,3,UiText.t("칸 수"));chipRow(c,3,cn,ci);
         label(c,4,UiText.t("크기"));chipRow(c,4,UiText.list(FloatPanel.SIZE_NAMES),FloatPanel.size);
         label(c,5,UiText.t("투명도"));chipRow(c,5,UiText.list(FloatPanel.ALPHA_NAMES),FloatPanel.alpha);
-        label(c,6,UiText.t("색감"));chipRow(c,6,new String[]{UiText.t("계기판 따라"),UiText.t("직접 고르기"),UiText.t("N 스타일")},round?-1:FloatPanel.skin==FloatPanel.N_STYLE?2:pick?1:0);
+        label(c,6,UiText.t("색감"));chipRow(c,6,new String[]{UiText.t("계기판 따라"),UiText.t("직접 고르기"),UiText.t("레이싱 스타일")},round?-1:FloatPanel.skin==FloatPanel.N_STYLE?2:pick?1:0);
         label(c,7,UiText.t("낮/밤"));chipRow(c,7,UiText.list(DN_NAMES),pick&&!round?FloatPanel.dn:-1);
         label(c,8,UiText.t("낮·밤 색감"));
         chipRow(c,8,new String[]{UiText.t("낮")+" · "+UiText.t(FloatPanel.SKIN_NAMES[FloatPanel.skinDay])+" ›",UiText.t("밤")+" · "+UiText.t(FloatPanel.SKIN_NAMES[FloatPanel.skinNight])+" ›"},-1);
@@ -458,7 +458,7 @@ public final class SettingsPanel {
         button(c,UiText.t("지금 저장"),PANE_L,250,290,44,false,15);
         button(c,UiText.t("백업에서 되돌리기"),PANE_R-290,250,290,44,false,15);
     }
-    private static final String[] FONT_SAMPLE={"가나다라 벨로스터 N","목적지까지 12.4 km","서울특별시 강남구 테헤란로 152","ABCDEFG abcdefg 0123456789"};
+    private static final String[] FONT_SAMPLE={"가나다라 제네시스 G70","목적지까지 12.4 km","서울특별시 강남구 테헤란로 152","ABCDEFG abcdefg 0123456789"};
     private void fonts(Canvas c,State s){
         FontManager.Snapshot f=s.fonts;
         int n=f==null?0:f.entries.size();
@@ -518,7 +518,7 @@ public final class SettingsPanel {
             "",
             UiText.t("원작: reikop/veloster-n-dashboard (MIT)"),
             UiText.t("플로팅 창 · 설정 백업 · 기록실 · 테마 · 화면 목록:"),
-            "   "+UiText.t("sung9155/i30-pd-dashboard (i30 PD 포팅, MIT)에서 가져와 벨로스터 N에 맞춤"),
+            "   "+UiText.t("sung9155/i30-pd-dashboard (i30 PD 포팅, MIT)에서 가져옴"),
             "   "+UiText.t("고맙습니다: sung9155 · Eddie Hyun (i30 PD 포팅 — 내 차 3D 속도·상단 바 시계 등)"),
             UiText.t("플로팅 창 글꼴: Chakra Petch, SIL Open Font License 1.1"),
             "",

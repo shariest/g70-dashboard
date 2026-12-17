@@ -87,9 +87,6 @@ public final class UiText {
         EN.put("L · 가속 페달","L · accelerator");
         EN.put("L · 스로틀","L · throttle");
         EN.put("LED 매트릭스","LED matrix");
-        EN.put("N 스타일","N style");
-        EN.put("N 에이펙스","N APEX");
-        EN.put("N 퍼포먼스 화면","N Performance screen");
         EN.put("OFF: 일반 USB 모드로 복귀하며 PC 연결이 끊길 수 있습니다.","OFF: returns to normal USB mode and can drop the PC connection.");
         EN.put("OFF는 PC 연결을 끊을 수 있습니다 · 시동을 껐다 켜면 저절로 꺼집니다","OFF can drop the PC connection · it switches off by itself when the engine restarts");
         EN.put("R · 부스트","R · boost");
@@ -112,9 +109,9 @@ public final class UiText {
         EN.put("Wi-Fi 끄기 실패/시간 초과. 백업을 보존했습니다. 원상복구하세요.","Wi-Fi shutdown failed or timed out. Backup retained; restore the original settings.");
         EN.put("Wi-Fi/AP 상태가 안정된 꺼짐/켜짐 상태가 아닙니다. 변경하지 않았습니다.","Wi-Fi/AP is not in a stable on/off state. No changes were made.");
         EN.put("e-LSD 수치","e-LSD value");
-        EN.put("i30 PD 포팅에서 가져옴 · 벨로스터 N 실차 소리 확인","From the i30 PD port · heard in this car");
         EN.put("i30 PD 포팅에서 가져옴 · 실차 미확인","From the i30 PD port · not checked in the car");
-        EN.put("sung9155/i30-pd-dashboard (i30 PD 포팅, MIT)에서 가져와 벨로스터 N에 맞춤","adapted from sung9155/i30-pd-dashboard (i30 PD port, MIT) for the Veloster N");
+        EN.put("i30 PD 포팅에서 가져옴 · 원작 차량에서 소리 확인","From the i30 PD port · heard in the original project's car");
+        EN.put("sung9155/i30-pd-dashboard (i30 PD 포팅, MIT)에서 가져옴","from sung9155/i30-pd-dashboard (i30 PD port, MIT)");
         EN.put("Λ RPM·속도계","Λ rpm and speed");
         EN.put("‘원래 화면’이면 처음 보던 화면으로 돌아갑니다","'Previous screen' goes back to where you were");
         EN.put("−1분","-1 min");
@@ -318,6 +315,7 @@ public final class UiText {
         EN.put("레드","Red");
         EN.put("레이스","Race");
         EN.put("레이스 버저","Race buzzer");
+        EN.put("레이싱 스타일","Racing style");
         EN.put("레인보우","Rainbow");
         EN.put("레트로","Retro");
         EN.put("로그를 모두 삭제하지 못했습니다","Some logs could not be deleted");
@@ -604,6 +602,7 @@ public final class UiText {
         EN.put("업데이트하지 못했습니다.","The update failed.");
         EN.put("없음","None");
         EN.put("에메랄드","Emerald");
+        EN.put("에이펙스","APEX");
         EN.put("엔지니어링","Engineering");
         EN.put("엔지니어링 모드","Engineering mode");
         EN.put("엔진","Engine");
@@ -632,6 +631,7 @@ public final class UiText {
         EN.put("오른쪽","Right");
         EN.put("오른쪽 ","Right ");
         EN.put("오른쪽 급커브","Sharp curve right");
+        EN.put("오른쪽 뒷문","Rear right door");
         EN.put("오른쪽 합류","Merge from right");
         EN.put("오버헤드","Overhead");
         EN.put("오일","Oil");
@@ -647,6 +647,7 @@ public final class UiText {
         EN.put("왼쪽","Left");
         EN.put("왼쪽 ","Left ");
         EN.put("왼쪽 급커브","Sharp curve left");
+        EN.put("왼쪽 뒷문","Rear left door");
         EN.put("왼쪽 합류","Merge from left");
         EN.put("왼쪽에서 글꼴을 고르세요","Pick a font on the left");
         EN.put("요금","Fare");
@@ -690,7 +691,7 @@ public final class UiText {
         EN.put("이 기기에서 재시작 기능을 사용할 수 없습니다.","Restart is unavailable on this device.");
         EN.put("이 시스템에서 바로가기 서비스를 시작할 수 없습니다.","This system cannot start the shortcut service.");
         EN.put("이 차의 순정 내비를 고쳐 설치합니다. 내비 데이터를 먼저 백업하고, 설치하는 동안 내비가 잠시 다시 시작됩니다. 원래대로로 되돌릴 수 있습니다.","Patches and installs this car's factory navigation. Its data is backed up first, and the navigation restarts briefly. Restore factory undoes it.");
-        EN.put("이 헤드유닛용 업데이트가 아닙니다. 벨로스터 N용 파일을 받으세요.","This update is not for this head unit. Get the Veloster N file.");
+        EN.put("이 헤드유닛용 업데이트가 아닙니다. 제네시스 G70용 파일을 받으세요.","This update is not for this head unit. Get the Genesis G70 file.");
         EN.put("이 화면에서 시작한 검색을 종료했습니다.","Stopped discovery started from this screen.");
         EN.put("이동식 단속","Mobile speed camera");
         EN.put("이름 없는 기기","Unnamed device");
@@ -814,6 +815,7 @@ public final class UiText {
         EN.put("차의 알림 채널(앞 스피커)로 냅니다","On the car's alert channel (front)");
         EN.put("차임 미리 듣기","Test the chime");
         EN.put("차임 소리","Chime sound");
+        EN.put("창문","Windows");
         EN.put("창을 끌어 놓으면 크기 조절","Drag and release to resize");
         EN.put("창을 끌어 크기·항목 조절","Drag to resize or switch data");
         EN.put("창을 누르면 계기판, 길게 누르면 내 앱, 끌면 이동","Tap the window for the dashboard, hold for My Apps, drag to move");
@@ -903,6 +905,7 @@ public final class UiText {
         EN.put("패치 업데이트","Update patch");
         EN.put("패치됨 · 업데이트 필요","Patched · update available");
         EN.put("퍼포먼스","Performance");
+        EN.put("퍼포먼스 화면","Performance screen");
         EN.put("퍼플","Purple");
         EN.put("페달","Pedal");
         EN.put("페어링","Pair");

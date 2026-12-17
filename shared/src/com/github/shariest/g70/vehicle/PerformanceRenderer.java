@@ -28,13 +28,15 @@ public final class PerformanceRenderer {
         p.setStyle(Paint.Style.FILL);p.setColor(PANEL);c.drawRoundRect(new RectF(l,t,r,b),7,7,p);
         p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1);p.setColor(LINE);c.drawRoundRect(new RectF(l,t,r,b),7,7,p);p.setStyle(Paint.Style.FILL);
     }
+    private static String carName(){return VehicleProfile.active==VehicleProfile.G70?"GENESIS G70":"VELOSTER N";}
     /** Called below the common header, on the already scaled canvas. */
     public void draw(Canvas c,Telemetry model,long now){
         samples=model.snapshot(now);
         p.setStyle(Paint.Style.FILL);p.setColor(BG);c.drawRect(0,52,800,480,p);
         StartupBadge.mark(c,15,63,45);
-        text(c,"PERFORMANCE",72,80,19,WHITE,Paint.Align.LEFT,true);
-        text(c,"VELOSTER N",233,79,13,MUTED,Paint.Align.LEFT,false);
+        float left=VehicleProfile.active==VehicleProfile.G70?18:72;   // no N mark before the title on a G70
+        text(c,"PERFORMANCE",left,80,19,WHITE,Paint.Align.LEFT,true);
+        text(c,carName(),left+161,79,13,MUTED,Paint.Align.LEFT,false);
         box(c,426,60,580,87);
         text(c,UiText.t("배터리"),438,78,13,MUTED,Paint.Align.LEFT,false);
         text(c,value(Telemetry.BAT_VOLTAGE,"%.2f")+" V",569,80,17,WHITE,Paint.Align.RIGHT,false);
@@ -125,7 +127,7 @@ public final class PerformanceRenderer {
             fit(c,labels[n],x,y,12,49,MUTED,Paint.Align.CENTER);
             fit(c,value(id,"%.0f"),x,y+28,29,47,color,Paint.Align.CENTER);
         }
-        text(c,"VELOSTER N",689,427,14,MUTED,Paint.Align.CENTER,false);
+        text(c,carName(),689,427,14,MUTED,Paint.Align.CENTER,false);
         line(c,648,442,730,442,BLUE,2);
     }
 }

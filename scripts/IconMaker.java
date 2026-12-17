@@ -7,7 +7,7 @@ import java.util.*;
 import javax.imageio.ImageIO;
 
 /**
- * The installers' one icon: Neon Drive's pixel Veloster N on Neon Drive's dusk road (sky, striped sun, sea, neon road) (apps/neondrive/res/drawable-nodpi/car_sprites.png, the
+ * The installers' one icon: the Genesis G70 seen from above (installer/icon/g70-top.png) on Neon Drive's dusk road (sky, striped sun, sea, neon road) (apps/neondrive/res/drawable-nodpi/car_sprites.png, the
  * same car the dashboard drives) on a dark tile, its pixels scaled up whole so the dot look stays crisp.
  * Frame FRAME of the sheet (CarSprite.ANGLE: 3 straight, 5 = 20 deg showing the left side) is drawn as Neon Drive draws it:
  * the body row, the first wheel phase and the tail-lamp row. Written out as
@@ -29,7 +29,9 @@ public class IconMaker {
         Path root = Paths.get(args.length > 0 ? args[0] : ".").toAbsolutePath();
         Path icon = root.resolve("installer/icon"), res = root.resolve("installer/android/res/drawable-nodpi");
         Files.createDirectories(icon); Files.createDirectories(res);
-        BufferedImage car = car(ImageIO.read(root.resolve("apps/neondrive/res/drawable-nodpi/car_sprites.png").toFile()), FRAME);
+        // The Genesis G70 fork: its own car drawing where the original project drew its pixel car (car()).
+        // g70-top.png is G70Silhouette (Marble White, 72 px long) drawn through the tests' AWT canvas (tests/graphics_test_support.py).
+        BufferedImage car = ImageIO.read(icon.resolve("g70-top.png").toFile());
         int[] sizes = {16, 24, 32, 48, 64, 128, 256, 512, 1024};
         Map<Integer, BufferedImage> img = new TreeMap<>();
         for (int s : sizes) img.put(s, tile(car, s));

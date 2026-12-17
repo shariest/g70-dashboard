@@ -78,7 +78,7 @@ public final class FloatService extends Service implements Runnable {
         int bar=getResources().getIdentifier("status_bar_height","dimen","android");
         if(bar!=0)statusBarHeight=getResources().getDimensionPixelSize(bar);
         com.github.shariest.g70.i18n.LanguageSettings.init(this);com.github.shariest.g70.vehicle.Fonts.load(this);
-        com.github.shariest.g70.vehicle.TpmsCar.load(this);
+        com.github.shariest.g70.vehicle.TpmsCar.load(this);com.github.shariest.g70.vehicle.VehicleDash.loadCarPaint(this);
         wanted=true;client=VehicleDataClient.shared(this);client.start();   // already running when the dashboard handed it over: no gap, values kept
         alive=true;Choreographer.getInstance().postFrameCallback(frame);
     }

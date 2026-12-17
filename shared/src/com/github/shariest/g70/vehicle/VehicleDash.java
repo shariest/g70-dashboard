@@ -200,7 +200,7 @@ public final class VehicleDash extends View implements Runnable {
             for(int l=0;l<Tiles.KEYS.length;l++)for(int i=0;i<Tiles.picked[l].length;i++)Tiles.picked[l][i]=p.getInt(Tiles.key(l,i),-1);}
         catch(ClassCastException e){Theme.select("n");DashboardPage.configure(null,0,DashboardPage.FAV_DEFAULT);}
         Fonts.load(a);
-        TpmsCar.load(a);
+        TpmsCar.load(a);loadCarPaint(a);
         renderer.setRetroAssets(a.getAssets());
         gaugeEditor=new GaugeEditor(a,gaugeLayout,new Runnable(){public void run(){invalidate();}},cellPicker);
         graphEditor=new GraphEditor(a,graphLayout,new Runnable(){public void run(){invalidate();}},cellPicker);
@@ -487,6 +487,14 @@ public final class VehicleDash extends View implements Runnable {
     public static void hscanJsn(int cid,int funcLow,byte[] data){DATA.hscanJsn(cid,funcLow,data,SystemClock.elapsedRealtime());}
     public static void hscanJsn(int cid,int funcLow,byte[] data,long receivedAt){DATA.hscanJsn(cid,funcLow,data,receivedAt);}
     public static void hscanG70(int funcLow,byte[] data,long receivedAt){DATA.hscanG70(funcLow,data,receivedAt);}
+    /** Genesis G70: the saved car paint, for the dashboard and the floating window. */
+    public static void loadCarPaint(android.content.Context c){
+        try{TpmsCar.paint(c.getSharedPreferences("pit_vehicle_ui",0).getInt("g70_paint",0));}catch(ClassCastException ignored){ }
+    }
+    /** Genesis G70: a paint picked on 내 차, kept for every car drawing. */
+    public static void saveCarPaint(android.content.Context c,int paint){
+        TpmsCar.paint(paint);c.getSharedPreferences("pit_vehicle_ui",0).edit().putInt("g70_paint",TpmsCar.paint()).apply();
+    }
     protected void onAttachedToWindow() { super.onAttachedToWindow(); Gps.start(activity.getApplicationContext()); artwork.open();mediaReceiver.start(activity.getApplicationContext()); post(this); }
     protected void onDetachedFromWindow() { Gps.stop();removeCallbacks(this);removeCallbacks(editHold);removeCallbacks(stripHold);touching=false;cellPicker.dismiss();if(floatArt==null)mediaReceiver.stop();artwork.close();super.onDetachedFromWindow(); }
     public void run() {
@@ -639,6 +647,8 @@ public final class VehicleDash extends View implements Runnable {
             closeList();return true;
         }
         if(tap&&!blocked&&DashboardPage.list(x,y)&&DashboardPage.list(downX,downY)){if(listOpen)closeList();else openList();return true;}   // again to close it
+        // Genesis G70: tapping the car drawing on the Performance page steps through the factory paints (내 차 has its own colour list).
+        if(tap&&!blocked&&!settings&&VehicleProfile.active==VehicleProfile.G70&&performance&&x>=640&&x<=738&&downX>=640&&downX<=738&&y>=215&&y<=412&&downY>=215&&downY<=412){activity.getSharedPreferences("pit_vehicle_ui",0).edit().putInt("g70_paint",TpmsCar.nextPaint()).apply();invalidate();return true;}
         if(settings&&tap&&!blocked&&y>52&&downY>52){
             float cs=settingsState.catScroll;int a=SettingsPanel.hit(settingsState.cat,cs,x,y);
             if(a!=SettingsPanel.NONE&&a==SettingsPanel.hit(settingsState.cat,cs,downX,downY)){playSoundEffect(android.view.SoundEffectConstants.CLICK);settingsAction(a);invalidate();}

@@ -29,7 +29,7 @@ public final class FontManager {
 HARNESS = '''import com.github.shariest.g70.vehicle.*;import com.github.shariest.g70.i18n.UiText;import android.graphics.*;import java.util.*;
 public class FontPanePreview {
  static void check(boolean v,String m){if(!v)throw new AssertionError(m);}
- static final Set<String> SAMPLE=new HashSet<String>(Arrays.asList("가나다라 벨로스터 N","목적지까지 12.4 km","서울특별시 강남구 테헤란로 152","ABCDEFG abcdefg 0123456789"));
+ static final Set<String> SAMPLE=new HashSet<String>(Arrays.asList("가나다라 제네시스 G70","목적지까지 12.4 km","서울특별시 강남구 테헤란로 152","ABCDEFG abcdefg 0123456789"));
  public static void main(String[] args)throws Exception{
   int rendered=0;
   for(String language:new String[]{"ko","en"})for(int state=0;state<4;state++){

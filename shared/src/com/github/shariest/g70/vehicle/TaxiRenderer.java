@@ -110,7 +110,15 @@ public final class TaxiRenderer {
      */
     public void draw(Canvas c, TaxiMeter m, float speed, int hour, long now, boolean receipt) {
         boolean jp = m.region() == TaxiMeter.JAPAN;
-        if (face != null && loadedRegion == m.region()) c.drawBitmap(face,0,52,bmpPaint);
+        if (face != null && loadedRegion == m.region()) {
+            c.drawBitmap(face,0,52,bmpPaint);
+            // The baked Korean face carries the original project's N Performance badge: this car's name on a plain plate.
+            // shortcut: painted over at draw time, bake a G70 face (scripts/BakeTaxiFace.java) when the artwork is redone.
+            if (!jp && VehicleProfile.active == VehicleProfile.G70) {
+                round(c,519,326,738,357,0,0xff202124);
+                text(c,"GENESIS G70",628,349,19,0xffffffff,Paint.Align.CENTER,true);
+            }
+        }
         else {
             // Keep all keys usable even if a low-memory device could not decode the artwork.
             round(c,0,52,800,480,0,0xff151619);
@@ -423,7 +431,7 @@ public final class TaxiRenderer {
         mono(c, total, r - 12, y, width > room ? 26 * room / width : 26, ink, Paint.Align.RIGHT, true);
         y += 22; mono(c, "上記の通り領収致しました", cx, y, 12, ink, Paint.Align.CENTER, false);
         y += 14; dash(c, l + 12, r - 12, y);
-        y += 26; mono(c, "VELOSTER N TAXI METER", cx, y, 13, ink, Paint.Align.CENTER, true);
+        y += 26; mono(c, "GENESIS G70 TAXI METER", cx, y, 13, ink, Paint.Align.CENTER, true);
         y += 18; mono(c, "参考表示 · 公認メーターではありません", cx, y, 10, soft, Paint.Align.CENTER, false);
         y += 26; mono(c, "画面をタッチすると閉じます", cx, y, 11, soft, Paint.Align.CENTER, false);
     }

@@ -4,7 +4,7 @@ package com.github.shariest.g70.vehicle;
 final class FormulaSkin {
     static final int WHITE=0xfff8fbff,BLACK=0xff060a11;
     static final FormulaSkin[] ALL={
-        new FormulaSkin(FormulaLayout.CARBON,"wheel","N Carbon",0,0,0,0,WHITE,WHITE),
+        new FormulaSkin(FormulaLayout.CARBON,"wheel","Carbon",0,0,0,0,WHITE,WHITE),
         new FormulaSkin(FormulaLayout.FERRARI,"ferrari","Ferrari",1,0xffffd83b,BLACK,0xffff4353,BLACK,BLACK),
         new FormulaSkin(FormulaLayout.MERCEDES,"mercedes","Mercedes",1,0xff36ebce,BLACK,0xff36ebce,BLACK,BLACK),
         new FormulaSkin(FormulaLayout.MCLAREN,"mclaren","McLaren",1,0xffff921e,BLACK,0xffff921e,WHITE,BLACK),

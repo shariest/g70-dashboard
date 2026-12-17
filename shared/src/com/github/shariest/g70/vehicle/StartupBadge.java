@@ -15,7 +15,10 @@ public final class StartupBadge {
     private static final int NIGHT=0xff020509;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix lightPosition=new Matrix();
-    private final Path back=base(),chrome=face(),red=insert(),script=lettering();
+    // Genesis G70: the car's name in plain letters; the N emblem, its lettering and the small N mark are the original project's.
+    private static boolean g70(){return VehicleProfile.active==VehicleProfile.G70;}
+    private static Path shape(Path p){return g70()?new Path():p;}
+    private final Path back=shape(base()),chrome=shape(face()),red=shape(insert()),script=shape(lettering());
     private final Shader sky=new RadialGradient(400,192,439,
         new int[]{0xff254361,0xff101f30,0xff060d16,NIGHT},
         new float[]{0,.43f,.76f,1},CLAMP);
@@ -77,7 +80,15 @@ public final class StartupBadge {
         flare(c,400,377,233,13,blueGlow,.16f);
         flare(c,400,376,144,1.6f,blueGlow,.20f);
     }
+    private void name(Canvas c){
+        paint.setShader(null);paint.setStyle(Paint.Style.FILL);paint.setTextAlign(Paint.Align.CENTER);
+        paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);paint.setTextSize(56);
+        paint.setColor(0xff010306);c.drawText("GENESIS G70",400,236,paint);
+        paint.setColor(0xffeef6ff);c.drawText("GENESIS G70",400,232,paint);
+        paint.setTextAlign(Paint.Align.LEFT);
+    }
     private void emblem(Canvas c){
+        if(g70()){name(c);return;}
         // Dark extrusion and polished perimeter around the black enamel.
         c.save();c.translate(0,5);
         ink(null,0xff010306,0);c.drawPath(back,paint);
@@ -202,6 +213,7 @@ public final class StartupBadge {
         static final Paint INK=new Paint(Paint.ANTI_ALIAS_FLAG);
     }
     public static void mark(Canvas c,float x,float y,float w){
+        if(g70())return;
         c.save();c.translate(x,y);c.scale(w/335,w/335);c.translate(-233,-123);
         Mark.INK.setColor(0xff607f94);c.drawPath(Mark.DARK,Mark.INK);
         Mark.INK.setColor(0xffeffaff);c.drawPath(Mark.WHITE,Mark.INK);

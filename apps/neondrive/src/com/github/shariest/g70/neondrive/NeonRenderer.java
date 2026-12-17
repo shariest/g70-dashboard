@@ -10,6 +10,8 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import com.github.shariest.g70.vehicle.TpmsCar;
+import com.github.shariest.g70.vehicle.VehicleProfile;
 import java.util.Random;
 
 /**
@@ -471,6 +473,18 @@ public final class NeonRenderer {
         float lx = left + pt[0] * k, ly = top + pt[1] * k, rx = left + pt[2] * k, ry = top + pt[3] * k;
         if (s.left) glow(c, glowAmber, lx - 20, CAR_Y + 4, 230, 62, 0.75f);
         if (s.right) glow(c, glowAmber, rx + 20, CAR_Y + 4, 230, 62, 0.75f);
+        if (VehicleProfile.active == VehicleProfile.G70) {
+            // Genesis G70: the fork's top-view drawing in the owner's paint, nose up the road, where the original project
+            // draws its pixel car. Tail lamps, brake and turn signals glow at the tail corners.
+            float len = CarSprite.CELL_H * k * 1.25f, half = len * 0.1975f, tail = CAR_Y + bodyDy;
+            TpmsCar.draw(c, cx, tail - len, len);
+            float lit = ((s.lamps ? 0.75f * (0.4f + 0.6f * night) : 0f) + 0.85f * s.brake) * (0.45f + 0.55f * s.brake);
+            glow(c, glowRed, cx - half * 0.8f, tail - 5, 90 + 50 * s.brake, 44 + 22 * s.brake, lit);
+            glow(c, glowRed, cx + half * 0.8f, tail - 5, 90 + 50 * s.brake, 44 + 22 * s.brake, lit);
+            if (s.left) glow(c, glowAmber, cx - half, tail - 6, 120, 80, 0.85f);
+            if (s.right) glow(c, glowAmber, cx + half, tail - 6, 120, 80, 0.85f);
+            return;
+        }
         if (carSheet == null) return;
         int cw = carSheet.getWidth() / CarSprite.FRAMES, ch = carSheet.getHeight() / CarSprite.ROWS;
         spriteRow(c, f, 0, cw, ch, left, top, k, 1f);

@@ -4,6 +4,16 @@
 >
 > 제네시스·현대자동차 공식 앱이 아닙니다. 순정 시스템에 앱을 설치하는 작업이라 보증·AS에서 불이익이 있을 수 있고, 책임은 본인에게 있습니다.
 > 모든 작업은 정차, 시동 켠 상태에서 하세요. 주행 중에는 화면을 조작하지 마세요.
+>
+> **아직 이 저장소에 릴리스가 없습니다.** 첫 릴리스가 올라오기 전에는 설치기 파일이 없으니 [직접 빌드해서 설치](#직접-빌드해서-설치)를 따르세요. 차 화면에서 하는 1~2단계와 케이블 연결은 어느 방법이든 같습니다.
+
+## 한눈에 보는 순서
+
+1. **준비:** 노트북에 설치기(또는 직접 빌드한 APK 두 개)를 받아 두고, [USB 케이블](#usb-케이블)을 준비합니다.
+2. **차 화면:** 시동을 켜고 정차한 상태에서 [엔지니어링 모드에 들어가](#1단계--엔지니어링-모드-들어가기) [Factory Test 명령 세 줄](#2단계--usb-디버깅-켜기)을 보냅니다. 앞쪽 USB 포트가 노트북에 연결되는 쪽으로 바뀝니다.
+3. **연결:** 앞쪽 멀티박스 USB 포트와 노트북을 케이블로 잇고 [`adb devices -l`에 차가 보이는지](#3단계--노트북-연결-확인) 확인합니다.
+4. **설치:** 설치기의 [설치]를 누르거나 [ADB로 두 앱을 설치](#4단계--설치)합니다.
+5. **마무리:** 차에서 '내 앱'과 계기판을 열어 보고, Factory Test에서 [USB 디버깅을 끕니다](#usb-디버깅-끄기). 그래야 앞쪽 USB 포트에서 CarPlay와 충전이 다시 됩니다.
 
 ## 적용 조건
 
@@ -14,12 +24,43 @@
 ## 준비물
 
 - Windows 노트북, 맥, 리눅스(라즈베리파이 포함), 또는 안드로이드 폰(8.0 이상)
-- 차 USB 포트와 노트북을 잇는 데이터 케이블. 원작 차량(벨로스터 N)에서는 케이블을 바꿔서 연결된 사례가 있습니다. G70은 USB A–A 데이터 케이블로 노트북과 연결되는 것을 확인했습니다. 폰은 OTG 어댑터(USB-C 수 → USB-A 암) + USB A–A 케이블. **차 – A to C 젠더 – C to A 케이블 – A to C 젠더 – 폰** 구성으로 연결된 사례도 원작 차량에서 있었습니다(G70에서는 확인 전).
+- 차의 앞쪽 멀티박스 USB 포트와 노트북을 잇는 **양쪽이 USB-A 플러그인 데이터 연결**. 일반 충전 케이블로는 안 됩니다. 맥에서 실제로 연결된 구성과 이유는 바로 아래 [USB 케이블](#usb-케이블)에 있습니다. 폰으로 설치할 때는 OTG 어댑터(USB-C 수 → USB-A 암) + USB A–A 케이블을 씁니다. **차 – A to C 젠더 – C to A 케이블 – A to C 젠더 – 폰** 구성으로 연결된 사례도 원작 차량에서 있었습니다(G70에서는 확인 전).
 - [Releases](https://github.com/shariest/g70-dashboard/releases/latest)에서 **내 기기에 맞는 설치기 하나만** 받습니다. 두 앱(G70 계기판 · '내 앱')은 설치기 안에 들어 있어 따로 받을 것이 없고, 차 옆에서 인터넷이 없어도 됩니다.
   - `g70-installer-windows.zip` (Windows), `g70-installer-mac.zip` (맥), `g70-installer-linux.zip` (리눅스), `g70-installer-android.apk` (안드로이드 폰)
   - 릴리스의 `SHA256SUMS.txt`와 받은 파일이 같은지 확인할 수 있습니다: Windows `certutil -hashfile 파일 SHA256`, 맥·리눅스 `shasum -a 256 파일`
   - 설치기는 안에 든 두 APK가 함께 든 `bundle.txt`의 SHA-256과 다르면 설치하지 않습니다.
   - 설치기는 안에 든 버전만 설치합니다.
+
+<a id="usb-케이블"></a>
+
+## USB 케이블 — 맥에서 실제로 연결된 구성
+
+2026년 12월 2019 G70 한 대와 맥북에서 아래 구성으로 `adb devices -l`에 차(`product:ik19_kr model:daudioplus`)가 `device`로 보였고, 이전 G70 빌드의 계기판 설치와 신호 캡처까지 했습니다. 시중에서 구하기 어려운 USB A–A 케이블 대신 다이소 부품으로 만든 구성입니다.
+
+```
+차 앞쪽 멀티박스 USB-A 포트
+  └─ USB A–C 케이블 (A 플러그를 차에)
+       └─ 다이소 "C to A" 변환 젠더 (C 구멍에 케이블의 C 플러그를 꽂음)
+            └─ USB-C 멀티허브의 USB-A 포트 (젠더의 A 플러그를 꽂음)
+                 └─ 맥북 USB-C 포트
+```
+
+| 순서 | 부품 | 확인할 점 |
+| --- | --- | --- |
+| 1 | **USB A–C 케이블** | 데이터가 되는 케이블이어야 합니다. 충전 전용 케이블은 연결되지 않습니다. 휴대폰과 컴퓨터 사이 파일 전송이 되던 케이블이면 됩니다. |
+| 2 | **다이소 C to A 변환 젠더** | 한쪽이 USB-C **구멍(암)**, 반대쪽이 USB-A **플러그(수)**인 것입니다. USB-C 플러그가 달린 OTG 젠더(반대 방향)와 헷갈리지 마세요. |
+| 3 | **USB-C 멀티허브** | USB-A 포트가 있는 허브. 맥의 USB-C 포트에 꽂습니다. |
+| 4 | **차 포트** | 기어 레버 앞 멀티박스의 USB 포트(CarPlay·미디어용). Factory Test 명령이 바꾸는 포트가 이것입니다. 센터 콘솔 수납함의 포트로는 해보지 않았습니다(북미 설명서는 그 포트를 충전 전용으로 설명합니다). |
+
+1번 케이블과 2번 젠더를 이으면 양쪽 끝이 모두 USB-A 플러그가 되어 **A–A 케이블과 같은 연결**이 됩니다. USB-A 포트가 있는 노트북이라면 허브 없이 젠더를 노트북의 USB-A 포트에 바로 꽂아도 같은 구성이지만, G70에서는 맥 + 허브 구성만 확인했습니다.
+
+**왜 이렇게 해야 하나요?** Factory Test 명령을 보내면 차의 앞쪽 USB 포트가 휴대폰처럼 '연결되는 쪽(USB 장치)'으로 바뀝니다. 그러면 노트북이 '연결을 받는 쪽(USB 호스트)'이 되어야 하는데, 맥에서 그 역할을 하는 것이 허브의 USB-A 포트입니다. 일반 USB A–C 케이블로 차와 맥의 USB-C 포트를 바로 이었을 때는 연결되지 않았습니다. 이 케이블은 규격상 A쪽에 호스트, C쪽에 장치를 꽂도록 되어 있어 맥이 장치 역할로 잡히기 때문으로 보입니다. [USB-IF Type-C 규격 32쪽](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf#page=32)
+
+**주의:** USB 규격의 정식 A–A 케이블은 양쪽 전원선(VBUS)을 서로 잇지 않도록 정해져 있습니다. 반면 이렇게 만든 연결은 전원선까지 이어집니다. [USB-IF 케이블 적합성 문서 20쪽](https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=20)
+- 설치·캡처하는 동안에만 연결하고, 끝나면 바로 뽑으세요.
+- 이 젠더에 휴대폰 충전기나 다른 기기를 꽂지 마세요.
+- 연결한 채로 시동을 끄거나 차를 몰지 마세요.
+- 문제가 생기면 먼저 케이블을 뽑으세요. 차 한 대에서 설치와 캡처에 성공한 구성이지만, 오래 연결해 두어도 안전한지는 확인하지 않았습니다.
 
 ## 설치 프로그램으로 하기 (쉬운 방법)
 
@@ -44,7 +85,7 @@ Windows와 맥은 **창 설치기**가 기본입니다. 창 하나에서 [설치
 1. `g70-installer-mac.zip`을 받아 풀면 `G70 계기판 설치.app`과 콘솔용 `설치.command` · `삭제.command` · `진단기록.command`가 나옵니다.
 2. `G70 계기판 설치.app`을 엽니다. 이후는 Windows 창 설치기와 같습니다.
    - 처음 한 번 "Apple에서 확인할 수 없습니다" 창이 뜹니다(서명은 임시 서명). [완료]를 누르고 **시스템 설정 → 개인정보 보호 및 보안** 맨 아래 **[그래도 열기]**를 누릅니다(macOS 14 이하는 앱 우클릭 → [열기]).
-   - USB-C만 있는 맥은 USB-A 어댑터가 필요합니다.
+   - USB-C만 있는 맥은 [USB 케이블](#usb-케이블)처럼 USB-A 포트가 있는 허브를 거쳐 연결합니다.
    - 작업 폴더 `~/Library/Application Support/g70-installer/`, 기록 파일 `~/Library/Logs/g70-installer/`
 3. 창 설치기가 안 되면 `설치.command`를 더블클릭하거나, 터미널에 `bash ` (뒤에 띄어쓰기 한 칸)를 치고 `설치.command`를 끌어다 놓은 뒤 Enter.
 
@@ -87,7 +128,7 @@ ADB로 직접: `adb uninstall com.github.shariest.g70.dashboard` · `adb uninsta
 
 ### 문제 알리기 (진단 기록)
 
-창 설치기에서 [진단 기록]을 누르거나 콘솔 `진단기록.cmd`(맥 `진단기록.command`, 리눅스 `bash diag.sh`)를 실행하면 차에는 아무것도 바꾸지 않고, 정해 둔 내비 속성·두 앱의 버전·두 앱의 로그만 읽어 바탕화면에 `g70_진단기록_<시각>.txt`로 저장합니다. MAC 주소·전화번호·메일·기기 번호는 가립니다. 증상(언제, 어떤 화면에서, 무엇이)과 함께 [Issues](https://github.com/reikop/veloster-n-dashboard/issues)에 올려 주세요.
+창 설치기에서 [진단 기록]을 누르거나 콘솔 `진단기록.cmd`(맥 `진단기록.command`, 리눅스 `bash diag.sh`)를 실행하면 차에는 아무것도 바꾸지 않고, 정해 둔 내비 속성·두 앱의 버전·두 앱의 로그만 읽어 바탕화면에 `g70_진단기록_<시각>.txt`로 저장합니다. MAC 주소·전화번호·메일·기기 번호는 가립니다. 증상(언제, 어떤 화면에서, 무엇이)과 함께 [Issues](https://github.com/shariest/g70-dashboard/issues)에 올려 주세요.
 
 아래 1~2단계는 차 화면에서, 3~5단계는 설치기 없이 ADB 명령으로 직접 하는 방법입니다.
 
@@ -124,7 +165,7 @@ ADB로 직접: `adb uninstall com.github.shariest.g70.dashboard` · `adb uninsta
 
 ## 3단계 — 노트북 연결 확인
 
-[Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)의 `adb`가 있는 폴더에서:
+[Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)를 받아 압축을 풀고, 터미널에서 그 안의 `platform-tools` 폴더로 들어가 실행합니다(맥은 명령 앞에 `./`를 붙여 `./adb devices -l`). 설치기를 한 번 실행했다면 설치기가 받아 둔 adb를 써도 됩니다.
 
 ```
 adb devices -l
@@ -133,7 +174,7 @@ adb shell getprop ro.build.version.sdk
 adb shell getprop ro.build.version.incremental
 ```
 
-목록에 `device`, `product:ik19_kr`이 보이고, 속성이 차례로 `ik19_kr`, `17`, `eng.vmadmin.20260114.093105`이면 됩니다. `unauthorized`면 차 화면의 "USB 디버깅 허용"에서 [항상 허용]을 누릅니다.
+목록에 `device`와 `product:ik19_kr model:daudioplus`가 보이고, 속성이 차례로 `ik19_kr`, `17`, `eng.vmadmin.20260114.093105`이면 됩니다. `unauthorized`면 차 화면의 "USB 디버깅 허용"에서 [항상 허용]을 누릅니다. 목록이 비어 있으면 [USB 케이블](#usb-케이블)의 부품 방향(젠더의 구멍·플러그)과 데이터 케이블인지부터 확인하세요.
 
 ## 4단계 — 설치
 
@@ -145,6 +186,37 @@ adb install -r My-Apps-API17.apk
 ```
 
 `Success`가 나오면 됩니다. `INSTALL_FAILED_UPDATE_INCOMPATIBLE`(서명이 다른 예전 앱)이 나오면 그 앱을 `adb uninstall`로 지운 뒤 다시 설치합니다. 이때 앱 설정은 지워지지만 설정 백업 파일이 있으면 다시 설치한 뒤 되돌릴 수 있습니다.
+
+<a id="직접-빌드해서-설치"></a>
+
+### 직접 빌드해서 설치 (첫 릴리스 전)
+
+이 헤드유닛은 **공개 AOSP 4.2.2 플랫폼 테스트 키로 서명한 APK만** 설치합니다. 다른 키로 서명하면 `INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES`로 거부됩니다. 아래 순서로 두 앱을 빌드하고 그 키로 서명합니다. 맥에서 저장소 폴더 기준이며, JDK 17, Python 3, openssl, Android SDK Build-Tools(`aapt2`)가 필요합니다. [빌드 상세](docs/BUILD.md)
+
+```sh
+# Google이 공개한 android-16 플랫폼, r8, AOSP 4.2.2 테스트 키를 해시를 확인하며 받습니다(처음 한 번, 인터넷 필요)
+bash scripts/ci_tools.sh build/ci-tools
+
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+AAPT2=~/Library/Android/sdk/build-tools/36.0.0/aapt2   # 설치된 build-tools 버전에 맞게
+for app in dashboard hub; do
+  python3 scripts/build.py "$app" --android-jar build/ci-tools/android.jar --r8-jar build/ci-tools/r8.jar \
+    --aapt2 "$AAPT2" --java "$JAVA_HOME/bin/java" --out "build/$app" \
+    --platform-key build/ci-tools/platform.pk8 --platform-cert build/ci-tools/platform.x509.pem
+done
+
+# 플랫폼 테스트 키로 서명 (API 17이 받는 v1 서명 형식)
+python3 scripts/sign_apk_v1_legacy.py --key build/ci-tools/platform.pk8 --cert build/ci-tools/platform.x509.pem \
+  build/dashboard/dashboard-UNSIGNED.apk build/G70-Dashboard-API17.apk
+python3 scripts/sign_apk_v1_legacy.py --key build/ci-tools/platform.pk8 --cert build/ci-tools/platform.x509.pem \
+  build/hub/hub-UNSIGNED.apk build/My-Apps-API17.apk
+
+# 차에 설치 (-d: USB로 연결된 기기)
+adb -d install -r build/G70-Dashboard-API17.apk
+adb -d install -r build/My-Apps-API17.apk
+```
+
+`build.py`는 `build/` 아래에 이미 있는 출력 폴더를 덮어쓰지 않습니다. 다시 빌드할 때는 `build/dashboard`, `build/hub`를 지우고 실행하세요. 공개 테스트 키는 누구나 받을 수 있는 키라 차가 받아들이는 서명일 뿐, 이 앱을 누가 만들었는지 보증하지 않습니다.
 
 ## 5단계 — '내 앱'과 계기판 열기
 

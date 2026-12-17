@@ -20,9 +20,10 @@ PC에서 실제 화면 코드로 그린 그림입니다. 회전수·페달·조�
 <tr><td><img src="docs/images/g70/mycar-3d.png" alt="내 차, G70 3D 모델" width="100%"><br><b>내 차</b> · 3D 모델. <code>scripts/car3d_g70.py</code>의 미리보기 그림(헤드유닛 렌더러가 아님)</td><td><img src="docs/images/g70/race.png" alt="레이스" width="100%"><br><b>레이스</b></td></tr>
 <tr><td><img src="docs/images/g70/apex.png" alt="에이펙스" width="100%"><br><b>에이펙스</b></td><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td></tr>
 <tr><td><img src="docs/images/g70/gauges.png" alt="게이지" width="100%"><br><b>게이지</b></td><td><img src="docs/images/g70/tacho.png" alt="타코" width="100%"><br><b>타코</b></td></tr>
+<tr><td><img src="docs/images/g70/g70-apex.png" alt="G70 에이펙스" width="100%"><br><b>G70 에이펙스</b> · 이 포크의 화면</td><td><img src="docs/images/g70/g70-custom.png" alt="커스텀, 예시 레이아웃" width="100%"><br><b>커스텀</b> · 휴대폰에서 보낸 레이아웃(예시)</td></tr>
 </table>
 
-화면은 모두 22개이고 구성은 원작과 같습니다. 화면별 설명은 [원작 README](https://github.com/reikop/veloster-n-dashboard/blob/main/README_ko.md#화면)에 있습니다. 차량 그림은 G70 탑뷰이며 마블 화이트, 레이싱 그레이, 타이타늄 블랙, 로열 블루, 라피스 블루, 블레이징 레드 여섯 색 중에서 고르면 저장됩니다. 내 차 화면은 이 포크가 직접 만든 G70 3D 모델을 같은 색으로 보여줍니다. 문과 램프는 손으로만 움직이고 실제 차 상태는 아직 따라가지 않습니다.
+화면은 모두 24개입니다. 원작의 22개에 이 포크가 만든 **G70 에이펙스**와 **커스텀**을 더했습니다. 원작 화면 설명은 [원작 README](https://github.com/reikop/veloster-n-dashboard/blob/main/README_ko.md#화면)에, 두 화면의 구성과 커스텀 파일 형식은 [디자인 문서](docs/DESIGN_ko.md)에 있습니다. 차량 그림은 G70 탑뷰이며 마블 화이트, 레이싱 그레이, 타이타늄 블랙, 로열 블루, 라피스 블루, 블레이징 레드 여섯 색 중에서 고르면 저장됩니다. 내 차 화면은 이 포크가 직접 만든 G70 3D 모델을 같은 색으로 보여줍니다. 문과 램프는 손으로만 움직이고 실제 차 상태는 아직 따라가지 않습니다.
 
 ## 표시하는 값
 
@@ -35,6 +36,8 @@ PC에서 실제 화면 코드로 그린 그림입니다. 회전수·페달·조�
 
 ## 설치
 
+> 아직 이 저장소에 릴리스가 없습니다. 첫 릴리스 전에는 [직접 빌드해서 설치](INSTALL.md#직접-빌드해서-설치)를 따르세요.
+
 1. [최신 릴리스](https://github.com/shariest/g70-dashboard/releases/latest)에서 기기에 맞는 설치기 **하나**를 받습니다. 계기판과 '내 앱'은 설치기 안에 들어 있습니다.
 
    | 기기 | 파일 |
@@ -45,7 +48,7 @@ PC에서 실제 화면 코드로 그린 그림입니다. 회전수·페달·조�
    | 안드로이드 폰 (OTG) | `g70-installer-android.apk` |
 
 2. 차에서 엔지니어링 모드로 들어가 USB 포트를 디버깅으로 바꿉니다. 방법은 [G70 안내](docs/G70_ko.md#엔지니어링-모드-진입과-usb-디버깅-전환)에 그림과 함께 있습니다.
-3. USB A–A 데이터 케이블로 차와 컴퓨터를 연결하고 설치기에서 [설치]를 누릅니다. 설치기는 `ik19_kr`·API 17인 기기에만 설치합니다.
+3. 앞쪽 멀티박스 USB 포트와 컴퓨터를 A–A 데이터 연결로 잇고 설치기에서 [설치]를 누릅니다. A–A 케이블이 없으면 A–C 케이블과 다이소 C(암)→A(수) 젠더로 만들 수 있습니다([케이블 구성](INSTALL.md#usb-케이블)). 설치기는 `ik19_kr`·API 17인 기기에만 설치합니다.
 
 자세한 순서, 지우는 법, 안 될 때: [설치 안내](INSTALL.md)
 
@@ -59,11 +62,11 @@ PC에서 실제 화면 코드로 그린 그림입니다. 회전수·페달·조�
 ## 신호 조사 도구
 
 - **G70 Probe** (`apps/g70probe`): 내비 빌드, OEM 서비스, 차량 원시 데이터를 기록합니다. [사용법](apps/g70probe/README.md)
-- **G70 캡처** (`apps/phone`): 계기판이 블루투스로 보내는 원시 데이터를 안드로이드 폰에 저장합니다.
+- **G70 캡처** (`apps/phone`): 계기판이 블루투스로 보내는 원시 데이터를 안드로이드 폰에 저장하고, 커스텀 화면 레이아웃을 차로 보냅니다. [앱 구성](docs/DESIGN_ko.md#폰-앱-g70-캡처)
 
 ## 문서
 
-[G70 안내](docs/G70_ko.md) · [설치 안내](INSTALL.md) · [문서 목록](docs/README.md) · [빌드·테스트](docs/BUILD.md) · [보안·검증](SECURITY_ko.md) · [출처·서명](NOTICE.md)
+[G70 안내](docs/G70_ko.md) · [설치 안내](INSTALL.md) · [화면·앱 디자인](docs/DESIGN_ko.md) · [문서 목록](docs/README.md) · [빌드·테스트](docs/BUILD.md) · [보안·검증](SECURITY_ko.md) · [출처·서명](NOTICE.md)
 
 ## 원작과 라이선스
 

@@ -20,9 +20,10 @@ Drawn on a PC by the real screen code. Engine speed, pedal, steering angle, volt
 <tr><td><img src="docs/images/g70/mycar-3d.png" alt="My Car, the G70 3D model" width="100%"><br><b>My Car</b> · the 3D model, previewed by <code>scripts/car3d_g70.py</code> (not the head unit's renderer)</td><td><img src="docs/images/g70/race.png" alt="Race" width="100%"><br><b>Race</b></td></tr>
 <tr><td><img src="docs/images/g70/apex.png" alt="Apex" width="100%"><br><b>Apex</b></td><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td></tr>
 <tr><td><img src="docs/images/g70/gauges.png" alt="Gauges" width="100%"><br><b>Gauges</b></td><td><img src="docs/images/g70/tacho.png" alt="Tacho" width="100%"><br><b>Tacho</b></td></tr>
+<tr><td><img src="docs/images/g70/g70-apex.png" alt="G70 APEX" width="100%"><br><b>G70 APEX</b> · this fork's page</td><td><img src="docs/images/g70/g70-custom.png" alt="CUSTOM with the sample layout" width="100%"><br><b>CUSTOM</b> · a layout sent from the phone (sample)</td></tr>
 </table>
 
-There are 22 screens, laid out as in the original project; the [original README](https://github.com/reikop/veloster-n-dashboard#screens) describes each. The car is drawn as a G70 seen from above in one of six factory paints (Marble White, Racing Gray, Titanium Black, Royal Blue, Lapis Blue, Blazing Red); the choice is saved. My Car shows a 3D model of the G70 made for this fork, in the same paint; its doors and lamps are moved by hand and do not follow the car yet.
+There are 24 screens: the original project's 22, described in its [README](https://github.com/reikop/veloster-n-dashboard#screens), plus this fork's **G70 APEX** and **CUSTOM** ([design and layout format, Korean](docs/DESIGN_ko.md)). The car is drawn as a G70 seen from above in one of six factory paints (Marble White, Racing Gray, Titanium Black, Royal Blue, Lapis Blue, Blazing Red); the choice is saved. My Car shows a 3D model of the G70 made for this fork, in the same paint; its doors and lamps are moved by hand and do not follow the car yet.
 
 ## Readings
 
@@ -35,6 +36,8 @@ Every reading was fitted on one parked car. The sign of the G readings and the p
 
 ## Install
 
+> This repository has no release yet. Until the first one, follow [building and installing from source (Korean)](INSTALL.md#직접-빌드해서-설치).
+
 1. Download **one** installer for your device from the [latest release](https://github.com/shariest/g70-dashboard/releases/latest). The dashboard and My Apps are inside it.
 
    | Device | File |
@@ -45,7 +48,7 @@ Every reading was fitted on one parked car. The sign of the G readings and the p
    | Android phone (OTG) | `g70-installer-android.apk` |
 
 2. In the car, enter engineering mode and switch the USB port to debugging. The [G70 guide](docs/G70.md) shows how, with a picture.
-3. Connect the car and the computer with a USB A–A data cable and press Install. The installers install only on a device that is `ik19_kr` with API 17.
+3. Connect the front multibox USB port to the computer with an A-to-A data link and press Install. Without an A-to-A cable, a USB A-to-C cable plus a USB-C (female) to USB-A (male) adapter does the same ([cable, Korean](INSTALL.md#usb-케이블)). The installers install only on a device that is `ik19_kr` with API 17.
 
 Step by step, uninstalling and troubleshooting (Korean): [INSTALL.md](INSTALL.md)
 

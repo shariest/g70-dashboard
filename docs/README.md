@@ -7,7 +7,8 @@
 | Document | English | 한국어 |
 | --- | --- | --- |
 | What was checked on a G70, signal map, engineering mode, updates | [G70 guide](G70.md) | [G70 안내](G70_ko.md) |
-| Install, uninstall and troubleshooting | — | [설치 안내](../INSTALL.md) |
+| Install, uninstall and troubleshooting, the USB cable | — | [설치 안내](../INSTALL.md) |
+| The G70 APEX and CUSTOM pages, the CUSTOM layout format, My Apps and the G70 Capture phone app | — | [화면·앱 디자인](DESIGN_ko.md) |
 | Installers | — | [설치기](../installer/README.md) |
 | Signal probe | [G70 Probe](../apps/g70probe/README.md) | |
 

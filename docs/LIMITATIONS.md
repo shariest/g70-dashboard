@@ -1,6 +1,8 @@
 # 지원 범위와 한계
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
+[Documentation / 문서 안내](README.md) · [Status / 확인 범위](G70.md#not-supported-yet)
 
 ## 호환성과 검증
 
@@ -33,7 +35,7 @@ v5 `HscanDataClient`는 **product와 incremental이 위 값과 정확히 일치�
 
 - v9 [실행 바로가기](QUICK_ENTRY_ko.md)는 표준 Android 오버레이·알림·서비스이며 기본값은 OFF입니다. 사용자가 켠 경우에만 부팅 후 작은 바로가기 복원을 요청합니다. 계기판·내 앱 화면 자체를 자동으로 열지 않습니다.
 - 표준 방식으로 설계했다는 것과 모든 기기에서 표시·접근 가능하다는 것은 다릅니다. 오버레이가 거부되면 알림을 유지하지만 순정 UI가 알림도 숨길 수 있습니다. 강제 종료·기기 정책·권한이 복원을 막을 수 있으며 화면 터치와 정상 재부팅 확인이 필요합니다.
-- 새 설치 도구는 지원 빌드를 확인합니다. v9 바로가기의 범용 구조가 차량 데이터 호환성이나 설치 허용 범위를 넓히지는 않습니다. [OEM 메뉴 수정](MENU_ENTRY_ko.md)은 선택형 대안으로 별도 원본 APK·ODEX 일치를 요구합니다.
+- 새 설치 도구는 지원 빌드를 확인합니다. v9 바로가기의 범용 구조가 차량 데이터 호환성이나 설치 허용 범위를 넓히지는 않습니다. [OEM 메뉴 수정](https://github.com/reikop/veloster-n-dashboard/blob/main/docs/MENU_ENTRY_ko.md)은 선택형 대안으로 별도 원본 APK·ODEX 일치를 요구합니다.
 
 - 독립 앱은 순정 N 모드에 넣었던 버튼이 사라지는 문제를 피하기 위한 구성입니다. 순정 버튼 자체의 원인을 수정하는 패치는 아닙니다.
 - ‘내 앱’의 USB 버튼은 OEM USB 모드를 요청하고, 재시작은 `REBOOT` 권한을 사용합니다. 기기 정책에 따라 거절될 수 있습니다. Bluetooth 검색/페어링도 선택한 동작에 따라 상태를 변경합니다.
@@ -50,4 +52,4 @@ ZIP 암호로 펌웨어를 풀 수 있다는 것과 수정 OTA를 서명할 수 
 
 순정 펌웨어·프레임워크·홈 APK·서명 개인키를 이 공개 패키지에 추가해서는 안 됩니다. 공개 폴더만으로 OEM 시스템이나 OTA를 재빌드할 수는 없습니다.
 
-현재 다국어 배포는 G70 계기판 v6·내 앱 v10입니다. 10/27 두 앱 설치·readback 해시 일치와 내 앱 가장자리 버튼 재실행을 확인했습니다. 완전 전원 종료 후 복원·장시간 동작은 미검증입니다. [현재 확인 범위](STATUS.md#한국어). 차량 데이터 처리와 기본 지원 빌드는 그대로이며, 언어 선택이 해외 사양 호환성을 추가하지 않습니다. [언어 안내](LANGUAGES.md).
+현재 다국어 배포는 G70 계기판 v6·내 앱 v10입니다. 10/27 두 앱 설치·readback 해시 일치와 내 앱 가장자리 버튼 재실행을 확인했습니다. 완전 전원 종료 후 복원·장시간 동작은 미검증입니다. [현재 확인 범위](G70_ko.md#아직-지원하지-않는-것). 차량 데이터 처리와 기본 지원 빌드는 그대로이며, 언어 선택이 해외 사양 호환성을 추가하지 않습니다. [언어 안내](LANGUAGES.md).

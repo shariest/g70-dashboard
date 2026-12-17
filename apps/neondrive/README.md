@@ -1,5 +1,7 @@
 # Neon Drive / 네온 드라이브
 
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](../../docs/G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](../../docs/G70.md) only.
+
 G70 계기판의 `네온 드라이브` 화면 소스입니다. 따로 설치하는 단독 앱은 없습니다. 계기판 빌드(`scripts/build.py dashboard`)가 이 폴더의 소스를 함께 넣습니다.
 
 80년대 네온 시티팝 분위기의 직선 고속도로를 달리는 스크린세이버형 화면입니다. 게임이 아니며, 화면 속 벨로스터 N이 실제 차량의 **가속페달·브레이크·좌우 방향지시등·비상등·조향**과 속도를 따라 움직입니다. 핸들을 돌리면 도로가 그쪽으로 휘고(주행 중) 차체가 기웁니다.

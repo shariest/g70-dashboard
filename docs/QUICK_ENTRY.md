@@ -1,18 +1,20 @@
 # My Apps shortcuts and floating dashboard
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
+[Documentation / 문서 안내](README.md) · [Status / 확인 범위](G70.md#not-supported-yet)
 
 See [Language settings](LANGUAGES.md) for Korean/English selection. Button labels follow the chosen app language.
 
-**English** | [한국어](QUICK_ENTRY_ko.md) | [Installation](INSTALL_EN.md)
+**English** | [한국어](QUICK_ENTRY_ko.md) | [Installation](../INSTALL.md)
 
 My Apps offers an **optional edge button and persistent notification**. These use standard Android services/windows rather than vehicle-specific OEM menu hooks. They do not replace the factory home screen. “Generic entry” describes this design; it does **not** establish compatibility with every head unit or Android version.
 
-Version 1.18.1 offers three edge button sizes. Restoration after a full power cycle remains unverified in the car. [Verification by version](STATUS.md)
+Version 1.18.1 offers three edge button sizes. Restoration after a full power cycle remains unverified in the car. [Verification by version](G70.md#not-supported-yet)
 
 ## First installation — finish before disconnecting
 
-1. Follow [Installation](INSTALL_EN.md). The guided installer opens My Apps after checking the installed APKs. If needed, open it explicitly:
+1. Follow [Installation](../INSTALL.md). The guided installer opens My Apps after checking the installed APKs. If needed, open it explicitly:
 
    ```sh
    adb -s YOUR_DEVICE_SERIAL shell am start -n com.github.shariest.g70.carplayhub/.HubActivity
@@ -72,7 +74,7 @@ After explicitly enabling a mode, boot or app replacement requests restoration o
 | --- | --- |
 | My Apps still shows OFF | Select a mode and Save; installation does not opt you in. |
 | Overlay error shown, notification remains | The system denied or could not create the overlay. If notifications are accessible, use that entry. On systems offering “display over other apps,” check that permission. |
-| Neither overlay nor notification is accessible | Keep ADB connected. The standard route is not usable on this UI; inspect the error and use a compatible launcher or the exact-build [optional OEM menu route](MENU_ENTRY.md). |
+| Neither overlay nor notification is accessible | Keep ADB connected. The standard route is not usable on this UI; inspect the error and use a compatible launcher or the exact-build [optional OEM menu route](https://github.com/reikop/veloster-n-dashboard/blob/main/docs/MENU_ENTRY.md). |
 | Disappears after force-stop | Android can suppress startup for stopped apps. Reopen My Apps explicitly; its existing enabled setting is restored. Force-stop is not the OFF setting. |
 | Disappears only after a full reboot | Reopen My Apps via ADB and confirm its saved mode. Record whether the service/notification appears. OEM boot/service restrictions remain a possible limit; do not reinstall repeatedly. |
 | My Apps opens, but dashboard fails | Check the dashboard installation and OEM library compatibility separately. A working shortcut does not establish vehicle telemetry support. |

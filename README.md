@@ -1,212 +1,70 @@
-# Veloster N Dashboard
+# Genesis G70 Dashboard
 
 **English** | [한국어](README_ko.md)
 
-A standalone dashboard for the Veloster N factory head unit, with **My Apps** for opening your dashboard and installed apps. Korean and English included. Installs alongside factory N Mode.
+A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for the factory head unit of the Korean-market 2019 Genesis G70 2.0T (Standard Gen5, product `ik19_kr`). It only reads data the car already sends to the head unit and sends nothing to the car. Not an official Genesis or Hyundai app.
 
-[Install](#install) · [Compatibility & status](docs/STATUS.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md)
+> **An early version (0.0.2) that has not run on a car yet.** The signal decoding was fitted to data captured on a real car, but the apps, installers and updates in this repository have passed host tests only. The [G70 guide](docs/G70.md) separates what was checked from what was not.
 
-[![CI](https://github.com/reikop/veloster-n-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/reikop/veloster-n-dashboard/actions/workflows/ci.yml) [![CodeQL](https://github.com/reikop/veloster-n-dashboard/actions/workflows/codeql.yml/badge.svg)](https://github.com/reikop/veloster-n-dashboard/actions/workflows/codeql.yml)
+[Install](#install) · [G70 guide](docs/G70.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md) · [Releases](https://github.com/shariest/g70-dashboard/releases/latest)
 
-G70 Dashboard uses the Internet permission for its local Bluetooth PAN server and app updates. My Apps has no Internet permission. [Permissions and release verification](SECURITY.md)
-
-## v1.19.1 · Phone connectivity, app updates and N Web lap timing
-
-[Download](https://github.com/reikop/veloster-n-dashboard/releases/tag/v1.19.1) · [Full release notes (Korean)](docs/releases/v1.19.1.md) · [All 22 screens](#screens) · [USB update](docs/USB_UPDATE.md#english)
-
-**Use an installer for a first installation.** To upgrade both car apps from v1.18.1, use an installer or USB. For subsequent releases, open the **phone icon → 앱 업데이트** on the head unit. Mobile data charges may apply to automatic checks and downloads.
-
-Choose a paired device under **phone icon → 연결 설정** to enable automatic connection at ignition and recovery. The panel shows estimated app internet usage for this connection and lets you disable automatic connection. The head unit must support Bluetooth PAN tethering. Hands-free pairing alone is insufficient. This release leaves the factory Bluetooth app unchanged. [Setup and updates](pan/README.md#english)
-
-On the phone or tablet providing tethering, scan the **QR code** or visit `http://g70.local:8787`. The five Korean-language tabs offer destination search, eight gauges, circuits, a logbook with on-device fuel receipt recognition and dashboard settings backups.
-
-![Tablet preview showing position, lap times and N CUSTOM at Inje Speedium](docs/images/nweb-laps.png)
-
-**서킷** shows position on six circuits, five recent laps, session best and sector splits. Tap the map to see up to 200 m ahead, or the lateral G row to compare each bend with the previous lap.
-
-| Forward view | Peak lateral G by bend | Overview |
-| --- | --- | --- |
-| ![Forward view](docs/images/nweb-approach.png) | ![Bend comparison](docs/images/nweb-corner.png) | ![Web instruments](docs/images/nweb-gauges.png) |
-
-The [N CUSTOM panel](docs/images/nweb-custom.png) compares reported values with editable presets across nine equipment-dependent options. Saving a preset never changes the vehicle. [Usage and limits](webapp/README.md#english) · [Download interactive preview](https://github.com/reikop/veloster-n-dashboard/releases/download/v1.19.1/g70-web-preview.html)
-
-The Korean taxi meter has a revised face and controls. The retro VFD now centres its missing-gear indicator.
-
-| Music only | My Car · Racetrack |
-| --- | --- |
-| ![Music player and size controls](docs/images/float-player-en.png) | ![Veloster N on the outdoor track](docs/images/screens/en/21-car3d.png) |
-
-| 12 F1 wheel layouts | My Apps |
-| --- | --- |
-| ![N Carbon and the team wheel picker](docs/images/f1-wheels-en.png) | ![Dashboard shortcut and favourite apps](docs/images/my-apps-en.png) |
-| Tap the logo to choose a wheel. Hold a small instrument to change its reading. | Open the dashboard on the left. Pick an app or a tool on the right. [Edit app list](docs/images/my-apps-editor-en.png) |
-
-These screenshots come from an emulator with simulated driving and music data.
-
-- **N APEX** groups data by Corner, Engine and Tyres. **Drag** plots speed, rpm and gear changes over the first 12 seconds of a run.
-- **My Car** cycles through six camera angles in Auto. Retro has nine interiors including VFD, and Cassette matches the tape colour to the album cover.
-- **Floating gauges** over other apps and **navigation guidance** inside the dashboard can each be moved. [Floating window and shortcut setup](docs/QUICK_ENTRY.md)
-
-<details>
-<summary>See an earlier version in the owner's car</summary>
-
-<img src="docs/images/dashboard-overview-in-car.jpg" alt="G70 Dashboard overview on the Korean Veloster N factory head unit" width="480">
-
-Owner-provided in-car photo. Missing readings display a dash. Location/camera metadata has been removed; image pixels are unchanged.
-
-</details>
-
-## Features
-
-| G70 Dashboard | My Apps |
-| --- | --- |
-| 22 screens with entry animations, N APEX, 12 F1 wheels and nine Retro interiors | Dashboard tile, four apps per page and an editable list |
-| 3D My Car, five Korean plate styles, automatic camera and lap timer for six Korean tracks | Default apps, tools, Bluetooth pairing and connection checks |
-| Editable gauges and graphs, 20 themes, favourites, screen order and drive-mode switching | Classic, Wide and Mini edge buttons and notification shortcut |
-| RPM, temperatures, TPMS, TCS/ESC/ABS, floating instruments, navigation and media controls | Star button status and USB update |
-| Korean and Japanese fares, best runs, engine sound, shift alert, speed chime, settings backup and [fonts](docs/FONTS.md) | Language choice, engineering mode, USB debugging and restart confirmation |
-
-Floating window, settings backup, records room, themes, screen list, race/Λ/tacho screens, sounds, regional taxi fares and the owner installers are adapted from the i30 PD port [sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard) (MIT). Owner install guide: [INSTALL.md](INSTALL.md).
-
-Vehicle telemetry uses existing receive paths without adding ECU diagnostic requests. Missing or expired readings stay unknown. Bluetooth album-art reception, exhaust temperature and e-LSD remain unresolved. Wireless CarPlay is unavailable. Installation always needs confirmation. [Full limitations](docs/LIMITATIONS.md)
+[MIT licensed](LICENSE). A fork of [reikop/veloster-n-dashboard](https://github.com/reikop/veloster-n-dashboard) (for the Veloster N, MIT) v1.19.1, adapted to the G70.
 
 ## Screens
 
-Use the tabs for favourites and the nine-dot button for all 22 screens. Choose their order, visibility and favourites in **Settings → Screens**.
-
-We updated the Taxi, My Car and floating settings screenshots in the v1.18.0 gallery. All captures use an **800×480 Android emulator**. The [capture build](scripts/emulator_screens.py) uses simulated driving, launch, music and guidance inputs. Fonts may differ on the head unit. Neon Drive is in demo mode, Circuit is waiting for GPS and Retro has no turn signals. My Car's test controls operate the lights, doors, bonnet and hatch in these pictures.
+Drawn on a PC by the real screen code. Engine speed, pedal, steering angle, voltage and the like are one captured moment from the car; the road speed is an example value. Readings the G70 does not provide show a dash.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/01-overview.png" alt="Overview" width="100%"><br><b>1. Overview</b> · Every value at a glance</td><td width="50%" valign="top"><img src="docs/images/screens/en/02-f1.png" alt="F1" width="100%"><br><b>2. F1</b> · McLaren layout · tap the logo to pick a wheel</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/03-gauges.png" alt="Gauges" width="100%"><br><b>3. Gauges</b> · Your chosen gauges</td><td width="50%" valign="top"><img src="docs/images/screens/en/04-graphs.png" alt="Graphs" width="100%"><br><b>4. Graphs</b> · Values over time</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/05-performance.png" alt="Performance" width="100%"><br><b>5. Performance</b> · N Performance screen</td><td width="50%" valign="top"><img src="docs/images/screens/en/06-taxi.png" alt="Taxi" width="100%"><br><b>6. Taxi</b> · The horse on the Korean meter gallops with vehicle speed. Switch to the <a href="docs/images/screens/en/06-taxi-jp.png">Japanese meter</a> at any time. Both fares keep running.</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/07-records.png" alt="Records" width="100%"><br><b>7. Records</b> · Acceleration runs and peaks</td><td width="50%" valign="top"><img src="docs/images/screens/en/08-race.png" alt="Race" width="100%"><br><b>8. Race</b> · Shift lights · tyres · G-ball</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/09-lambda.png" alt="Lambda" width="100%"><br><b>9. Lambda</b> · Λ rpm and speed</td><td width="50%" valign="top"><img src="docs/images/screens/en/10-tacho.png" alt="Tacho" width="100%"><br><b>10. Tacho</b> · Round rpm · downshift</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/11-neon.png" alt="Neon Drive" width="100%"><br><b>11. Neon Drive</b> · Pixel-art drive screen</td><td width="50%" valign="top"><img src="docs/images/screens/en/12-night.png" alt="Night" width="100%"><br><b>12. Night</b> · Night minimal</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/14-hud.png" alt="HUD" width="100%"><br><b>13. HUD</b> · Fighter HUD</td><td width="50%" valign="top"><img src="docs/images/screens/en/15-gcircle.png" alt="G circle" width="100%"><br><b>14. G circle</b> · Friction circle · G trail</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/16-warp.png" alt="Warp" width="100%"><br><b>15. Warp</b> · Starship warp</td><td width="50%" valign="top"><img src="docs/images/screens/en/17-drag.png" alt="Drag" width="100%"><br><b>16. Drag</b> · Starting lights, 0–100 km/h, rpm and shift times</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/18-cassette.png" alt="Cassette" width="100%"><br><b>17. Cassette</b> · Album cover, moving tape and playback counter · Pedal (%) and boost (bar)</td><td width="50%" valign="top"><img src="docs/images/screens/en/19-show.png" alt="Show" width="100%"><br><b>18. Show</b> · Powerband · boost · G circle</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/20-circuit.png" alt="Circuit" width="100%"><br><b>19. Circuit</b> · Circuit map · lap times</td><td width="50%" valign="top"><img src="docs/images/screens/en/21-car3d.png" alt="My Car" width="100%"><br><b>20. My Car</b> · 3D model with live lamps and steering</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/21-car3d-doors.png" alt="My Car" width="100%"><br><b>20. My Car</b> · doors and bonnet open (test buttons)</td><td width="50%" valign="top"><img src="docs/images/screens/en/21-car3d-hatch.png" alt="My Car" width="100%"><br><b>20. My Car</b> · right doors and hatch open (test buttons)</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-1.png" alt="Twin pods" width="100%"><br><b>21. Retro</b> · Twin pods (tap right for the next style, left for the previous)</td><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-2.png" alt="Green arcs" width="100%"><br><b>21. Retro</b> · Green arcs</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-3.png" alt="Curved tach" width="100%"><br><b>21. Retro</b> · Curved tach</td><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-4.png" alt="LED matrix" width="100%"><br><b>21. Retro</b> · LED matrix</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-5.png" alt="Rainbow" width="100%"><br><b>21. Retro</b> · Rainbow</td><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-6.png" alt="Perspective road" width="100%"><br><b>21. Retro</b> · Perspective road</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-7.png" alt="Amber triple" width="100%"><br><b>21. Retro</b> · Amber triple</td><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-8.png" alt="Twin circles" width="100%"><br><b>21. Retro</b> · Twin circles</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/22-retro-9.png" alt="VFD" width="100%"><br><b>21. Retro</b> · VFD (tap left from the first style)</td><td width="50%" valign="top"><img src="docs/images/screens/en/23-apex-corner.png" alt="N APEX · Corner" width="100%"><br><b>22. N APEX</b> · Corner</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/images/screens/en/23-apex-engine.png" alt="N APEX · Engine" width="100%"><br><b>22. N APEX</b> · Engine</td><td width="50%" valign="top"><img src="docs/images/screens/en/23-apex-tyres.png" alt="N APEX · Tyres" width="100%"><br><b>22. N APEX</b> · Tyres</td></tr>
+<tr><td width="50%"><img src="docs/images/g70/startup.png" alt="Startup" width="100%"><br><b>Startup</b></td><td width="50%"><img src="docs/images/g70/overview.png" alt="Overview" width="100%"><br><b>Overview</b></td></tr>
+<tr><td><img src="docs/images/g70/performance.png" alt="Performance, Marble White" width="100%"><br><b>Performance</b> · Marble White</td><td><img src="docs/images/g70/performance-blue.png" alt="Performance, Royal Blue" width="100%"><br><b>Performance</b> · tap the car to change its colour</td></tr>
+<tr><td><img src="docs/images/g70/mycar-3d.png" alt="My Car, the G70 3D model" width="100%"><br><b>My Car</b> · the 3D model, previewed by <code>scripts/car3d_g70.py</code> (not the head unit's renderer)</td><td><img src="docs/images/g70/race.png" alt="Race" width="100%"><br><b>Race</b></td></tr>
+<tr><td><img src="docs/images/g70/apex.png" alt="Apex" width="100%"><br><b>Apex</b></td><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td></tr>
+<tr><td><img src="docs/images/g70/gauges.png" alt="Gauges" width="100%"><br><b>Gauges</b></td><td><img src="docs/images/g70/tacho.png" alt="Tacho" width="100%"><br><b>Tacho</b></td></tr>
 </table>
 
-Two-digit screen numbers stay the same when you reorder the list. **Performance** pairs a tachometer with a speedometer. **Night** shows engine speed as a dim arc around the speed readout. **Retro** pairs nine digital clusters with period interiors, from walnut and brass to smoked glass. Tap the right half for the next style or the left half for the previous one.
+There are 22 screens, laid out as in the original project; the [original README](https://github.com/reikop/veloster-n-dashboard#screens) describes each. The car is drawn as a G70 seen from above in one of six factory paints (Marble White, Racing Gray, Titanium Black, Royal Blue, Lapis Blue, Blazing Red); the choice is saved. My Car shows a 3D model of the G70 made for this fork, in the same paint; its doors and lamps are moved by hand and do not follow the car yet.
 
-### F1 wheels and instrument editing
+## Readings
 
-On **F1**, tap the **logo or team name** at the bottom centre to choose between N Carbon and 11 designs inspired by the 2026 F1 teams. The app remembers your wheel. The gear indicator moves with the layout. The 15 shift lights fill from green through red to blue. Use the upper **− / +** buttons to adjust the shift target in 100 rpm steps. The lower side buttons skip tracks. Tap the song at bottom left to expand the cover art and progress bar.
+| State | Readings |
+| --- | --- |
+| Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, intake pressure (boost), road speed |
+| Not found yet (shown as a dash) | Tyre pressure and temperature, oil temperature, intake temperature, outside temperature, fuel level, engine load, drive mode, door and lamp state |
 
-Every wheel has a different instrument layout and default readings. Ferrari groups three engine temperatures, Mercedes pairs power and torque with battery data, Williams shows all four tyre pressures and Alpine plots G forces alongside steering angle. Red Bull’s TO TARGET shows the rpm remaining to the selected threshold. These are original layouts designed around the available vehicle data. Power, torque and boost are calculated. [F1 with music expanded](docs/images/f1-media-en.png)
-
-**Hold a field** on F1, a gauge or a graph to edit it. Choose a category on the left, compare live readings and tap the one you want. Each wheel remembers its own fields, including when the music panel is open. **Back to the default** restores just that field. Gauges also offer live dial, bar and number previews, slot swapping and a separate confirmation before resetting the full layout.
-
-<table>
-<tr><td width="50%" valign="top"><img src="docs/images/gauge-reading-en.png" alt="Compare live readings" width="100%"><br>Compare live readings</td><td width="50%" valign="top"><img src="docs/images/gauge-style-en.png" alt="Dial, bar and number previews" width="100%"><br>Dial, bar and number previews</td></tr>
-</table>
-
-### Drag starts and timing
-
-When you open **Drag**, the pairs of lamps light up in order from top to bottom, then fade out together without sound. The 15 shift lights above the speed readout fill from green through amber to red as you approach the RPM target set in **F1**. When an upshift is due, they pulse blue and **SHIFT ↑** appears.
-
-The graph records the first 12 seconds after launch. Read speed in blue on the left scale and RPM in amber on the right. A white line marks each new gear signal. **1→2  2.81 s** means the change from first to second was detected 2.81 seconds after launch. Labels shorten when shifts are close together.
-
-Tap **Arm** in **Drag** to see a safety reminder before each run. Check your surroundings, tap **Confirm and arm** and stay stopped. **Cancel** or Back closes the reminder without arming the timer. Each of the three amber lights gives a short beep. Green gives a longer, higher tone. Two low notes signal a false start. Tap the speaker next to **DRAG** to mute just the start tones. The app remembers your choice. Adjust the level in **Settings → Sound → Effects volume**.
-
-<table>
-<tr><td width="50%" valign="top"><img src="docs/images/green-en.png" alt="Green start lights" width="100%"><br>Green start lights</td><td width="50%" valign="top"><img src="docs/images/trace-en.png" alt="Speed, rpm and shifts over 12 seconds" width="100%"><br>Speed, rpm and shifts over 12 seconds</td></tr>
-</table>
-
-### My Car in 3D
-
-In **My Car**, use the top row to change the paint, scene, plate and viewing angle. Pick Blue showroom, Coastal sunset, Racetrack or Han River. If you saved Pit garage, the outdoor Racetrack now opens in its place. During longer switches, the current scene stays visible with a loading indicator and the name of the next scene. **Controls** lets you test the doors and lights on the model.
-
-Choose **Auto** for six moving camera views, including a low wheel shot and a view from the driver’s seat. The steering wheel follows the measured steering angle. The front wheels turn according to the steering ratio. The sequence starts at 4 km/h. Stopping, reversing, applying the parking brake or losing speed data returns you to the manual view until the conditions allow it to resume. Tap the screen when the toolbar is hidden, drag the car or select a fixed view to turn Auto off. The app remembers your choice. This feature controls the 3D camera only.
-
-### N APEX and Race
-
-Open **N APEX** from the nine-dot screen list. Speed, gear and rpm stay on the left. Select Corner for the two-second G trace, steering angle, throttle and brake pressure. Engine shows ten seconds of boost, power, torque and four temperatures. Tyres pairs each wheel’s pressure with its speed and shows battery voltage and charge. On Tyres, choose **Side** (default), **Top** or **Number**. Number hides the car and enlarges the pressures. The app remembers your panel and tyre view. The smaller tyre displays on Performance, Race and the floating panel use the top view. Power, torque and boost are calculated. The red band on the tachometer follows the shift alert target set on F1.
-
-On **Race**, tap the speed cell to open the music panel. Use previous, play/pause and next with supported sources. Tap speed again to return to the tyre and steering instruments.
-
-In Retro, **Rainbow, Perspective road and VFD** flash once as the display powers on. While driving, a slight ripple and faint static occasionally cross the glass without sound.
-
-### Cassette and Taxi
-
-**Cassette** requests the current track when you open or return to the deck. It picks one of 14 colour families when the source supplies cover art. As the song advances, tape moves from the left reel to the right. The left needle shows accelerator position (%) and the right shows calculated boost (bar). The boost scale starts at 1.0 bar and expands in 0.5 bar steps when needed.
-
-**Taxi** starts two estimates together using the Korean region at departure and the Tokyo tariff. Switch between KR and JP without losing the distance, time or fares. Payment finalises both amounts. Vacant or Cancel clears both.
-
-The Korean display draws on 1990s electronic taxi meters. Tap a colored key or its label. The fifth key switches to the Japanese meter. The amounts under N Performance show the base fare and extra charges as they appear on the receipt. The Korean meter’s horse cycles through five vector poses at a pace set by vehicle speed. Unlit legs, hooves and tail segments remain faintly visible.
-
-### Floating window and navigation
-
-Open **Settings → Floating → Presets → Music only** for a dedicated player. Choose from four sizes. The player remembers its size separately from the gauges. For gauges, choose the N look and a driving, temperature, tyre or custom set. Drag the window over another app and release it to show size and content controls for five seconds. Tap to return to the dashboard or hold to open My Apps.
-
-Drag the **navigation card** inside the dashboard to save its position for that screen. Tap it to dismiss the current turn while keeping lane and camera information. Live guidance needs the existing navigation patch. Neon Drive keeps the pixel-style turn cue at the top within 300 m of a turn.
-
-<table>
-<tr><td width="50%" valign="top"><img src="docs/images/floating-en.png" alt="Floating window size and readings" width="100%"><br>Floating window size and readings</td><td width="50%" valign="top"><img src="docs/images/guidance-en.png" alt="Turn and camera guidance" width="100%"><br>Turn and camera guidance</td></tr>
-</table>
-
-## Compatibility
-
-The guarded installer supports **Korean Veloster N JSN**, product `jsn_kr`, **Android 4.2.2 / API 17**, incremental build `eng.vmadmin.20250902.081552` (`250902`, `STD_H`). The dashboard requires the factory `automotive` library. Other models, regions, firmware and ordinary Android devices are not validated.
-
-**v1.19.1** has host and browser fixture coverage. In-car testing for this version is pending. [Verification by version](docs/STATUS.md)
+Every reading was fitted on one parked car. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
 
 ## Install
 
-You need the car parked with the engine running, and one of: a Windows or macOS computer, a Linux PC or Raspberry Pi, or an Android phone or tablet with a USB OTG adapter. Every installer carries both apps, so the car needs no internet.
+1. Download **one** installer for your device from the [latest release](https://github.com/shariest/g70-dashboard/releases/latest). The dashboard and My Apps are inside it.
 
-1. **Download** the installer for your device from the [latest release](https://github.com/reikop/veloster-n-dashboard/releases/latest):
+   | Device | File |
+   | --- | --- |
+   | Windows | `g70-installer-windows.zip` |
+   | macOS | `g70-installer-mac.zip` |
+   | Linux | `g70-installer-linux.zip` |
+   | Android phone (OTG) | `g70-installer-android.apk` |
 
-   | Device | File | Run |
-   | --- | --- | --- |
-   | Windows | `g70-installer-windows.zip` | unzip, double-click `G70계기판설치.cmd`, then **[설치]** in the window |
-   | macOS | `g70-installer-mac.zip` | unzip, open `G70 계기판 설치.app` (first time: System Settings → Privacy & Security → Open Anyway) |
-   | Android phone or tablet | `g70-installer-android.apk` | install it, connect with a USB-C → USB-A OTG adapter and an A-A cable (car – A-to-C adapter – C-to-A cable – A-to-C adapter – phone has also worked), tap **[설치]** |
-   | Linux / Raspberry Pi | `g70-installer-linux.zip` | `unzip g70-installer-linux.zip -d vn && cd vn && bash install.sh` |
+2. In the car, enter engineering mode and switch the USB port to debugging. The [G70 guide](docs/G70.md) shows how, with a picture.
+3. Connect the car and the computer with a USB A–A data cable and press Install. The installers install only on a device that is `ik19_kr` with API 17.
 
-2. **Engineering mode** on the car: Settings → **SW 정보/업데이트**, tap the hidden area left of the update buttons **5 times**, then the right one **once**, within 10 seconds. Password: `0567` in 2026, `1278` in 2027.
-3. **USB debugging**: Engineering mode → **Diagnosis → Factory Test**, send these three lines one at a time, pressing [SEND] after each:
+Step by step, uninstalling and troubleshooting (Korean): [INSTALL.md](INSTALL.md)
 
-   ```
-   0A 01
-   65 01
-   0A 02
-   ```
+## Updates
 
-   If My Apps or G70 Dashboard 1.11.0+ is already installed, **My Apps → USB 디버깅 → ON** or **G70 Dashboard settings → 정보 → USB 디버깅 ON** does the same.
-4. **Connect** the car's USB port to the computer (a data cable, not a charge-only one) and start the install. The installer checks it is a `jsn_kr` head unit on API 17 (another build number only shows a warning), installs both apps and opens My Apps on the car screen.
-5. **USB debugging turns off** by itself when you restart the engine.
+- **Wireless:** connect the phone's Bluetooth tethering, then Dashboard → phone icon → App update.
+- **USB stick:** `g70-usb-update.zip` from the release, or make the stick with the USB tool (`g70-usb-tool-windows.zip`, `g70-usb-tool-mac.zip`). [USB update](docs/USB_UPDATE.md)
 
-**Updates:** run the installer again; an app already at the same version is skipped. From 1.15.0 a USB stick works too ([USB update](docs/USB_UPDATE.md)). When a newer release is out, the Windows and macOS installers show an **[업데이트]** button that fetches the new installer (hash-checked) and opens it, the phone installer shows an update band, and the console installers ask.
+Both install only bundles for the G70 signed with this fork's key. Neither has been tried on a car.
 
-Removing, diagnostics files and troubleshooting: [owner install guide (Korean)](INSTALL.md) · [ADB connection](docs/ADB_EN.md) · [installer details](installer/README.md)
+## Signal research tools
+
+- **G70 Probe** (`apps/g70probe`): records the head unit build, OEM services and raw vehicle data. [How to run it](apps/g70probe/README.md)
+- **G70 Capture** (`apps/phone`): stores the raw data the dashboard sends over Bluetooth on an Android phone.
 
 ## Documentation
 
-| Guide | English | 한국어 |
-| --- | --- | --- |
-| 01 · Compatibility and verification | [Status](docs/STATUS.md) | [확인 범위](docs/STATUS.md#한국어) |
-| 02 · ADB and USB connection | [ADB](docs/ADB_EN.md) | [ADB 연결](docs/ADB.md) |
-| 03 · Install, update and recover | [Install](docs/INSTALL_EN.md) | [설치·복귀](docs/INSTALL.md) |
-| 04 · My Apps and shortcuts | [My Apps](docs/MY_APPS.md) · [Quick entry](docs/QUICK_ENTRY.md) | [내 앱](docs/MY_APPS_ko.md) · [바로가기](docs/QUICK_ENTRY_ko.md) |
-| 05 · Language settings | [Languages](docs/LANGUAGES.md) | [언어](docs/LANGUAGES.md#한국어) |
-| 06 · Development and research | [Documentation index](docs/README.md#development-and-research) | [개발·연구 색인](docs/README.md#development-and-research) |
+[G70 guide](docs/G70.md) · [Install guide](INSTALL.md) · [All documents](docs/README.md) · [Build and test](docs/BUILD.md) · [Security & verification](SECURITY.md) · [Sources and signing](NOTICE.md)
 
-<a id="source-and-tests"></a>
+## Origin and licence
 
-## Development
-
-[`apps/`](apps/) contains the two apps; [`shared/`](shared/) contains dashboard/UI/data code. [`compile-stubs/`](compile-stubs/) supplies build-only OEM declarations. [`scripts/`](scripts/) and [`tests/`](tests/) provide build, integrity and host checks. [`installer/`](installer/README.md) holds the owner installers (Windows, macOS, Linux).
-
-[Build and test](docs/BUILD.md) · [Research walkthrough](docs/RESEARCH.md)
-
-Project-authored code and documentation: [MIT](LICENSE). [Dependency and signing notices](NOTICE.md). The public AOSP test certificate is not a private publisher identity or an OTA key. Source builds are unsigned. OEM firmware/APKs, private logs, identifiers and signing keys are not distributed. Unofficial project; no manufacturer affiliation.
+[MIT](LICENSE). The original project is [reikop/veloster-n-dashboard](https://github.com/reikop/veloster-n-dashboard); the parts it took from [sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard) (MIT) are included as they were. The [G70 guide](docs/G70.md) lists which of the original's names were changed and what the fork left out.

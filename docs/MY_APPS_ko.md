@@ -1,6 +1,8 @@
 # 내 앱 — 앱 실행과 내비 설정 바로가기
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
+[Documentation / 문서 안내](README.md) · [Status / 확인 범위](G70.md#not-supported-yet)
 
 한국어·영어 선택과 업데이트 변경점은 [언어 안내](LANGUAGES.md)를 참고하세요. 버튼 문구는 선택한 언어에 따라 표시됩니다.
 
@@ -8,9 +10,9 @@
 
 **내 앱**은 G70 계기판·설치 앱·일부 내비 설정을 한곳에서 여는 별도 보조 앱입니다. 차량 값 수신 자체에 필요한 앱은 아니며 순정 홈을 교체하지 않습니다. 현재 배포 버전은 **`1.18.1`**(versionCode 28), 패키지는 `com.github.shariest.g70.carplayhub`입니다. 초기 실험에서 남은 패키지 이름이며 무선 CarPlay 구현을 뜻하지 않습니다.
 
-[두 앱이 포함된 설치기](https://github.com/reikop/veloster-n-dashboard/releases/latest) · [설치 안내](INSTALL.md) · [실행 바로가기](QUICK_ENTRY_ko.md) · [재부팅 후 실행](INSTALL.md#after-reboot)
+[두 앱이 포함된 설치기](https://github.com/reikop/veloster-n-dashboard/releases/latest) · [설치 안내](../INSTALL.md) · [실행 바로가기](QUICK_ENTRY_ko.md) · [재부팅 후 실행](../INSTALL.md)
 
-이전 v10에서 설치 파일의 해시와 순정 홈에서의 재실행을 확인했습니다. 이번 버전의 완전 전원 종료 후 바로가기 복원은 실차 확인 전입니다. [버전별 확인 범위](STATUS.md#한국어)
+이전 v10에서 설치 파일의 해시와 순정 홈에서의 재실행을 확인했습니다. 이번 버전의 완전 전원 종료 후 바로가기 복원은 실차 확인 전입니다. [버전별 확인 범위](G70_ko.md#아직-지원하지-않는-것)
 
 ## 내 앱 홈
 
@@ -41,11 +43,11 @@
 
 ## PC 없이 여는 방법
 
-[설치·ADB 첫 실행](INSTALL.md) 후 **바로가기 버튼 → 버튼 + 알림 → 저장**을 선택합니다. HOME으로 돌아가 가장자리의 작은 계기판 모양 버튼을 누르면 계기판, 길게 누르면 ‘내 앱’이 열립니다. 가장자리 버튼은 끌어서 위치를 옮길 수 있습니다. [자세한 바로가기 설정](QUICK_ENTRY_ko.md)을 참고하세요.
+[설치·ADB 첫 실행](../INSTALL.md) 후 **바로가기 버튼 → 버튼 + 알림 → 저장**을 선택합니다. HOME으로 돌아가 가장자리의 작은 계기판 모양 버튼을 누르면 계기판, 길게 누르면 ‘내 앱’이 열립니다. 가장자리 버튼은 끌어서 위치를 옮길 수 있습니다. [자세한 바로가기 설정](QUICK_ENTRY_ko.md)을 참고하세요.
 
 기본값은 OFF입니다. 켜 두면 내 앱이 부팅 후 바로가기 서비스 복원을 요청하지만 앱 화면을 자동으로 열지는 않습니다. 화면이 꺼지거나 잠기면 가장자리 버튼을 숨깁니다. 오버레이 표시가 차단되면 알림을 유지하지만 순정 UI에서 알림도 접근할 수 없을 수 있습니다. 강제 종료·시스템 정책이 복원을 막을 수 있으므로 실제 화면 재실행과 정차 상태의 별도 재부팅 확인이 필요합니다.
 
-호환 런처를 사용해도 됩니다. 별도 OEM 메뉴를 수정한 연구 차량에서는 **홈 → 전체 메뉴 2페이지 → 정보 → 내 앱** 경로를 확인했습니다. 일반 APK만 설치해서 이 메뉴가 생기지는 않습니다. 표준 바로가기와 다른 런처 모두 사용할 수 없을 때 선택형 [OEM 메뉴 절차](MENU_ENTRY_ko.md)를 검토하며, 지원 원본이 일치하는 경우에만 적용합니다. 사용할 진입점이 없다면 [ADB 재실행](INSTALL.md#after-reboot)을 사용합니다. 앱을 실행한 뒤 계속 PC 케이블을 연결해 둘 필요는 없습니다.
+호환 런처를 사용해도 됩니다. 별도 OEM 메뉴를 수정한 연구 차량에서는 **홈 → 전체 메뉴 2페이지 → 정보 → 내 앱** 경로를 확인했습니다. 일반 APK만 설치해서 이 메뉴가 생기지는 않습니다. 표준 바로가기와 다른 런처 모두 사용할 수 없을 때 선택형 [OEM 메뉴 절차](https://github.com/reikop/veloster-n-dashboard/blob/main/docs/MENU_ENTRY_ko.md)를 검토하며, 지원 원본이 일치하는 경우에만 적용합니다. 사용할 진입점이 없다면 [ADB 재실행](../INSTALL.md)을 사용합니다. 앱을 실행한 뒤 계속 PC 케이블을 연결해 둘 필요는 없습니다.
 
 ## 앱 목록 편집하기
 
@@ -60,7 +62,7 @@
 
 ## USB·블루투스·재시작 사용법
 
-**USB 디버깅:** ON을 선택한 뒤 [ADB 연결 확인](ADB.md)을 따릅니다. 화면에 ON으로 표시되는 것과 PC에 USB 장치가 나타나는 것은 별개입니다. 이미 설치된 ‘내 앱’을 열 수 있어야 사용할 수 있으므로 최초 ADB 진입 수단은 아닙니다.
+**USB 디버깅:** ON을 선택한 뒤 [ADB 연결 확인](G70_ko.md#엔지니어링-모드-진입과-usb-디버깅-전환)을 따릅니다. 화면에 ON으로 표시되는 것과 PC에 USB 장치가 나타나는 것은 별개입니다. 이미 설치된 ‘내 앱’을 열 수 있어야 사용할 수 있으므로 최초 ADB 진입 수단은 아닙니다.
 
 **블루투스:** 블루투스 연결 설정 → 주변 기기 검색 → 기기 선택 → 페어링 확인 순서입니다. 화면을 여는 것만으로 검색하거나 페어링하지 않습니다. 실제 GPS·오디오 연결에는 해당 앱과 지원 프로토콜이 필요합니다. BLE 검색과 XGPS160 데이터 수신은 구현하지 않았으므로 페어링만으로 활성화되지 않습니다.
 

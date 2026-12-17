@@ -1,5 +1,7 @@
 # 글꼴 관리 / Font manager
 
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
 **G70 계기판 → 설정(톱니) → 글꼴**에서 내비 전체의 기본 글꼴(순정 화면·내비·대부분의 앱)을 바꿉니다.
 
 ## 앱에 포함된 글꼴
@@ -45,7 +47,7 @@ Asta Sans는 현대자동차그룹 계열 42dot이 만든 글꼴로, Pleos Conne
 
 - `/system` 남은 공간 안에서만 복사합니다(파일당 40 MB 이하). 글꼴 모음(`.ttc`)은 지원하지 않습니다. 가변 글꼴은 기본 굵기 하나만 쓰입니다.
 - 자체 글꼴을 내장한 앱(이 계기판의 플로팅 창 등)은 바뀌지 않습니다.
-- 실차 확인 범위는 [STATUS.md](STATUS.md)를 따릅니다. 2026-11-25 기준 `amossu` 루트는 차주가 확인했고, 이 화면에서의 적용·재부팅 후 표시는 실차 미확인입니다(같은 방식의 수동 Asta Sans 적용은 2026-10-28 확인).
+- 실차 확인 범위는 [STATUS.md](G70.md#not-supported-yet)를 따릅니다. 2026-11-25 기준 `amossu` 루트는 차주가 확인했고, 이 화면에서의 적용·재부팅 후 표시는 실차 미확인입니다(같은 방식의 수동 Asta Sans 적용은 2026-10-28 확인).
 
 ---
 

@@ -1,5 +1,7 @@
 # 계기판의 휴대폰 연결과 앱 업데이트
 
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](../docs/G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](../docs/G70.md) only.
+
 [English](#english) · [N Web](../webapp/README.md) · [권한과 통신 범위](../SECURITY_ko.md)
 
 v1.19.1부터 내비의 계기판 앱에 자동 연결과 앱 업데이트 화면을 넣었습니다. 웹페이지를 열지 않아도 동작합니다.

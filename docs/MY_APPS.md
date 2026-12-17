@@ -1,6 +1,8 @@
 # My Apps — launcher and head-unit shortcuts
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
+[Documentation / 문서 안내](README.md) · [Status / 확인 범위](G70.md#not-supported-yet)
 
 See [Language settings](LANGUAGES.md) for Korean/English selection. Button labels follow the chosen app language.
 
@@ -8,9 +10,9 @@ See [Language settings](LANGUAGES.md) for Korean/English selection. Button label
 
 **My Apps (내 앱)** is a separate companion app for opening G70 Dashboard, other installed apps, and selected head-unit settings. It is not required for telemetry decoding, and it does not replace the factory home screen. The current release is **`1.18.1`** (versionCode 28), package `com.github.shariest.g70.carplayhub`. The historical package name does not mean that wireless CarPlay is implemented.
 
-[Download the installer for both apps](https://github.com/reikop/veloster-n-dashboard/releases/latest) · [Installation guide](INSTALL_EN.md) · [Quick-entry setup](QUICK_ENTRY.md) · [Reopening after reboot](INSTALL_EN.md#after-reboot)
+[Download the installer for both apps](https://github.com/reikop/veloster-n-dashboard/releases/latest) · [Installation guide](../INSTALL.md) · [Quick-entry setup](QUICK_ENTRY.md) · [Reopening after reboot](../INSTALL.md)
 
-Installation hashes and reopening from the factory home screen were checked with v10. Shortcut recovery after a full power cycle still needs an in-car check for 1.18.1. [Verification by version](STATUS.md)
+Installation hashes and reopening from the factory home screen were checked with v10. Shortcut recovery after a full power cycle still needs an in-car check for 1.18.1. [Verification by version](G70.md#not-supported-yet)
 
 ## My Apps home
 
@@ -41,11 +43,11 @@ The 1.18.0 layout was captured in an 800×480 Android emulator. The apps are exa
 
 ## Open it without a computer
 
-After [installation and first ADB launch](INSTALL_EN.md), select **Shortcut button → Button + notification → Save**. Return to HOME and hold the gauge button to reopen My Apps. Tap it briefly for G70 Dashboard. Drag the edge button to move it. See the [full quick-entry guide](QUICK_ENTRY.md).
+After [installation and first ADB launch](../INSTALL.md), select **Shortcut button → Button + notification → Save**. Return to HOME and hold the gauge button to reopen My Apps. Tap it briefly for G70 Dashboard. Drag the edge button to move it. See the [full quick-entry guide](QUICK_ENTRY.md).
 
 The default is OFF. When enabled, My Apps requests restoration of the shortcut service after boot; it never automatically opens a full-screen app. It hides the floating button while the screen is off or keyguard is locked. Overlay denial keeps the notification fallback, but an OEM UI may also hide notification access. Force-stop and system policies can prevent restoration. Actual screen testing and a separate parked reboot check remain necessary.
 
-A compatible launcher is another option. The research vehicle's separately modified OEM route was **HOME → All menus → page 2 → Information (정보) → My Apps (내 앱)**. The ordinary APK does not create that menu. If both the standard shortcuts and other launchers are inaccessible, the [optional OEM-menu procedure](MENU_ENTRY.md) is available only for matching originals. If no entry works, use the [ADB fallback](INSTALL_EN.md#after-reboot); the installed app does not need a PC cable once running.
+A compatible launcher is another option. The research vehicle's separately modified OEM route was **HOME → All menus → page 2 → Information (정보) → My Apps (내 앱)**. The ordinary APK does not create that menu. If both the standard shortcuts and other launchers are inaccessible, the [optional OEM-menu procedure](https://github.com/reikop/veloster-n-dashboard/blob/main/docs/MENU_ENTRY.md) is available only for matching originals. If no entry works, use the [ADB fallback](../INSTALL.md); the installed app does not need a PC cable once running.
 
 ## Customize the app list
 
@@ -60,7 +62,7 @@ Only enabled, exported activities that this app is allowed to launch are listed.
 
 ## USB, Bluetooth, and restart
 
-For USB, choose ON and then follow the [ADB connection checks](ADB.md). A displayed ON setting does not prove that the PC enumerated the head unit. This shortcut also requires My Apps to be installed and reachable already, so it is not the initial ADB entry method.
+For USB, choose ON and then follow the [ADB connection checks](G70_ko.md#엔지니어링-모드-진입과-usb-디버깅-전환). A displayed ON setting does not prove that the PC enumerated the head unit. This shortcut also requires My Apps to be installed and reachable already, so it is not the initial ADB entry method.
 
 For Bluetooth, open **블루투스 연결 설정**, choose **주변 기기 검색** (Search nearby devices), select a device, and confirm pairing. The panel does not scan or pair automatically when opened. GPS/audio use still requires the relevant app and supported protocol. BLE scanning and XGPS160 data reception are not implemented here; pairing alone does not enable them.
 

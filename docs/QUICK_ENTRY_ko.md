@@ -1,18 +1,20 @@
 # 내 앱 바로가기와 계기판 플로팅 창
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
+[Documentation / 문서 안내](README.md) · [Status / 확인 범위](G70.md#not-supported-yet)
 
 한국어·영어 선택과 업데이트 변경점은 [언어 안내](LANGUAGES.md)를 참고하세요. 버튼 문구는 선택한 언어에 따라 표시됩니다.
 
-[English](QUICK_ENTRY.md) | **한국어** | [설치 안내](INSTALL.md)
+[English](QUICK_ENTRY.md) | **한국어** | [설치 안내](../INSTALL.md)
 
 내 앱에는 **화면 가장자리 버튼과 상시 알림**을 선택해서 켜는 기능이 있습니다. 차량별 순정 메뉴 호출 대신 표준 Android 서비스·창을 사용하며 순정 홈을 교체하지 않습니다. ‘범용 경로’는 이 구조를 뜻하며 모든 내비·Android 버전에서 검증됐다는 뜻은 아닙니다.
 
-1.18.1에서는 가장자리 버튼 모양을 세 가지로 바꿀 수 있습니다. 실차에서 완전히 전원을 끈 뒤 복원되는지는 확인 전입니다. [버전별 확인 범위](STATUS.md#한국어)
+1.18.1에서는 가장자리 버튼 모양을 세 가지로 바꿀 수 있습니다. 실차에서 완전히 전원을 끈 뒤 복원되는지는 확인 전입니다. [버전별 확인 범위](G70_ko.md#아직-지원하지-않는-것)
 
 ## 최초 설치 — 케이블을 빼기 전에 완료
 
-1. [설치 안내](INSTALL.md)를 따릅니다. 설치 도구는 APK 확인 후 ‘내 앱’을 엽니다. 필요하면 직접 실행합니다.
+1. [설치 안내](../INSTALL.md)를 따릅니다. 설치 도구는 APK 확인 후 ‘내 앱’을 엽니다. 필요하면 직접 실행합니다.
 
    ```sh
    adb -s YOUR_DEVICE_SERIAL shell am start -n com.github.shariest.g70.carplayhub/.HubActivity
@@ -72,7 +74,7 @@
 | --- | --- |
 | 설정이 사용 안 함 | 모드 선택 후 저장. 설치만으로 자동 활성화되지 않음 |
 | 버튼 표시 실패, 알림은 유지 | 시스템의 창 표시 거부/실패. 알림을 열 수 있으면 사용하고, ‘다른 앱 위에 표시’ 설정이 있는 기기는 해당 권한 확인 |
-| 버튼·알림 모두 접근 불가 | ADB 연결을 유지. 해당 UI에서 이 경로는 사용 불가이므로 오류 확인 후 호환 런처 또는 [정확한 빌드용 순정 메뉴 경로](MENU_ENTRY_ko.md) 사용 |
+| 버튼·알림 모두 접근 불가 | ADB 연결을 유지. 해당 UI에서 이 경로는 사용 불가이므로 오류 확인 후 호환 런처 또는 [정확한 빌드용 순정 메뉴 경로](https://github.com/reikop/veloster-n-dashboard/blob/main/docs/MENU_ENTRY_ko.md) 사용 |
 | 강제 종료 뒤 사라짐 | Android가 종료된 앱의 자동 시작을 막을 수 있음. ‘내 앱’을 직접 다시 열면 저장된 켜짐 설정을 복원 요청 |
 | 완전 재부팅 뒤만 사라짐 | ADB로 열어 저장 모드·서비스·알림 상태를 확인. OEM 부팅/서비스 제한 가능성이 있으므로 재설치 반복으로 해결됐다고 보지 않음 |
 | ☆가 순정 기능만 엶 | ☆를 길게 눌러 순정 설정을 열면 연결이 풀림. 버튼을 길게 눌러 ‘내 앱’ → ☆ 다시 켜기. 버튼도 꺼져 있으면 [복구 방법](../INSTALL.md#star-unlinked) |

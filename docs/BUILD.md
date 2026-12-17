@@ -1,10 +1,12 @@
 # 공개 소스 빌드와 테스트
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+> **G70 포크 안내 / G70 fork note.** 원작 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard)의 문서를 이름만 이 포크에 맞게 바꾼 것입니다. "확인"이라고 적힌 내용은 원작 차량(벨로스터 N)에서 확인된 것이고, G70에서 확인한 내용은 [G70 안내](G70_ko.md)에만 있습니다. This page comes from the original project with only the names changed; what it calls verified was verified on the original car (Veloster N). What was checked on a G70 is in the [G70 guide](G70.md) only.
+
+[Documentation / 문서 안내](README.md) · [Status / 확인 범위](G70.md#not-supported-yet)
 
 ## 설치 파일과 빌드 결과 구분
 
-설치할 파일은 [정식 릴리스](https://github.com/reikop/veloster-n-dashboard/releases/latest)에서 받으세요. 저장소의 `apks/`에는 과거 버전이 있습니다. 아래 공개 빌더는 **서명 전 APK**를 만들며 차량에 연결하지 않습니다.
+설치할 파일은 [릴리스](https://github.com/shariest/g70-dashboard/releases/latest)에서 받으세요. 아래 공개 빌더는 **서명 전 APK**를 만들며 차량에 연결하지 않습니다.
 
 새 코드를 실제 차량에 설치하려면 해당 기기가 허용하는 서명과 Android 4.2 호환 V1 서명 형식이 필요합니다. 아무 로컬 키로 서명하면 되는 것으로 확인하지 않았습니다. 기존 설치본 업데이트에는 서명 일치도 필요합니다. 이 배포에는 키 발급·OTA 서명·차량 신뢰정책 변경 기능이 없습니다.
 
@@ -24,7 +26,6 @@
 python3 webapp/build.py
 python3 scripts/test.py --java /path/to/jdk17/bin/java
 python3 -m unittest discover -s tests -p 'test_*.py'
-python3 scripts/verify_release.py
 ```
 
 테스트는 임시 폴더에서 컴파일하고 끝나면 삭제합니다. Telemetry 유효성·60초 만료·TPMS·추가 신호·프레임 분할/오류 처리와 Bluetooth/무선 시험/재시작의 상태 정책을 검사합니다. 합성 입력만 사용하며 실차 로그, Android 실행 환경, ADB가 필요하지 않습니다. UI·실제 Bluetooth 하드웨어·실차 통신을 재현하는 테스트는 아닙니다.
@@ -55,13 +56,11 @@ python3 scripts/build.py hub \
 
 ## 공개 폴더를 유지할 때
 
-개인키, 원본 차량 로그/스크린샷, VIN·기기 일련번호·페어링 주소, 순정 APK/ODEX/펌웨어, 개인 백업은 추가하지 않습니다. `build/`, `private-backups/`, 키 확장자는 `.gitignore`에 제외되어 있습니다. 새 바이너리를 배포하면 `release.json`, `SHA256SUMS`, `VALIDATION.json`과 확인 범위를 함께 갱신합니다.
+개인키, 원본 차량 로그/스크린샷, VIN·기기 일련번호·페어링 주소, 순정 APK/ODEX/펌웨어, 개인 백업은 추가하지 않습니다. `build/`, `private-backups/`, 키 확장자는 `.gitignore`에 제외되어 있습니다.
 
-## 실행 바로가기와 선택형 메뉴 도구
+## 버전과 번역
 
-두 앱과 모든 설치기는 같은 릴리스 버전을 사용합니다. v1.19.1의 버전 코드는 G70 계기판 44, 내 앱 30입니다. 계기판은 [블루투스 인터넷과 앱 업데이트](../pan/README.md)에 필요한 HTTPS 모듈을 포함합니다.
-
-[단일 설치 명령](INSTALL.md)은 Python 표준 라이브러리와 ADB만 사용합니다. 빌드 도구나 키가 필요하지 않습니다. [선택형 OEM 메뉴 재구성](MENU_ENTRY_ko.md)에만 별도 JDK·Androguard·smali·개인 원본이 필요합니다. 관련 소스는 `menu-entry/`와 `scripts/build_menu_entry.py`이며, 외부 키를 받아 해당 로컬 메뉴 APK를 서명하는 경로입니다. OEM 코드가 포함된 생성물을 공개하지 않습니다.
+두 앱과 모든 설치기는 같은 릴리스 버전을 사용합니다. 0.0.2의 버전 코드는 G70 계기판 46, 내 앱 32입니다. 계기판은 [블루투스 인터넷과 앱 업데이트](../pan/README.md)에 필요한 HTTPS 모듈을 포함합니다.
 
 다국어 문자열은 `translations/en.json`, `ko.json`을 수정하고 `python3 scripts/generate_translations.py`로 Java 카탈로그를 갱신합니다. 빌더는 카탈로그 일치 여부를 검사하고 `res/values`, `res/values-ko`의 앱 이름 리소스도 컴파일합니다.
 
@@ -74,13 +73,10 @@ The AVRCP Cover Art and SystemUI experiment sources, and the wireless CarPlay, U
 <a id="offline-oem-system-experiments--오프라인-시스템-수정본"></a>
 <a id="native-transport-and-private-trial-apks--native-전송부와-비공개-시험-apk"></a>
 
-`SOURCE_SHA256SUMS`, `SHA256SUMS` and `VALIDATION.json` remain earlier build/distribution snapshots.
+## 릴리스 빌드
 
-## 릴리스 빌드 (GitHub Actions)
-
-릴리스는 GitHub Actions가 소스에서 만듭니다. 손으로 APK를 빌드해 올리지 않습니다.
+이 포크의 릴리스는 관리자의 컴퓨터에서 `scripts/build_release.sh`로 만듭니다. 업데이트 서명 키와 폰 설치 앱 서명 키는 저장소 밖(`~/.g70-dashboard/`)에 있습니다. 순서는 [G70 안내의 업데이트 절](G70_ko.md#업데이트)에 있습니다.
 
 - **CI (`.github/workflows/ci.yml`)**: main에 올리거나 PR을 열 때마다 버전 일치(`scripts/check_versions.py`), 번역, 호스트 시험, 두 앱 빌드(서명 전)를 돌립니다.
-- **릴리스 (`.github/workflows/release.yml`)**: 소스의 버전과 같은 태그 `vMAJOR.MINOR.PATCH`를 올리면 두 앱을 AOSP 플랫폼 테스트 키로 서명하고, 폰 설치 앱과 설치기 4종을 만들어 릴리스를 만듭니다. 수동 실행은 `test` 사전 배포를 갱신합니다. 비밀값: `INSTALLER_KEYSTORE_B64`, `INSTALLER_KEYSTORE_PASS`(폰 설치 앱 서명 키).
 - **도구**: `scripts/ci_tools.sh`가 SDK 플랫폼 16 `android.jar`, R8 8.3.37, AOSP 플랫폼 테스트 키를 SHA-256으로 고정해 받습니다. 같은 일을 맥에서는 `scripts/build_release.sh`로 할 수 있습니다.
 - **버전**: 두 앱 매니페스트의 versionName, `Flow.VERSION`, `install.ps1`, `설치.command`가 같은 MAJOR.MINOR.PATCH여야 합니다. 올릴 때는 이 다섯 곳과 두 앱의 versionCode를 함께 올립니다.

@@ -38,7 +38,7 @@ func Files(release string, dashCode, hubCode int) map[string][]byte {
 		d := sha256.Sum256(data)
 		return fmt.Sprintf("app=%s,%d,%d,%s,%s\n", pkg, code, len(data), hex.EncodeToString(d[:]), name)
 	}
-	m := "G70USB1\nrelease=" + release + "\nproduct=jsn_kr\nsdk=17\nsigner=" + fmt.Sprintf("%064x", 7) + "\n" +
+	m := "G70USB1\nrelease=" + release + "\nproduct=ik19_kr\nsdk=17\nsigner=" + fmt.Sprintf("%064x", 7) + "\n" +
 		line("com.github.shariest.g70.dashboard", dashCode, dash, "dashboard.apk") + line("com.github.shariest.g70.carplayhub", hubCode, hub, "hub.apk")
 	return map[string][]byte{"manifest.txt": []byte(m), "manifest.sig": Sign([]byte(m)), "dashboard.apk": dash, "hub.apk": hub}
 }

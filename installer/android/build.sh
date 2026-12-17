@@ -57,7 +57,7 @@ with zipfile.ZipFile(apk, 'a', zipfile.ZIP_DEFLATED) as z:
 PY
 "$BT/zipalign" -f -p 4 build/base.apk build/aligned.apk
 [ -f "$KS" ] || "${JBIN}keytool" -genkeypair -keystore "$KS" -storetype PKCS12 -storepass:env KS_PASS -alias installer \
-  -keyalg RSA -keysize 3072 -validity 36500 -dname "CN=Veloster N dashboard phone installer"
+  -keyalg RSA -keysize 3072 -validity 36500 -dname "CN=Genesis G70 dashboard phone installer"
 mkdir -p "$(dirname "$OUT")"
 "${JBIN}java" -jar "$BT/lib/apksigner.jar" sign --ks "$KS" --ks-pass env:KS_PASS --out "$OUT" build/aligned.apk
 rm -f "$OUT.idsig"

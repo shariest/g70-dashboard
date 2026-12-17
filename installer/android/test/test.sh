@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phone installer without a phone or a car: Flow + Adb on the desktop JDK (17) against fake_adbd.py. Runs on macOS / Linux.
 # Covers new-key prompt, known-key signature, signature clash reinstall, uninstall (two apps only, ☆ never changed),
-# a non-jsn_kr navi, a jsn_kr navi on API 19, another build number (warned, installed), skipping an identical install, the masked diagnostics file, and a
+# a non-ik19_kr navi, a ik19_kr navi on API 19, another build number (warned, installed), skipping an identical install, the masked diagnostics file, and a
 # tampered bundled APK / a missing bundle.txt (refused before the car is touched). The APKs are bundled (no download).
 # Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android/test/test.sh, MIT).
 set -euo pipefail
@@ -57,14 +57,14 @@ grep -q '다른 서명' "$T/out2.txt" || fail "2 should ask before uninstalling"
 [ "$(c 3 | grep -c 'pm uninstall')" = 2 ] && c 3 | grep -q 'pm uninstall com.github.shariest.g70.dashboard' && c 3 | grep -q 'pm uninstall com.github.shariest.g70.carplayhub' && ! c 3 | grep -qE '^push |pm install' || fail "3 uninstall only"
 grep -q '삭제 완료' "$T/out3.txt" && grep -q '☆를 길게 눌러' "$T/out3.txt" || fail "3 uninstall messages"
 ! grep -q 'service call' "$L" || fail "no installer step may run service call (☆ is never changed)"
-! c 4 | grep -qE 'push|pm ' && grep -q 'jsn_kr2' "$T/out4.txt" || fail "4 must not touch a non-jsn_kr navi"
+! c 4 | grep -qE 'push|pm ' && grep -q 'ik19_kr2' "$T/out4.txt" || fail "4 must not touch a non-ik19_kr navi"
 ! c 5 | grep -qE 'push|pm |am start' && grep -q '지원하지 않는 내비입니다(API 19' "$T/out5.txt" || fail "5 must not install on API 19"
 [ "$(c 6 | grep -c '^push ')" = 2 ] && grep -q '다른 빌드입니다(eng.vmadmin.20260114.084130)' "$T/out6.txt" || fail "6 another build warns and installs both"
 ! c 7 | grep -qE '^push |pm install' && [ "$(c 7 | grep -c '^pull ')" = 2 ] && [ "$(grep -c '건너뜀' "$T/out7.txt")" = 2 ] || fail "7 skips identical apps"
 ! c 8 | grep -qE '^push |pm ' || fail "8 diagnostics must not change the car"
 D=$(sed -n 's/^DIAG //p' "$T/out8.txt"); [ -f "$D" ] || fail "8 no diagnostics file"
 case "$(basename "$D")" in g70_진단기록_[0-9]*_[0-9]*.txt) ;; *) fail "8 diagnostics file name: $D" ;; esac
-grep -q 'ro.product.name: jsn_kr' "$D" && grep -q 'persist.sys.key.custom: com.mobis.intent.action.CUSTOM_SHORTCUT' "$D" && grep -q 'versionName=1.9' "$D" && grep -q 'draw avg' "$D" || fail "8 diagnostics content"
+grep -q 'ro.product.name: ik19_kr' "$D" && grep -q 'persist.sys.key.custom: com.mobis.intent.action.CUSTOM_SHORTCUT' "$D" && grep -q 'versionName=1.9' "$D" && grep -q 'draw avg' "$D" || fail "8 diagnostics content"
 grep -q 'G70-ERROR 1 1794880000000 rear_view' "$D" && grep -q 'errors.previous.log: 없음' "$D" && grep -q "읽지 못함 (run-as: Package" "$D" || fail "8 error records"
 ! grep -qE '00:1A:7D|1234-5678|kim@example|FAKESERIAL42' "$D" && grep -q '<MAC>' "$D" && grep -q '<전화번호>' "$D" && grep -q '<메일>' "$D" && grep -q '<기기번호>' "$D" || fail "8 diagnostics must be masked"
 [ "$(grep -c 'draw avg' "$D")" -le 1000 ] || fail "8 log tail is capped"

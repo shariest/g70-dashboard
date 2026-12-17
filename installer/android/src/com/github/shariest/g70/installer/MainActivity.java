@@ -117,7 +117,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         LinearLayout names = new LinearLayout(this);
         names.setOrientation(LinearLayout.VERTICAL);
         names.setPadding(dp(12), 0, 0, 0);
-        names.addView(text("벨로스터 N 계기판 설치", 19, TEXT, true));
+        names.addView(text("제네시스 G70 계기판 설치", 19, TEXT, true));
         names.addView(text("휴대폰 · " + Flow.VERSION, 12, DIM, false));
         head.addView(names);
         root.addView(head);
@@ -339,7 +339,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         if (f.getName().startsWith(DIAG_PREFIX)) save(f, new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
         android.net.Uri uri = DiagProvider.uri(f);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, "벨로스터 N 계기판 기록")
+                .putExtra(Intent.EXTRA_SUBJECT, "제네시스 G70 계기판 기록")
                 .putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         send.setClipData(ClipData.newRawUri("", uri));   // the chooser passes the read grant on only through ClipData

@@ -1,4 +1,4 @@
-// 벨로스터 N 계기판 창 설치기 — macOS. scripts/build_mac_app.py가 이 파일을 osacompile(JavaScript, stay-open)로
+// 제네시스 G70 계기판 창 설치기 — macOS. scripts/build_mac_app.py가 이 파일을 osacompile(JavaScript, stay-open)로
 // "G70 계기판 설치.app"으로 만들고, 설치.command · 두 APK · bundle.txt를 Contents/Resources/kit/에 넣는다.
 // 창 하나(터미널·Enter 없음)에서 [설치] / [삭제] / [진단 기록]을 누르면 kit를 ~/Library/Application Support/g70-installer/kit에
 // 복사해(앱 번들은 읽기 전용일 수 있다: Gatekeeper 격리 실행) 그곳의 설치.command를 --gui로 돌리고 출력을 줄 단위로 보여 준다.
@@ -11,7 +11,7 @@
 //                  G70_GUI_ADB=<adb 경로>  설치.command --adb 로 넘긴다(가짜 adb).  끝나면 G70_GUI_SMOKE 파일에 기록 칸 전체를 쓰고 끝낸다.
 ObjC.import('Cocoa');
 
-var USB_OFF = "USB 디버깅 끄기: 시동을 껐다 켜면 저절로 꺼집니다. 바로 끄려면 Factory Test에서 0A 01 → 65 00 → 0A 02 (또는 '내 앱' → USB 디버깅 → OFF)";
+var USB_OFF = "USB 디버깅 끄기: 시동을 껐다 켜면 꺼지는지는 G70에서 확인 전입니다. 끝나면 Factory Test에서 0A 01 → 65 00 → 0A 02 ('내 앱' → USB 디버깅 → OFF 는 G70에서 확인 전)";
 var env = $.NSProcessInfo.processInfo.environment;
 function getenv(k) { var v = env.objectForKey(k); return v.isNil() ? '' : ObjC.unwrap(v); }
 var fm = $.NSFileManager.defaultManager;
@@ -250,20 +250,20 @@ function build() {
   target = $.VNInstallerTarget.alloc.init;
   win = $.NSWindow.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0, 0, 720, 780),
     $.NSWindowStyleMaskTitled | $.NSWindowStyleMaskClosable | $.NSWindowStyleMaskMiniaturizable, $.NSBackingStoreBuffered, false);
-  win.title = '벨로스터 N 계기판 설치';
+  win.title = '제네시스 G70 계기판 설치';
   win.releasedWhenClosed = false;
   win.delegate = target;
   var W = 720, x = 20, w = W - 40;
-  label('벨로스터 N 계기판 설치', x, 735, w, 28, 20, true);
+  label('제네시스 G70 계기판 설치', x, 735, w, 28, 20, true);
   versionLabel = label('이 설치기에 든 버전: ' + readBundle(KIT_SRC), x, 710, w, 20, 13, true, $.NSColor.systemBlueColor);
   label('현대자동차 공식 앱이 아닙니다. 보증/AS 불이익이 있을 수 있고 책임은 본인에게 있습니다. 정차 · 시동 켠 상태에서 하세요.',
     x, 670, w, 36, 12, false, $.NSColor.systemOrangeColor);
   label('차 화면에서 먼저 (1·2단계, 직접)', x, 642, w, 20, 14, true);
-  label('1. 설정 → SW 정보/업데이트 → 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 5번 → 오른쪽 1번 (10초 안에)\n' +
-    '    암호: 2026년 0567 (2027년 1278)\n' +
-    '2. Diagnosis → Factory Test 에서 오른쪽 세 줄을 한 줄씩 입력하고 매번 SEND\n' +
+  label('1. 설정 → SW 정보/업데이트 → 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 10번 → 오른쪽 숨은 영역 10번\n' +
+    '    암호: G70 암호는 싣지 않습니다 (docs/G70_ko.md)\n' +
+    '2. Diagnosis → Factory Test 에서 오른쪽 세 줄을 한 줄씩: 입력 → SEND → 지우기\n' +
     '3. USB 케이블로 차와 이 맥을 연결한 뒤 아래 [설치]\n' +
-    "    ('내 앱'이 이미 있으면 '내 앱' → USB 디버깅 → ON 으로 대신할 수 있습니다)", x, 545, 520, 95, 12, false);
+    "    ('내 앱' → USB 디버깅 → ON 은 G70에서 확인 전입니다)", x, 545, 520, 95, 12, false);
   var codes = $.NSTextField.labelWithString('0A 01\n65 01\n0A 02');
   codes.frame = $.NSMakeRect(560, 570, 120, 70);
   codes.font = $.NSFont.monospacedSystemFontOfSizeWeight(17, 0.4);
@@ -287,7 +287,7 @@ function build() {
   logView.editable = false;
   logView.font = $.NSFont.monospacedSystemFontOfSizeWeight(11, 0);
   win.contentView.addSubview(sv);
-  say('[설치]는 차(jsn_kr · 검증 빌드)에만 두 앱을 설치합니다. 차가 아닌 기기·다른 빌드에는 아무것도 하지 않습니다.');
+  say('[설치]는 차(ik19_kr · 검증 빌드)에만 두 앱을 설치합니다. 차가 아닌 기기·다른 빌드에는 아무것도 하지 않습니다.');
   say('[진단 기록]은 차를 읽기만 해서 문제를 알릴 때 보낼 파일을 바탕화면에 만듭니다.');
   idle(true);
   win.center;

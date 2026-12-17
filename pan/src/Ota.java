@@ -80,7 +80,7 @@ final class Ota {
             if(s==State.OFFER||s==State.READY){
                 PendingIntent show=PendingIntent.getActivity(context,0,new Intent(context,OtaScreen.class),0);
                 notifications().notify(ID,new Notification.Builder(context).setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("N  ·  앱 업데이트   v"+file.bundle.release)
+                    .setContentTitle("G70  ·  앱 업데이트   v"+file.bundle.release)
                     .setContentText(text).setContentIntent(show).setAutoCancel(true).build());
             }else notifications().cancel(ID);
         }catch(RuntimeException ignored){}
@@ -120,7 +120,7 @@ final class Ota {
                 PendingIntent show=PendingIntent.getActivity(app,0,new Intent(app,OtaScreen.class),0);
                 ((NotificationManager)app.getSystemService(Context.NOTIFICATION_SERVICE)).notify(905,
                     new Notification.Builder(app).setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("N  ·  v"+release)
+                    .setContentTitle("G70  ·  v"+release)
                     .setContentText(ok?"업데이트 완료 · 설치 파일 확인됨":"업데이트가 완료되지 않았습니다. 다시 확인하세요.")
                     .setContentIntent(show).setAutoCancel(true).build());
             }catch(RuntimeException ignored){}

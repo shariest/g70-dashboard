@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0a1019">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="N Performance">
+<meta name="apple-mobile-web-app-title" content="G70">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>VELOSTER N · 모바일</title>
+<title>GENESIS G70 · 모바일</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none}
 :root{color-scheme:dark;background:#0a1019;color:#f5f9ff;font:16px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--blue:#9addff;--muted:#9dacbf;--line:#253243;--pad:clamp(16px,5.1vw,34px)}
@@ -28,7 +28,7 @@ main{flex:1;min-height:0;width:100%;margin:0 auto;max-width:680px;position:relat
 header,#meta,.row,.choice,#queryBar,.pill,.action,.tools,.mark,.listHead,.icon,.pages,.state,.cardHead{display:flex;align-items:center}
 header,#meta,.listHead,.row,.pages,.cardHead{justify-content:space-between}
 header{height:45px;flex:none;gap:10px;z-index:2}
-.brand{display:block;width:clamp(128px,41vw,176px);height:auto;max-width:calc(100% - 130px);flex:none}
+.brand{flex:none;max-width:calc(100% - 130px);font-weight:800;font-size:clamp(15px,4.6vw,19px);letter-spacing:.1em;white-space:nowrap}
 .pill{min-height:34px;gap:8px;color:#c5d2e0;background:#0d1828eb;font-size:12px;font-weight:600;border:1px solid #344459;padding:0 12px;border-radius:20px}
 .pill:before{content:"";width:7px;height:7px;background:#ffbd75;border-radius:50%}
 .pill[data-state="READY"]:before{background:#55e4b3;box-shadow:0 0 9px #41de9a88}
@@ -215,8 +215,7 @@ body.keyboard #hint{font-size:13px}
 <main>
 <header>
  <!-- Original white wordmark, https://nperformanceshop.com/_mupe/logo-wh.png. Embedded for offline PAN use. -->
- <img class="brand" alt="N Performance" width="2250" height="253" draggable="false"
-      src="data:image/png;base64,__BRAND__">
+ <div class="brand">GENESIS G70</div>
  <button id="state" class="pill" aria-label="내비 연결 상태 확인">연결 확인 중</button>
 </header>
 <div id="search">

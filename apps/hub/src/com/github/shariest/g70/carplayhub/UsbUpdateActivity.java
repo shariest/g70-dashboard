@@ -105,7 +105,7 @@ public final class UsbUpdateActivity extends Activity {
     /** What to do about a bundle or an install that was refused, from the installer's reason (UsbBundle.require). */
     private static String advice(String error) {
         if (error == null) return "";
-        if (error.contains("made for")) return t("이 헤드유닛용 업데이트가 아닙니다. 벨로스터 N용 파일을 받으세요.");
+        if (error.contains("made for")) return t("이 헤드유닛용 업데이트가 아닙니다. 제네시스 G70용 파일을 받으세요.");
         if (error.contains("signed differently") || error.contains("installed signer")) return t("설치된 앱과 서명이 다릅니다. 설치기로 다시 설치하세요.");
         if (error.contains("did not finish")) return t("설치가 끝나지 않았습니다. 다시 확인을 눌러 보세요.");
         if (error.contains("signature") || error.contains("signer") || error.contains("format") || error.contains("manifest") || error.contains("ASCII") || error.contains("field"))

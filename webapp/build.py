@@ -28,7 +28,7 @@ def check(dest, work):
     subprocess.run(['java', '-ea', '-cp', work, 'com.github.shariest.g70.dashboard.Check', page],check=True)
     subprocess.run(['java', '-ea', '-cp', work, 'com.github.shariest.g70.dashboard.AutoCheck'], check=True)
     subprocess.run(['java', '-ea', '-cp', work, 'com.github.shariest.g70.dashboard.OtaCheck',
-                    pan / 'tests/release-1.18.1-prefix.b64'], check=True)
+                    pan / 'tests/release-0.0.1-prefix.b64'], check=True)
     if os.name == 'posix':
         subprocess.run([sys.executable, pan / 'tests/net_test.py', work], check=True)
     subprocess.run([sys.executable, HERE/'tests/loopback.py', work, work, page],check=True)

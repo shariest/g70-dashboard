@@ -121,7 +121,7 @@ final class OtaFace extends View {
             mid(c,caption,x,y-37,16,SOFT,1,135);
             String value=error?"!":running?Ota.percent+"%":Ota.file==null?"—":Ota.file.bundle.release;
             mid(c,value,x,y+2,running?44:38,WHITE,2,146);
-            String sub=error?"OTA":s==State.FETCH?Ota.mb(Ota.received):"VELOSTER  N";
+            String sub=error?"OTA":s==State.FETCH?Ota.mb(Ota.received):"GENESIS  G70";
             mid(c,sub,x,y+41,15,accent,2,130);
         }
         stripe(c,134,301,ICE);stripe(c,145,301,0xff4985b2);stripe(c,156,301,RED);

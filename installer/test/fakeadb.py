@@ -12,7 +12,7 @@ if not a:sys.exit(0)
 if os.environ.get('FAKE_GONE')=='1' and (a[0]=='uninstall' or a[:3]==['shell','pm','path']):print("error: device 'FAKE123' not found");sys.exit(1)
 if a[0]=='version':print('Android Debug Bridge version 1.0.41')
 elif a[0]=='devices' and open(os.path.join(d,'calls.log'),encoding='utf-8').read().count('devices')<=int(os.environ.get('FAKE_ABSENT','0')):print('List of devices attached\n')
-elif a[0]=='devices':print('List of devices attached\nFAKE123\tdevice usb:1-1 product:jsn_kr model:x device:jsn_kr transport_id:1\n')
+elif a[0]=='devices':print('List of devices attached\nFAKE123\tdevice usb:1-1 product:ik19_kr model:x device:ik19_kr transport_id:1\n')
 elif a[0]=='uninstall':
     f=os.path.join(inst,a[1]+'.apk')
     if os.path.exists(f):os.remove(f)
@@ -26,7 +26,7 @@ elif a[0]=='shell':
     c=a[1:]
     if c[:1]==['getprop']:
         k=c[1] if len(c)>1 else ''
-        print({'ro.product.name':'jsn_kr','ro.product.device':'jsn_kr','ro.build.version.sdk':os.environ.get('FAKE_SDK','17'),'ro.build.version.incremental':os.environ.get('FAKE_BUILD','eng.vmadmin.20250902.081552'),'sys.usb.state':'adb'}.get(k,''))
+        print({'ro.product.name':'ik19_kr','ro.product.device':'ik19_kr','ro.build.version.sdk':os.environ.get('FAKE_SDK','17'),'ro.build.version.incremental':os.environ.get('FAKE_BUILD','eng.vmadmin.20260114.093105'),'sys.usb.state':'adb'}.get(k,''))
     elif c[:2]==['pm','path']:
         if os.path.exists(os.path.join(inst,c[2]+'.apk')):print('package:/data/app/%s-1.apk\r'%c[2])
     elif c[:3]==['pm','install','-r'] and os.environ.get('FAKE_CLASH')=='1' and 'Dashboard' in c[3] and not os.path.exists(os.path.join(d,'clash.done')):

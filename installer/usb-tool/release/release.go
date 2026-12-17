@@ -19,7 +19,7 @@ import (
 
 // Repo is where releases come from; API is GitHub's REST API (tests point it at a local server).
 var (
-	Repo = "reikop/veloster-n-dashboard"
+	Repo = "shariest/g70-dashboard"
 	API  = "https://api.github.com"
 )
 

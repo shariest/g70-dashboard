@@ -7,7 +7,8 @@ import static com.github.shariest.g70.dashboard.ReleaseFile.*;
 
 /** HTTPS byte ranges only. Every redirect is checked before starting the next process. */
 final class ReleaseHttp implements Source {
-    static final String BASE="https://github.com/reikop/veloster-n-dashboard/releases/";
+    // Genesis G70 fork: updates come from the fork's releases, signed with the fork's update key (UsbUpdateKey).
+    static final String BASE="https://github.com/shariest/g70-dashboard/releases/";
     static final String ASSET="/g70-usb-update.zip";
     interface Route {
         boolean valid();
@@ -42,7 +43,7 @@ final class ReleaseHttp implements Source {
         need(location!=null&&location.length()<8192&&location.matches("[!-~]+")&&location.indexOf('\\')<0,"HOST");
         URL url=new URL(location);
         need("https".equals(url.getProtocol())&&"release-assets.githubusercontent.com".equals(url.getAuthority())
-            &&url.getRef()==null&&url.getPath().matches("/github-production-release-asset/1430667807/[a-fA-F0-9-]{36}"),"HOST");
+            &&url.getRef()==null&&url.getPath().matches("/github-production-release-asset/1499236154/[a-fA-F0-9-]{36}"),"HOST");
     }
     void probe(Stop stop)throws Exception{
         // Only validate the HTTPS redirect, without a second release download.

@@ -16,7 +16,7 @@ public class UsbHarness {
  public static void main(String[] a) throws Exception {
   File dir = new File(a[0]);
   UsbBundle b = UsbBundle.verify(UsbBundle.read(new File(dir, "manifest.txt"), 2048), UsbBundle.read(new File(dir, "manifest.sig"), 256), UsbBundle.key(a[1]));
-  b.checkDevice("jsn_kr", 17);
+  b.checkDevice("ik19_kr", 17);
   for (UsbBundle.App app : b.apps) b.checkApk(new File(dir, app.file), app);
   System.out.println("OK " + b.release + " " + b.apps.get(0).packageName + " " + b.apps.get(1).packageName);
  }
@@ -63,7 +63,7 @@ class UsbUpdateTests(unittest.TestCase):
             with zipfile.ZipFile(out) as z:
                 self.assertEqual(sorted(z.namelist()), ["g70-update/dashboard.apk", "g70-update/hub.apk", "g70-update/manifest.sig", "g70-update/manifest.txt"])
                 z.extractall(t / "stick")
-            self.assertIn(b"product=jsn_kr\nsdk=17\n", text)
+            self.assertIn(b"product=ik19_kr\nsdk=17\n", text)
             # My Apps' checks, compiled from the app source
             classes = t / "classes"
             (t / "UsbHarness.java").write_text(HARNESS)
@@ -88,7 +88,7 @@ class UsbUpdateTests(unittest.TestCase):
         source = (ROOT / "apps/hub/src/com/github/shariest/g70/carplayhub/usb/UsbUpdateKey.java").read_text()
         import hashlib, re
         der = bytes.fromhex(re.search(r'DER = "([0-9a-f]+)"', source).group(1))
-        self.assertEqual(hashlib.sha256(der).hexdigest(), "c84deb8eac276793293c5d897beb6b333ade6c8f7a7c6a0a269270466da95b39")
+        self.assertEqual(hashlib.sha256(der).hexdigest(), "12b6ddac9a55a2224d669bc201fb7a0048f5fc0983704b1585abcf3e6cd51758")
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ func TestKeyMatchesMyApps(t *testing.T) {
 		t.Fatal("KeyDER differs from UsbUpdateKey.java")
 	}
 	der, _ := hex.DecodeString(KeyDER)
-	if d := sha256.Sum256(der); hex.EncodeToString(d[:]) != "c84deb8eac276793293c5d897beb6b333ade6c8f7a7c6a0a269270466da95b39" {
+	if d := sha256.Sum256(der); hex.EncodeToString(d[:]) != "12b6ddac9a55a2224d669bc201fb7a0048f5fc0983704b1585abcf3e6cd51758" {
 		t.Fatal("KeyDER hash")
 	}
 	if PublicKey().N.BitLen() != 2048 {
@@ -58,7 +58,7 @@ func TestCheckRefuses(t *testing.T) {
 		"손상":   func(f map[string][]byte) { f["hub.apk"] = append(f["hub.apk"], 'x') },
 		"없습니다": func(f map[string][]byte) { delete(f, "dashboard.apk") },
 		"다른 기기": func(f map[string][]byte) {
-			m := strings.Replace(string(f["manifest.txt"]), "jsn_kr", "other", 1)
+			m := strings.Replace(string(f["manifest.txt"]), "ik19_kr", "other", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
 		"형식": func(f map[string][]byte) {

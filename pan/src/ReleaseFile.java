@@ -9,7 +9,9 @@ import java.util.*;
  * Names never become arbitrary paths. Each APK range is authenticated independently. */
 final class ReleaseFile {
     static final int PREFIX=4096;
-    static final String PRODUCT="jsn_kr";
+    /** The head unit this build updates: the Genesis G70. A bundle made for another head unit is refused (checkDevice),
+     *  and so is every other device (Ota: DEVICE). */
+    static final String PRODUCT="ik19_kr";
     static final int SDK=17;
     interface Stop { boolean stopped(); }
     interface Source {

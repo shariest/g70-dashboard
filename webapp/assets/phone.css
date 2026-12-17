@@ -205,7 +205,7 @@ body[data-tab=circuit] :is(main,#race,#trackBox,#trackPlot,#timing,#gList){
 #trackChoices span{font:700 12px Chakra,sans-serif}
 @media(min-width:600px) and (min-height:500px){
  body:is([data-tab=gauges],[data-tab=circuit]) main{display:flex;max-width:1640px;--pad:clamp(16px,2.3vw,34px)}
- body:is([data-tab=gauges],[data-tab=circuit]) .brand{width:clamp(124px,19vw,202px)}
+ body:is([data-tab=gauges],[data-tab=circuit]) .brand{width:auto}
  #instrument{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,32%);grid-template-rows:minmax(0,1fr) 24px;column-gap:18px}
  #instrument .switcher{display:none}
  #instrument #signal{grid-row:2;grid-column:1/-1;align-self:end;font-size:12px;line-height:19px}

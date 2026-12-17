@@ -141,7 +141,7 @@ class PackagingTest(unittest.TestCase):
             p.kill()
             self.fail("the window installer did not close in smoke mode")
         text = marker.read_text(encoding="utf-8")
-        self.assertIn("벨로스터 N 계기판 설치", text)
+        self.assertIn("제네시스 G70 계기판 설치", text)
         self.assertIn("이 설치기에 든 버전: G70 계기판 1.5-i18n · '내 앱' 1.9-i18n", text)
 
 

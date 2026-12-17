@@ -7,7 +7,7 @@ from webapp import bundle, receipt_worker
 html=bundle(PUBLIC)
 assert html.count("preview=false")==1
 html=html.replace("preview=false","preview=true").replace("__PAN_SESSION__","").replace("__LOCAL_URL__","")
-html=html.replace("VELOSTER N · 모바일","미리보기 · 모바일")
+html=html.replace("GENESIS G70 · 모바일","미리보기 · 모바일")
 start=html.index("async function local(")
 end=html.index("let checking=",start)
 html=html[:start]+html[end:]

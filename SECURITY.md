@@ -2,24 +2,18 @@
 
 **English** | [한국어](SECURITY_ko.md)
 
-This repository publishes evidence anyone can check: proof that release files were built from the public sources, a way to rebuild the car APKs byte for byte, and the permissions and network destinations of every app.
+This repository publishes evidence anyone can check: the hashes of the release files, a way to rebuild the car APKs and compare them, and the permissions and network destinations of every app.
 
 ## 1. Check where a file came from
-From v1.16.0 every release file carries a GitHub build attestation.
-
-```sh
-gh attestation verify g70-installer-windows.zip -R reikop/veloster-n-dashboard
-```
-
-`Verification succeeded` means GitHub Actions built the file from this repository's public sources. For hashes only, use the release's `SHA256SUMS.txt`.
+This fork's releases are built on the maintainer's computer with `scripts/build_release.sh`, not by GitHub Actions, so unlike the original project they carry no GitHub build attestation. Use the release's `SHA256SUMS.txt` to check that a downloaded file is the published one.
 
 ## 2. Rebuild and compare (car APKs)
 ```sh
-git checkout v1.16.0
-python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.16.0
+git checkout v0.0.2
+python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v0.0.2
 ```
 
-`IDENTICAL` means the APKs in the release installers are byte-for-byte what you built. It needs JDK 17, Python 3, openssl and build-tools 34.0.0. Every release is also rebuilt on Linux and the result goes into the release notes. Releases up to v1.15.0 do not reproduce.
+`IDENTICAL` means the APKs in the release installers are byte-for-byte what you built. It needs JDK 17, Python 3, openssl and Android build-tools. 0.0.2 was built with the aapt2 of build-tools 35; whether another computer produces the same bytes has not been checked.
 
 ## 3. What the apps do
 
@@ -75,7 +69,7 @@ CI checks the permission list, placement of network code and prohibited network 
 
 ## 4. Not covered
 - The PC installers have no paid code signing, so Windows SmartScreen and macOS Gatekeeper warn.
-- Compatibility beyond the target head unit (`jsn_kr`, API 17) and in-car behaviour: see [status](docs/STATUS.md).
+- Compatibility beyond the target head unit (`jsn_kr`, API 17) and in-car behaviour: see [status](docs/G70.md#not-supported-yet).
 
 ## Reporting a vulnerability
 Please use **Security → Report a vulnerability** instead of a public issue.
@@ -88,3 +82,5 @@ This fork adds one service to the dashboard, `BtExportService`. It listens on a 
 | --- | --- | --- |
 | G70 Probe (head unit) | `WRITE_EXTERNAL_STORAGE` | Saving the 256 KB capture to `/sdcard` |
 | G70 Capture (phone) | `BLUETOOTH` (Android 11 and older), `BLUETOOTH_CONNECT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `POST_NOTIFICATIONS`, `WAKE_LOCK` | Connecting to the paired car and recording with the screen off. No Internet permission |
+
+Updates in this fork: the apps hold the fork's own update key (public half SHA-256 `12b6ddac9a55a2224d669bc201fb7a0048f5fc0983704b1585abcf3e6cd51758`) and read this fork's releases, so an upstream bundle is refused and a G70 head unit takes only a bundle made for `ik19_kr`. The phone link's root helper is allowed on the one G70 build this fork targets and has not run on a car.

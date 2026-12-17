@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The whole release, the same in GitHub Actions (.github/workflows/release.yml) and on a Mac:
+# The whole release, built on a Mac (this fork has no release workflow):
 #   both API17 apps (scripts/build.py) signed with the AOSP platform test key, the phone installer app
 #   (installer/android/build.sh, its own release key), and the installer assets (scripts/package_installer.py).
 # Needs macOS (the mac installer .app: osacompile, codesign), JDK 17, python3, openssl and an Android SDK with

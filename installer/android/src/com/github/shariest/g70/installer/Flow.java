@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 /**
  * The phone installer's steps, the same as installer/install.ps1 and installer/설치.command: check the bundled APKs
  * (assets/bundle: the two APKs + bundle.txt, put in by build.sh; only bytes whose SHA-256 bundle.txt names), find the car
- * (product jsn_kr only), check the build (API 17, otherwise stop; another build number only warns), push + pm install (a signature
+ * (product ik19_kr only), check the build (API 17, otherwise stop; another build number only warns), push + pm install (a signature
  * clash alone is fixed by uninstalling), open '내 앱'. Also removes both apps (any build), or only reads the car for a
  * diagnostics file. No Android imports: MainActivity supplies the USB link and the screen, the desktop test a TCP link.
  */
@@ -45,12 +45,12 @@ final class Flow {
     /** A failure the user should read as is (no stack trace). */
     static final class Stop extends Exception { Stop(String m) { super(m); } }
 
-    static final String VERSION = "1.19.1";   // the release version (MAJOR.MINOR.PATCH), shown on screen and compared with the published source; raise on every change
-    static final String RELEASES = "https://github.com/reikop/veloster-n-dashboard/releases";
-    static final String RAW = "https://raw.githubusercontent.com/reikop/veloster-n-dashboard/";
+    static final String VERSION = "0.0.2";   // the release version (MAJOR.MINOR.PATCH), shown on screen and compared with the published source; raise on every change
+    static final String RELEASES = "https://github.com/shariest/g70-dashboard/releases";
+    static final String RAW = "https://raw.githubusercontent.com/shariest/g70-dashboard/";
     static final String APK_NAME = "g70-installer-android.apk";
     /** The same target as the desktop installers: exactly this product and API 17, or no install; another build only warns. */
-    static final String PRODUCT = "jsn_kr", VERIFIED_BUILD = "eng.vmadmin.20250902.081552", SDK = "17";
+    static final String PRODUCT = "ik19_kr", VERIFIED_BUILD = "eng.vmadmin.20260114.093105", SDK = "17";
     static final String[][] APPS = {
             {"G70-Dashboard-API17.apk", "com.github.shariest.g70.dashboard", "G70 계기판"},
             {"My-Apps-API17.apk", "com.github.shariest.g70.carplayhub", "'내 앱'"}};
@@ -121,9 +121,9 @@ final class Flow {
 
         ui.say("\n■ 차 화면에서 먼저 (직접)");
         ui.say("  (1) 설정 → SW 정보/업데이트 화면");
-        ui.say("  (2) 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 5회 → 오른쪽 숨은 영역 1회 (10초 안에, 엔지니어링 모드)");
-        ui.say("  (3) 암호(2026년 0567) → Diagnosis → Factory Test 에서  0A 01 → 65 01 → 0A 02  를 한 줄씩 SEND");
-        ui.say("      ('내 앱'이 이미 깔려 있으면 '내 앱' → USB 디버깅 → ON 으로 대신할 수 있습니다)");
+        ui.say("  (2) 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 10회 → 오른쪽 숨은 영역 10회 (엔지니어링 모드)");
+        ui.say("  (3) 암호 입력(G70 암호는 싣지 않습니다: docs/G70_ko.md) → Diagnosis → Factory Test 에서  0A 01 → 65 01 → 0A 02  를 한 줄씩: 입력 → SEND → 지우기");
+        ui.say("      ('내 앱' → USB 디버깅 → ON 은 G70에서 확인 전입니다)");
         ui.say("  (4) 폰 — OTG 어댑터(USB-C→A 암) — A-A 케이블 — 차 USB 포트 연결");
 
         Adb adb = connect(car, dir, ui);
@@ -133,7 +133,7 @@ final class Flow {
             ui.say("차에 깔린 버전: " + onCar);
             if (mode == Mode.INSTALL) ui.say("설치할 버전: " + bundled(bundleDir));
             if (mode == Mode.DIAG) return diag(adb, dir, ui);
-            // The desktop installers' rule: jsn_kr · API 17 or no install; another build number only warns. Uninstall is never blocked.
+            // The desktop installers' rule: ik19_kr · API 17 or no install; another build number only warns. Uninstall is never blocked.
             if (mode == Mode.INSTALL && !sdk.equals(SDK))
                 throw new Stop("지원하지 않는 내비입니다(API " + sdk + " / " + build + "). 이 설치기는 API 17 내비에만 설치합니다.\n차에는 아무것도 하지 않았습니다.");
             if (mode == Mode.INSTALL && !build.equals(VERIFIED_BUILD))
@@ -159,15 +159,15 @@ final class Flow {
                 ui.say("\n완료! 차 화면 '내 앱'에서 실행 바로가기를 켜면");
                 ui.say("휴대폰 없이 HOME 가장자리 버튼으로 다시 열 수 있습니다.");
             }
-            ui.say("USB 디버깅은 시동을 껐다 켜면 저절로 꺼집니다. 바로 끄려면 Factory Test에서  0A 01 → 65 00 → 0A 02");
-            ui.say("(또는 '내 앱' → USB 디버깅 → OFF)");
+            ui.say("USB 디버깅이 시동을 껐다 켜면 꺼지는지는 G70에서 확인 전입니다. 끝나면 Factory Test에서  0A 01 → 65 00 → 0A 02");
+            ui.say("('내 앱' → USB 디버깅 → OFF 는 G70에서 확인 전)");
         } finally {
             adb.close();
         }
         return null;
     }
 
-    /** USB, adb auth, and jsn_kr only. The link is closed again when any of it fails. */
+    /** USB, adb auth, and ik19_kr only. The link is closed again when any of it fails. */
     private static Adb connect(Car car, File dir, Ui ui) throws Exception {
         Adb adb = new Adb(car.waitCar(ui));
         try {
@@ -178,8 +178,8 @@ final class Flow {
                 ui.waiting("차 화면의 허용을 기다리는 중 (최대 3분)");
             });
             ui.waiting(null);
-            String product = prop(adb, "ro.product.name");   // exactly jsn_kr, not jsn_kr2
-            if (!product.equals(PRODUCT)) throw new Stop("벨로스터 N 내비(" + PRODUCT + ")가 아닙니다: " + product + "\n이 기기에는 아무것도 하지 않았습니다.");
+            String product = prop(adb, "ro.product.name");   // exactly ik19_kr, not ik19_kr2
+            if (!product.equals(PRODUCT)) throw new Stop("제네시스 G70 내비(" + PRODUCT + ")가 아닙니다: " + product + "\n이 기기에는 아무것도 하지 않았습니다.");
             serial = prop(adb, "ro.serialno");
             ui.say("차 연결됨: " + PRODUCT + " (" + prop(adb, "ro.product.device") + ") / API " + prop(adb, "ro.build.version.sdk")
                     + " / 빌드 " + prop(adb, "ro.build.version.incremental"));
@@ -229,7 +229,7 @@ final class Flow {
      *  under dir/diag as g70_진단기록_<stamp>.txt (the desktop installers' name). */
     private static File diag(Adb adb, File dir, Ui ui) throws Exception {
         ui.say("\n■ 진단 기록 모으기 (차에는 아무것도 바꾸지 않습니다)");
-        StringBuilder b = new StringBuilder("벨로스터 N 계기판 진단 기록 — " + stamp("yyyy-MM-dd HH:mm") + " / 휴대폰 설치 앱 " + VERSION + "\n\n[내비]\n");
+        StringBuilder b = new StringBuilder("제네시스 G70 계기판 진단 기록 — " + stamp("yyyy-MM-dd HH:mm") + " / 휴대폰 설치 앱 " + VERSION + "\n\n[내비]\n");
         for (String k : PROPS) b.append(k).append(": ").append(prop(adb, k)).append('\n');
         b.append("시각: ").append(adb.shell("date", 15_000).trim()).append("\n\n[앱]\n");
         for (String[] app : APPS) {

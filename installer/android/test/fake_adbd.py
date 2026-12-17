@@ -2,7 +2,7 @@
 header magic, byte-sum checksum, 4 KB payloads, the RSA token signature and the public key struct.
 Connection n plays scenario n: 1 new key (pubkey + prompt), 2 known key (signature) and a signature
 clash on the dashboard, 3 uninstall (☆ points at '내 앱': read only, never changed), 4 a navi that is
-not jsn_kr, 5 jsn_kr on API 19 (no install), 6 install on another build number (warned), 7 the same install again (pm path + RECV
+not ik19_kr, 5 ik19_kr on API 19 (no install), 6 install on another build number (warned), 7 the same install again (pm path + RECV
 return what is installed), 8 diagnostics (log lines with a MAC, a phone number, a mail address, the
 serial), 9 install from a cached APK. Installed packages carry over between connections.
 Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android/test, MIT).
@@ -15,7 +15,7 @@ port, logpath, server = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 known = []
 installed = {}   # package -> APK bytes, across connections
 PKG = lambda p: 'com.github.shariest.g70.dashboard' if 'Dashboard' in p or 'dashboard' in p else 'com.github.shariest.g70.carplayhub'
-VERIFIED = 'eng.vmadmin.20250902.081552'
+VERIFIED = 'eng.vmadmin.20260114.093105'
 SERIAL = 'FAKESERIAL42'
 LOGCAT = ('11-02 16:18:22.123 I/VehicleDash( 812): draw avg 9.1 ms\n'
           '11-02 16:18:23.000 I/G70CarPlayHub( 901): bt peer 00:1A:7D:DA:71:13 name Galaxy 010-1234-5678 kim@example.com\n'
@@ -76,7 +76,7 @@ def session(s, no):
         assert (cmd, a0) == (AUTH, 3)
         known.append(pubkey(d))
         log('auth pubkey')
-    send(s, CNXN, 0x01000000, 4096, b'device::ro.product.name=jsn_kr;\0')
+    send(s, CNXN, 0x01000000, 4096, b'device::ro.product.name=ik19_kr;\0')
     files, rid, failed_once = {}, 100, False
     star = 'com.github.shariest.g70.carplayhub.STAR_KEY' if no == 3 else 'com.mobis.intent.action.CUSTOM_SHORTCUT'   # 3: ☆ points at '내 앱'
     while True:
@@ -88,8 +88,8 @@ def session(s, no):
         if svc.startswith('shell:'):
             c = svc[6:]; log('shell ' + c)
             out = ''
-            if c == 'getprop ro.product.name': out = 'jsn_kr2' if no == 4 else 'jsn_kr'
-            elif c == 'getprop ro.product.device': out = 'jsn_kr'
+            if c == 'getprop ro.product.name': out = 'ik19_kr2' if no == 4 else 'ik19_kr'
+            elif c == 'getprop ro.product.device': out = 'ik19_kr'
             elif c == 'getprop ro.build.version.sdk': out = '19' if no == 5 else '17'
             elif c == 'getprop ro.serialno': out = SERIAL
             elif c == 'getprop ro.build.version.incremental': out = 'eng.vmadmin.20260114.084130' if no in (5, 6) else VERIFIED

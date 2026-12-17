@@ -32,7 +32,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "reikop/veloster-n-dashboard"
+REPO = "shariest/g70-dashboard"
 APPS = (("dashboard", "G70-Dashboard-API17.apk"), ("hub", "My-Apps-API17.apk"))
 
 

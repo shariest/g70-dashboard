@@ -85,7 +85,7 @@ jobs:
           go test ./...
       - name: Real release bundle for the end-to-end test
         if: runner.os != 'Linux'
-        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/g70-usb-update.zip" https://github.com/reikop/veloster-n-dashboard/releases/download/v1.15.0/g70-usb-update.zip
+        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/g70-usb-update.zip" https://github.com/shariest/g70-dashboard/releases/latest/download/g70-usb-update.zip
       - name: End to end on a disk image, release ZIPs (macOS)
         if: runner.os == 'macOS'
         run: |

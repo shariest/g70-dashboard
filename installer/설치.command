@@ -1,9 +1,9 @@
 #!/bin/bash
-# 벨로스터 N 계기판 설치 — macOS·리눅스(라즈베리파이 포함). 맥은 Finder에서 더블클릭, 리눅스는 터미널에서  bash install.sh
+# 제네시스 G70 계기판 설치 — macOS·리눅스(라즈베리파이 포함). 맥은 Finder에서 더블클릭, 리눅스는 터미널에서  bash install.sh
 # (리눅스 ZIP의 install.sh는 이 파일과 같다). 맥은  bash 설치.command 로도 된다.
-# install.ps1(Windows)과 같은 일을 한다: adb 준비 → 동봉 APK 확인(bundle.txt의 SHA-256) → 차 화면 안내 → 차(product:jsn_kr) 연결 대기 →
+# install.ps1(Windows)과 같은 일을 한다: adb 준비 → 동봉 APK 확인(bundle.txt의 SHA-256) → 차 화면 안내 → 차(product:ik19_kr) 연결 대기 →
 # 빌드 확인(API 17이 아니면 멈춤, 검증 빌드가 아니면 경고만) → 두 앱 설치(서명 충돌 시 묻고 재설치) → '내 앱' 실행. 차가 아닌 기기에는 아무것도 하지 않는다.
-# i30 PD 포팅(sung9155/i30-pd-dashboard, MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 것이다.
+# i30 PD 포팅(sung9155/i30-pd-dashboard, MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 원작 설치기를 제네시스 G70(ik19_kr)에 맞게 다시 고친 것이다.
 # 기본 macOS bash 3.2 에서 돌아가야 하므로 bash 4 기능(연관 배열 등)은 쓰지 않는다.
 #
 # 앱 파일: 설치기 ZIP에 든 G70-Dashboard-API17.apk · My-Apps-API17.apk 만 설치한다. 옆의 bundle.txt(scripts/apk_info.py가 만듦)에
@@ -21,14 +21,14 @@
 ROOT="$(cd "$(dirname "$0")" && pwd)"; ME="$(basename "$0")"
 # OS: Darwin(맥) / Linux. G70_OS로 바꿀 수 있다(시험 도구가 Windows Git Bash에서 리눅스 경로를 돌릴 때).
 OS="${G70_OS:-$(uname -s)}"; [ "$OS" = Darwin ] || OS=Linux
-INSTALLER_VERSION='1.19.1'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
-PRODUCT='jsn_kr'                               # 벨로스터 N 국내 사양 내비
-VERIFIED_BUILD='eng.vmadmin.20250902.081552'   # 공개 앱 설치·실행을 확인한 빌드(docs/INSTALL.md). 다르면 경고만 하고 설치한다.
+INSTALLER_VERSION='0.0.2'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
+PRODUCT='ik19_kr'                               # 제네시스 G70 국내 사양 내비
+VERIFIED_BUILD='eng.vmadmin.20260114.093105'   # 공개 앱 설치·실행을 확인한 빌드(docs/INSTALL.md). 다르면 경고만 하고 설치한다.
 # Google platform-tools: 맥, 리눅스 x86_64만 있다. 라즈베리파이 같은 ARM 리눅스는 배포판 adb 패키지(apt)를 쓴다.
 PT_URL=''
 if [ "$OS" = Darwin ]; then PT_URL='https://dl.google.com/android/repository/platform-tools-latest-darwin.zip'
 else case "$(uname -m)" in x86_64|amd64) PT_URL='https://dl.google.com/android/repository/platform-tools-latest-linux.zip' ;; esac; fi
-RELEASES="${G70_RELEASES:-https://github.com/reikop/veloster-n-dashboard/releases}"; RELEASES="${RELEASES%/}"   # G70_RELEASES: 시험용 가짜 릴리스 서버
+RELEASES="${G70_RELEASES:-https://github.com/shariest/g70-dashboard/releases}"; RELEASES="${RELEASES%/}"   # G70_RELEASES: 시험용 가짜 릴리스 서버
 APKS='G70-Dashboard-API17.apk My-Apps-API17.apk'   # 동봉 APK 이름(installer/README.md)
 BUNDLE="$ROOT/bundle.txt"
 ADB=''; YES=''; UNINSTALL=''; DIAG=''; GUI=''; CHECK_UPDATE=''; UPDATE=''
@@ -73,8 +73,8 @@ die()  { printf '\n\033[31m%s\033[0m\n' "$1"; log "ERROR: $1"
 # --gui: 창 설치기가 예/아니오 창을 띄우고 답 한 줄(y/n)을 표준 입력으로 보낸다. 답이 없으면(창이 닫힘) 아니오.
 ask()  { if [ -n "$GUI" ]; then printf '@@ASK %s\n' "$1"; r=''; read -r r; log "$1 → $r"; case "$r" in [Yy]*) return 0 ;; *) return 1 ;; esac; fi
          [ -n "$YES" ] && return 0; read -r -p "$1 [Y/n] " r; case "$r" in ''|[Yy]*) return 0 ;; *) return 1 ;; esac; }
-usb_off() { note 'USB 디버깅 끄기: 시동을 껐다 켜면 저절로 꺼집니다. 바로 끄려면 Factory Test에서  0A 01 → 65 00 → 0A 02'
-            note "  (또는 '내 앱' → USB 디버깅 → OFF). 끄면 노트북 연결이 끊깁니다."; }
+usb_off() { note 'USB 디버깅 끄기: 시동을 껐다 켜면 꺼지는지는 G70에서 확인 전입니다. 끝나면 Factory Test에서  0A 01 → 65 00 → 0A 02'
+            note "  ('내 앱' → USB 디버깅 → OFF 는 G70에서 확인 전). 끄면 노트북 연결이 끊깁니다."; }
 # 진단 기록에서 사람을 가릴 수 있는 것: MAC 주소, 휴대폰 번호, 메일 주소, adb 기기 번호, 경로 속 사용자 이름($HOME). perl은 macOS·데비안 계열 기본, 바이트 단위(ASCII 패턴만이라 충분).
 mask() { S="$SERIAL" perl -pe 's/\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b/<MAC>/g; s/\b01[016789][-. ]?\d{3,4}[-. ]?\d{4}\b/<전화번호>/g;
   s/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/<메일>/g; s/\Q$ENV{S}\E/<기기번호>/g if length $ENV{S}; s/\Q$ENV{HOME}\E/~/g if length $ENV{HOME}' ; }
@@ -149,9 +149,9 @@ if [ -n "$UPDATE" ]; then
 fi
 
 echo
-if [ -n "$UNINSTALL" ]; then echo "  벨로스터 N 계기판 삭제   (설치기 $INSTALLER_VERSION)"
-elif [ -n "$DIAG" ]; then echo "  벨로스터 N 계기판 진단 기록   (설치기 $INSTALLER_VERSION)"
-else echo "  벨로스터 N 계기판 설치   (설치기 $INSTALLER_VERSION)"; fi
+if [ -n "$UNINSTALL" ]; then echo "  제네시스 G70 계기판 삭제   (설치기 $INSTALLER_VERSION)"
+elif [ -n "$DIAG" ]; then echo "  제네시스 G70 계기판 진단 기록   (설치기 $INSTALLER_VERSION)"
+else echo "  제네시스 G70 계기판 설치   (설치기 $INSTALLER_VERSION)"; fi
 echo '  ----------------------'
 warn '현대자동차 공식 앱이 아닙니다. 순정 시스템에 앱을 설치하는 작업이라 보증/AS 불이익이 있을 수 있고,'
 warn '책임은 본인에게 있습니다. 모든 작업은 정차 · 시동 켠 상태에서 하세요.'
@@ -216,9 +216,9 @@ fi
 # --- 차 화면 안내 + 연결 대기 -------------------------------------------------
 head_ '2) 차 화면에서 먼저 (사람이 직접)'
 note '  (1) 설정 → SW 정보/업데이트 화면 (자세히: docs/ADB.md)'
-note '  (2) 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 5회 → 오른쪽 숨은 영역 1회 (10초 안에, 엔지니어링 모드)'
-note '  (3) 암호(2026년 0567) → Diagnosis → Factory Test 에서  0A 01 → 65 01 → 0A 02  를 한 줄씩 SEND'
-note "      ('내 앱'이 이미 깔려 있으면 '내 앱' → USB 디버깅 → ON 으로 대신할 수 있습니다)"
+note '  (2) 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 10회 → 오른쪽 숨은 영역 10회 (엔지니어링 모드)'
+note '  (3) 암호 입력(G70 암호는 싣지 않습니다: docs/G70_ko.md) → Diagnosis → Factory Test 에서  0A 01 → 65 01 → 0A 02  를 한 줄씩: 입력 → SEND → 지우기'
+note "      ('내 앱' → USB 디버깅 → ON 은 G70에서 확인 전입니다)"
 if [ "$OS" = Darwin ]; then note '  (4) USB 케이블 연결 (USB-C 맥이면 USB-A 어댑터 필요)'
 else note '  (4) USB 케이블 연결 (데이터가 되는 케이블. 라즈베리파이는 USB-A 포트에)'; fi
 [ -z "$YES$GUI" ] && read -r -p '위 단계가 끝나고 USB를 연결했으면 Enter ' _
@@ -244,7 +244,7 @@ udev_fix() {
 }
 while [ -z "$SERIAL" ]; do
   dl="$("$ADB" devices -l 2>&1)"; printf '%s\n' "$dl" >> "$LOG"
-  SERIAL="$(printf '%s\n' "$dl" | awk -v p="product:$PRODUCT " '$2=="device" && index($0" ",p) {print $1; exit}')"   # exactly jsn_kr, not jsn_kr2
+  SERIAL="$(printf '%s\n' "$dl" | awk -v p="product:$PRODUCT " '$2=="device" && index($0" ",p) {print $1; exit}')"   # exactly ik19_kr, not ik19_kr2
   [ -n "$SERIAL" ] && break
   [ -n "$YES" ] && die "차($PRODUCT)를 찾지 못했습니다." 1
   if printf '%s' "$dl" | grep -q unauthorized; then wait_ '→ 차 화면에 "USB 디버깅 허용" 창이 뜨면 [항상 허용] 하세요.' 33
@@ -304,7 +304,7 @@ if [ -n "$DIAG" ]; then
   [ -d "$desk" ] || desk="$HOME"; [ -d "$desk" ] || desk="$LOGDIR"
   out="$desk/g70_진단기록_$(date +%Y%m%d_%H%M%S).txt"
   {
-    echo "벨로스터 N 계기판 진단 기록 — $(date '+%Y-%m-%d %H:%M') / PC 설치기 $INSTALLER_VERSION ($(os_name))"
+    echo "제네시스 G70 계기판 진단 기록 — $(date '+%Y-%m-%d %H:%M') / PC 설치기 $INSTALLER_VERSION ($(os_name))"
     echo; echo '[내비]'
     for k in ro.product.name ro.product.device ro.build.product ro.build.version.incremental ro.build.fingerprint \
              sys.usb.config sys.usb.state persist.sys.usb.config persist.sys.dipo.state; do echo "$k: $(prop $k)"; done
@@ -324,7 +324,7 @@ if [ -n "$DIAG" ]; then
   if [ -n "$GUI" ]; then printf '@@FILE %s\n' "$out"; elif [ -z "$YES" ]; then reveal "$out"; fi
   usb_off; finish 0
 fi
-# jsn_kr · API 17이 아니면 설치하지 않는다. 빌드 번호만 다르면 경고하고 설치한다(앱은 API 17 공개 API만 쓴다). 삭제는 막지 않는다.
+# ik19_kr · API 17이 아니면 설치하지 않는다. 빌드 번호만 다르면 경고하고 설치한다(앱은 API 17 공개 API만 쓴다). 삭제는 막지 않는다.
 if [ -z "$UNINSTALL" ] && [ "$sdk" != 17 ]; then
   die "지원하지 않는 내비입니다(API $sdk / $build). 이 설치기는 API 17 내비에만 설치합니다." 1
 fi

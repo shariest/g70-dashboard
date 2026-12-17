@@ -5,7 +5,8 @@ import java.util.*;
 import com.github.shariest.g70.carplayhub.usb.UsbBundle;
 import static com.github.shariest.g70.dashboard.ReleaseFile.*;
 
-/** No internet. Public 1.18.1 ZIP headers, signed manifest and signature, no APK payload. */
+/** No internet. The ZIP headers and signed manifest of a 0.0.1 bundle, no APK payload: scripts/usb_update.py over the two
+ * manifest-only APKs in tests/fixtures, signed with the fork's update key (UsbUpdateKey holds its public half). */
 public final class OtaCheck {
     static final Stop GO=new Stop(){public boolean stopped(){return false;}};
     interface Attempt{void run()throws Exception;}
@@ -54,22 +55,22 @@ public final class OtaCheck {
                 assert tag==null&&at==0&&n==4096;out.write(prefix);
             }
         },GO);
-        assert "1.18.1".equals(release.bundle.release);
+        assert "0.0.1".equals(release.bundle.release);
         final UsbBundle.App dash=release.bundle.apps.get(0),hub=release.bundle.apps.get(1);
         List<UsbBundle.App> order=new ArrayList<UsbBundle.App>(release.bundle.apps);
         List<Integer> installed=Arrays.asList(39,21);
         InstallOrder.selfLast(order,installed);
         InstallOrder.selfLast(order,installed);
         assert order.get(0)==hub&&order.get(1)==dash&&installed.equals(Arrays.asList(21,39));
-        assert release.offset(dash)==758&&release.offset(hub)==25862463;
+        assert release.offset(dash)==776&&release.offset(hub)==1483;
         assert UsbBundle.newer(dash,39)&&UsbBundle.newer(hub,21);
-        assert !UsbBundle.newer(dash,42)&&!UsbBundle.newer(dash,43)&&!UsbBundle.newer(hub,0);
+        assert !UsbBundle.newer(dash,45)&&!UsbBundle.newer(dash,46)&&!UsbBundle.newer(hub,0);
         for(final int pos:new int[]{0,8,25,30,67,508,741})rejects(new Attempt(){public void run()throws Exception{
             byte[] bad=prefix.clone();bad[pos]^=1;parse(bad);
         }});
-        final String cdn="https://release-assets.githubusercontent.com/github-production-release-asset/1430667807/41c533fe-9cce-4819-b5a6-f63d69ea15a5?token=test";
+        final String cdn="https://release-assets.githubusercontent.com/github-production-release-asset/1499236154/41c533fe-9cce-4819-b5a6-f63d69ea15a5?token=test";
         ReleaseHttp.asset(cdn);
-        for(final String bad:new String[]{cdn.replace("https","http"),cdn.replace("1430667807","0"),
+        for(final String bad:new String[]{cdn.replace("https","http"),cdn.replace("1499236154","0"),
             cdn.replace(".com/",".com.evil/"),cdn.replace(".com/",".com@evil/"),cdn+"#test",cdn+"\n"})
             rejects(new Attempt(){public void run()throws Exception{ReleaseHttp.asset(bad);}});
         assert ReleaseHttp.version(ReleaseHttp.BASE+"download/v1.18.1"+ReleaseHttp.ASSET).equals("1.18.1");
@@ -88,15 +89,15 @@ public final class OtaCheck {
         final Source partial=new Source(){public void get(String tag,long at,int length,OutputStream out,Stop stop)throws Exception{
             assert release.bundle.release.equals(tag);
             if(count[0]++==0){
-                assert at==25862463L&&length==hub.bytes;
-                out.write(new byte[1700]);throw new EOFException();
+                assert at==1483L&&length==hub.bytes;
+                out.write(new byte[300]);throw new EOFException();
             }
-            assert at==25862463L+1700&&length==hub.bytes-1700;
+            assert at==1483L+300&&length==hub.bytes-300;
             out.write(new byte[length]);
         }};
         try{
             Attempt get=new Attempt(){public void run()throws Exception{release.download(partial,dir,hub,GO,meter);}};
-            rejects(get);assert part.length()==1700;
+            rejects(get);assert part.length()==300;
             rejects(get);assert !part.exists()&&!new File(dir,hub.file).exists();
             rejects(new Attempt(){public void run()throws Exception{
                 release.download(partial,dir,hub,new Stop(){public boolean stopped(){return true;}},meter);

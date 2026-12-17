@@ -6,7 +6,7 @@
 //
 //	G70USB1
 //	release=1.15.0
-//	product=jsn_kr
+//	product=ik19_kr
 //	sdk=17
 //	signer=<SHA-256 of the APK signing certificate, hex>
 //	app=<package>,<versionCode>,<bytes>,<sha256>,<file name>      (one or two)
@@ -40,15 +40,15 @@ const (
 	SignatureFile = "manifest.sig"
 	Dashboard     = "com.github.shariest.g70.dashboard"
 	Hub           = "com.github.shariest.g70.carplayhub"
-	Product       = "jsn_kr"
+	Product       = "ik19_kr"
 	SDK           = 17
 	MaxManifest   = 2048
 	MaxAPK        = 64 << 20
 )
 
-// KeyDER is the update key's public half (X.509 SubjectPublicKeyInfo DER, SHA-256 c84deb8e…), copied from
+// KeyDER is the update key's public half (X.509 SubjectPublicKeyInfo DER, SHA-256 12b6ddac…), copied from
 // UsbUpdateKey.java; a test keeps the two equal.
-const KeyDER = "30820122300d06092a864886f70d01010105000382010f003082010a0282010100b8a1e8fa4a2ffb2e11eceb9de27d9734cb57c6be5bb4931eef75806b4464a6e8af463d6114488bbdc6ab9732aa6827f2f188587dc381cfb4f001d6613224fd0f7834344f921d6340b0db45934bfdc85d8d542bb1734eeb3d88867edc9bb352a7919b7f40e9be53a471422ba680ebb8963f99d56a5d729998f7993b8dba6636c50e73261403bfa0725879996c4244262899aa45c1be56d84199c5ea2699a0a8a4d50bce2f46c6498e12b36140881a0fabdfeb84d1d01677200d988085e8c93a7101bcf0160d4209249efeae133ad031235b04bd24b2d5359c8cefff6ef72ed594ab979473242a8ae167a429db84445234e7a68b31112e5fa8d40307476770791f0203010001"
+const KeyDER = "30820122300d06092a864886f70d01010105000382010f003082010a0282010100afcbd5881f87603b3da8bc5e306122dbba6c445dd2708f7360ab52234748b74f5b7aa66e5667256645218eae84e39266a130c134ae686b85a616c06ea6a4dc238ed2a6f044838d1a0b09884a3d1504f4f05ce25cc423ec61ef2274cb775e492bfc9b904a37572a151f8a24dd3cefc7d5b761537fe18cdb8061388e3133680a6fd6bc25ff082a54520f8cb1640423e8839c4a7e509cd48860ce3f83e51d8ae00f7f4a8b3be9c4fba0171cae7d21dda9d7cd2f25a1db821a0d323778eaf3b9417def5f3b2c412d19827026e3f31acce51c5283dd946242bd0aa0295b55e1e14fe21b05b8aa55b29ca829366ff1b110618cd8471acafe8ff15c06cabf6cca64228b0203010001"
 
 // App is one APK line of the manifest.
 type App struct {

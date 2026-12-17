@@ -101,7 +101,7 @@ public final class AutoPan extends Service implements Runnable {
             targetId=saved;
             PendingIntent panel=PendingIntent.getActivity(this,0,new Intent(this,PanPanel.class),0);
             startForeground(902,new Notification.Builder(this).setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
-              .setContentTitle("N · 휴대폰 인터넷").setContentText("휴대폰 연결 상태 및 설정").setContentIntent(panel).build());
+              .setContentTitle("G70 · 휴대폰 인터넷").setContentText("휴대폰 연결 상태 및 설정").setContentIntent(panel).build());
             stage("START","시동 신호 확인 중");
         }
         schedule(0);

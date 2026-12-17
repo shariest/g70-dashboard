@@ -2,24 +2,18 @@
 
 [English](SECURITY.md) | **한국어**
 
-이 저장소는 누구나 직접 확인할 수 있는 근거를 공개합니다. 릴리스 파일이 공개 소스에서 빌드됐다는 증명, 차량용 APK를 다시 빌드해 바이트까지 같게 만드는 방법, 앱이 쓰는 권한과 통신 대상이 그것입니다.
+이 저장소는 누구나 직접 확인할 수 있는 근거를 공개합니다. 릴리스 파일의 해시, 차량용 APK를 다시 빌드해 비교하는 방법, 앱이 쓰는 권한과 통신 대상이 그것입니다.
 
 ## 1. 출처 확인
-v1.16.0부터 모든 릴리스 파일에 GitHub 빌드 출처 증명이 붙습니다.
-
-```sh
-gh attestation verify g70-installer-windows.zip -R reikop/veloster-n-dashboard
-```
-
-`Verification succeeded`가 나오면 이 저장소의 공개 소스에서 GitHub Actions가 빌드한 파일입니다. 해시만 보려면 릴리스의 `SHA256SUMS.txt`를 쓰세요.
+이 포크의 릴리스는 GitHub Actions가 아니라 관리자의 컴퓨터에서 `scripts/build_release.sh`로 만듭니다. 그래서 원작과 달리 GitHub 빌드 출처 증명(attestation)이 붙지 않습니다. 받은 파일이 릴리스에 올라간 것과 같은지는 릴리스의 `SHA256SUMS.txt`로 확인하세요.
 
 ## 2. 다시 빌드해서 비교 (차량용 APK)
 ```sh
-git checkout v1.16.0
-python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.16.0
+git checkout v0.0.2
+python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v0.0.2
 ```
 
-`IDENTICAL`이 나오면 릴리스 설치기에 든 APK와 바이트까지 같습니다. 필요한 것은 JDK 17, Python 3, openssl, build-tools 34.0.0입니다. 릴리스 때마다 Linux에서도 다시 빌드해 비교한 결과를 릴리스 설명에 적습니다. v1.15.0 이전 릴리스는 재현되지 않습니다.
+`IDENTICAL`이 나오면 릴리스 설치기에 든 APK와 바이트까지 같습니다. 필요한 것은 JDK 17, Python 3, openssl, Android build-tools입니다. 0.0.2는 build-tools 35의 aapt2로 빌드했고, 다른 컴퓨터에서 같은 바이트가 나오는지는 확인하지 못했습니다.
 
 ## 3. 앱이 하는 일
 
@@ -75,7 +69,7 @@ CI는 권한 목록과 웹 서버 코드의 위치, 금지된 네트워크·코�
 
 ## 4. 보장하지 않는 것
 - PC 설치기는 유료 코드서명을 하지 않아 Windows SmartScreen과 macOS Gatekeeper가 경고합니다.
-- 대상 헤드유닛(`jsn_kr`, API 17) 밖의 호환성과 실차 동작은 [확인 범위](docs/STATUS.md)를 보세요.
+- 대상 헤드유닛(`jsn_kr`, API 17) 밖의 호환성과 실차 동작은 [확인 범위](docs/G70_ko.md#아직-지원하지-않는-것)를 보세요.
 
 ## 취약점 신고
 공개 이슈 대신 **Security → Report a vulnerability**로 알려 주세요.
@@ -88,3 +82,5 @@ CI는 권한 목록과 웹 서버 코드의 위치, 금지된 네트워크·코�
 | --- | --- | --- |
 | G70 Probe (헤드유닛) | `WRITE_EXTERNAL_STORAGE` | 256 KB 캡처를 `/sdcard`에 저장 |
 | G70 캡처 (휴대폰) | `BLUETOOTH`(안드로이드 11 이하), `BLUETOOTH_CONNECT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `POST_NOTIFICATIONS`, `WAKE_LOCK` | 페어링된 차에 연결하고 화면이 꺼져도 기록. 인터넷 권한 없음 |
+
+이 포크의 업데이트: 앱에 포크 전용 업데이트 키(공개키 SHA-256 `12b6ddac9a55a2224d669bc201fb7a0048f5fc0983704b1585abcf3e6cd51758`)가 들어 있고 이 포크의 릴리스를 확인합니다. 원본 묶음은 거부하고, G70 헤드유닛은 `ik19_kr`용 묶음만 받습니다. 휴대폰 연결의 루트 도우미는 이 포크가 대상으로 하는 G70 빌드 하나에서 허용했으며 아직 차에서 실행해 보지 못했습니다.

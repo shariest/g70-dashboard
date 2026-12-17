@@ -1,5 +1,5 @@
 ﻿<#
-  벨로스터 N 계기판 창 설치기 — Windows. 사용자는 "G70계기판설치.cmd"를 더블클릭한다.
+  제네시스 G70 계기판 창 설치기 — Windows. 사용자는 "G70계기판설치.cmd"를 더블클릭한다.
   창 하나(콘솔·Enter 없음)에서 [설치] / [삭제] / [진단 기록]을 누르면, 같은 폴더의 install.ps1을 -Gui로 숨은 창에서 돌리고
   그 출력을 줄 단위로 읽어 기록 칸에 보여 준다. 설치 규칙은 모두 install.ps1에 있고 이 파일은 화면만 맡는다.
   install.ps1 -Gui 상태 줄: @@STEP <제목>  @@WAIT <초> <안내>  @@ASK <질문>(예/아니오 창 → y/n을 표준 입력으로)  @@FILE <경로>  @@DONE ok|fail <내용>
@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.Drawing
 
 $ROOT = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Script = Join-Path $ROOT 'install.ps1'
-$UsbOff = "USB 디버깅 끄기: 시동을 껐다 켜면 저절로 꺼집니다. 바로 끄려면 Factory Test에서 0A 01 → 65 00 → 0A 02 (또는 '내 앱' → USB 디버깅 → OFF)"
+$UsbOff = "USB 디버깅 끄기: 시동을 껐다 켜면 꺼지는지는 G70에서 확인 전입니다. 끝나면 Factory Test에서 0A 01 → 65 00 → 0A 02 ('내 앱' → USB 디버깅 → OFF 는 G70에서 확인 전)"
 
 # 이 설치기에 든 버전 (bundle.txt: 파일 패키지 versionCode versionName sha256)
 $bundled = '앱 목록(bundle.txt)이 없습니다. 설치기 ZIP을 다시 받아 압축을 푸세요.'
@@ -27,7 +27,7 @@ if(Test-Path -LiteralPath $bf){
 $font = New-Object System.Drawing.Font('Malgun Gothic', 10)
 $bold = New-Object System.Drawing.Font('Malgun Gothic', 10, [System.Drawing.FontStyle]::Bold)
 $form = New-Object System.Windows.Forms.Form
-$form.Text = '벨로스터 N 계기판 설치'
+$form.Text = '제네시스 G70 계기판 설치'
 $form.Font = $font
 $form.ClientSize = New-Object System.Drawing.Size(720, 760)
 $form.MinimumSize = New-Object System.Drawing.Size(600, 600)
@@ -51,7 +51,7 @@ function Label([string]$t, $f = $font, $color = [System.Drawing.Color]::Black){
   $l.MaximumSize = New-Object System.Drawing.Size(690, 0); return $l
 }
 
-Row (Label '벨로스터 N 계기판 설치' (New-Object System.Drawing.Font('Malgun Gothic', 15, [System.Drawing.FontStyle]::Bold)))
+Row (Label '제네시스 G70 계기판 설치' (New-Object System.Drawing.Font('Malgun Gothic', 15, [System.Drawing.FontStyle]::Bold)))
 Row (Label "이 설치기에 든 버전: $bundled" $bold ([System.Drawing.Color]::FromArgb(0, 90, 140)))
 Row (Label '현대자동차 공식 앱이 아닙니다. 보증/AS 불이익이 있을 수 있고 책임은 본인에게 있습니다. 정차 · 시동 켠 상태에서 하세요.' $font ([System.Drawing.Color]::FromArgb(150, 90, 0)))
 
@@ -60,11 +60,11 @@ $steps = New-Object System.Windows.Forms.GroupBox; $steps.Text = '차 화면에�
 $sl = New-Object System.Windows.Forms.TableLayoutPanel; $sl.Dock = 'Fill'; $sl.AutoSize = $true; $sl.ColumnCount = 2
 [void]$sl.ColumnStyles.Add((New-Object System.Windows.Forms.ColumnStyle([System.Windows.Forms.SizeType]::Percent, 100)))
 [void]$sl.ColumnStyles.Add((New-Object System.Windows.Forms.ColumnStyle([System.Windows.Forms.SizeType]::AutoSize)))
-$stepText = Label ("1. 설정 → SW 정보/업데이트 → 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 5번 → 오른쪽 1번 (10초 안에)`n" +
-  "   암호: 2026년 0567 (2027년 1278)`n" +
-  "2. Diagnosis → Factory Test 에서 오른쪽 세 줄을 한 줄씩 입력하고 매번 SEND`n" +
+$stepText = Label ("1. 설정 → SW 정보/업데이트 → 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 10번 → 오른쪽 숨은 영역 10번`n" +
+  "   암호: G70 암호는 싣지 않습니다 (docs/G70_ko.md)`n" +
+  "2. Diagnosis → Factory Test 에서 오른쪽 세 줄을 한 줄씩: 입력 → SEND → 지우기`n" +
   "3. USB 케이블로 차와 이 PC를 연결한 뒤 아래 [설치]`n" +
-  "   ('내 앱'이 이미 있으면 '내 앱' → USB 디버깅 → ON 으로 대신할 수 있습니다)")
+  "   ('내 앱' → USB 디버깅 → ON 은 G70에서 확인 전입니다)")
 $stepText.MaximumSize = New-Object System.Drawing.Size(520, 0)
 $codes = New-Object System.Windows.Forms.TextBox
 $codes.Multiline = $true; $codes.ReadOnly = $true; $codes.Text = "0A 01`r`n65 01`r`n0A 02"
@@ -95,7 +95,7 @@ $log = New-Object System.Windows.Forms.TextBox
 $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'; $log.WordWrap = $true
 $log.Font = New-Object System.Drawing.Font('Malgun Gothic', 9); $log.BackColor = [System.Drawing.Color]::White
 Row $log 'Percent' 100
-$log.AppendText("[설치]는 차(jsn_kr · 검증 빌드)에만 두 앱을 설치합니다. 차가 아닌 기기·다른 빌드에는 아무것도 하지 않습니다.`r`n" +
+$log.AppendText("[설치]는 차(ik19_kr · 검증 빌드)에만 두 앱을 설치합니다. 차가 아닌 기기·다른 빌드에는 아무것도 하지 않습니다.`r`n" +
   "[진단 기록]은 차를 읽기만 해서 문제를 알릴 때 보낼 파일을 바탕화면에 만듭니다.`r`n")
 
 # --- 자식 프로세스 (install.ps1 -Gui) ---------------------------------------------

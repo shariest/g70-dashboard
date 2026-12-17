@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APPS = (("com.github.shariest.g70.dashboard", "apps/dashboard/AndroidManifest.xml", "dashboard.apk"),
         ("com.github.shariest.g70.carplayhub", "apps/hub/AndroidManifest.xml", "hub.apk"))
-PRODUCT, SDK = "jsn_kr", 17
+PRODUCT, SDK = "ik19_kr", 17   # Genesis G70 fork: bundles are for the G70 head unit unless --product says otherwise
 
 
 def sha256(path):
@@ -96,7 +96,7 @@ def main():
     p.add_argument("--key", type=Path, required=True, help="the update key's private half (PEM)")
     p.add_argument("--cert", type=Path, required=True, help="the APK signing certificate (platform.x509.pem)")
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--product", default=PRODUCT, help=argparse.SUPPRESS)   # emulator tests only: the head unit is jsn_kr / API 17
+    p.add_argument("--product", default=PRODUCT, help="head unit product the bundle is for: ik19_kr (Genesis G70, default) or jsn_kr (Veloster N)")
     p.add_argument("--sdk", type=int, default=SDK, help=argparse.SUPPRESS)
     a = p.parse_args()
     release, text = build(a.dashboard, a.hub, a.key, a.cert, a.out, a.product, a.sdk)

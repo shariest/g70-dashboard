@@ -1,8 +1,8 @@
 ﻿<#
-  벨로스터 N 계기판 설치 — PowerShell. 사용자는 "설치.cmd"를 더블클릭한다(이 파일을 직접 열 필요 없음).
+  제네시스 G70 계기판 설치 — PowerShell. 사용자는 "설치.cmd"를 더블클릭한다(이 파일을 직접 열 필요 없음).
   연결 확인 · 설치 · '내 앱' 실행을 대신 한다. 엔지니어링 모드 · Factory Test는 차 화면에서 사람이 해야 하므로
-  안내만 한다(docs/ADB.md). 차(product:jsn_kr)가 아닌 기기, API 17이 아닌 내비에는 설치하지 않는다(빌드 번호만 다르면 경고 후 설치).
-  i30 PD 포팅(sung9155/i30-pd-dashboard, MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 것이다.
+  안내만 한다(docs/ADB.md). 차(product:ik19_kr)가 아닌 기기, API 17이 아닌 내비에는 설치하지 않는다(빌드 번호만 다르면 경고 후 설치).
+  i30 PD 포팅(sung9155/i30-pd-dashboard, MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 원작 설치기를 제네시스 G70(ik19_kr)에 맞게 다시 고친 것이다.
 
   무서명 .exe 가 SmartScreen/백신에 막히던 문제를 없애려고 배치 + PowerShell 로 바꿨다. powershell.exe 는
   Microsoft 서명본이라 SmartScreen 평판 차단이 없고, .cmd 는 파란 차단창 없이 노란 경고 한 번만 뜬다.
@@ -67,13 +67,13 @@ function Write-Host {
   foreach($part in ([string]$Object -split "`r?`n")){ foreach($l in (Fit $part)){ Microsoft.PowerShell.Utility\Write-Host $l @p } }
 }
 $ROOT = Split-Path -Parent $MyInvocation.MyCommand.Path
-$InstallerVersion = '1.19.1'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
-$Product = 'jsn_kr'                              # 벨로스터 N 국내 사양 내비
-$VerifiedBuild = 'eng.vmadmin.20250902.081552'   # 공개 앱 설치·실행을 확인한 빌드(docs/INSTALL.md). 다르면 경고만 하고 설치한다.
+$InstallerVersion = '0.0.2'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
+$Product = 'ik19_kr'                              # 제네시스 G70 국내 사양 내비
+$VerifiedBuild = 'eng.vmadmin.20260114.093105'   # 공개 앱 설치·실행을 확인한 빌드(docs/INSTALL.md). 다르면 경고만 하고 설치한다.
 $PT_URL = 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip'
 $USB_URL = 'https://dl.google.com/android/repository/usb_driver_r13-windows.zip'
 # APK를 폴더에서 못 찾으면 공개 배포 레포에서 받는다: 안정화 = 최신 정식 릴리스, 테스트 = 'test' 사전 배포(덮어쓰며 갱신).
-$Releases = 'https://github.com/reikop/veloster-n-dashboard/releases'
+$Releases = 'https://github.com/shariest/g70-dashboard/releases'
 if($env:G70_RELEASES){ $Releases = $env:G70_RELEASES.TrimEnd('/') }   # 시험용: 가짜 릴리스 서버
 $Apps = @(
   [pscustomobject]@{ apk='G70-Dashboard-API17.apk'; pkg='com.github.shariest.g70.dashboard'; name='G70 계기판' },
@@ -104,8 +104,8 @@ function Die($m,$code){
 }
 function Done(){ if($Gui){ Write-Host '@@DONE ok' }; exit 0 }
 function UsbOffNote(){
-  Note 'USB 디버깅 끄기: 시동을 껐다 켜면 저절로 꺼집니다. 바로 끄려면 Factory Test에서  0A 01 → 65 00 → 0A 02' Gray
-  Note "  (또는 '내 앱' → USB 디버깅 → OFF). 끄면 노트북 연결이 끊깁니다." Gray
+  Note 'USB 디버깅 끄기: 시동을 껐다 켜면 꺼지는지는 G70에서 확인 전입니다. 끝나면 Factory Test에서  0A 01 → 65 00 → 0A 02' Gray
+  Note "  ('내 앱' → USB 디버깅 → OFF 는 G70에서 확인 전). 끄면 노트북 연결이 끊깁니다." Gray
 }
 # 진단 기록에서 사람을 가릴 수 있는 것: MAC 주소, 휴대폰 번호, 메일 주소, adb 기기 번호, 경로 속 Windows 사용자 이름.
 function Mask([string]$t){
@@ -207,8 +207,8 @@ if($Update){
 }
 
 Write-Host ''
-try { $Host.UI.RawUI.WindowTitle = "벨로스터 N 계기판 — Windows 설치기 $InstallerVersion" } catch {}   # 창 제목이 cmd 경로 대신 이 이름으로
-Write-Host $(if($Uninstall){ "  벨로스터 N 계기판 삭제   (Windows 설치기 $InstallerVersion)" } elseif($Diag){ "  벨로스터 N 계기판 진단 기록   (Windows 설치기 $InstallerVersion)" } else { "  벨로스터 N 계기판 설치   (Windows 설치기 $InstallerVersion)" }) -ForegroundColor White
+try { $Host.UI.RawUI.WindowTitle = "제네시스 G70 계기판 — Windows 설치기 $InstallerVersion" } catch {}   # 창 제목이 cmd 경로 대신 이 이름으로
+Write-Host $(if($Uninstall){ "  제네시스 G70 계기판 삭제   (Windows 설치기 $InstallerVersion)" } elseif($Diag){ "  제네시스 G70 계기판 진단 기록   (Windows 설치기 $InstallerVersion)" } else { "  제네시스 G70 계기판 설치   (Windows 설치기 $InstallerVersion)" }) -ForegroundColor White
 Write-Host '  ----------------------' -ForegroundColor DarkGray
 Note '현대자동차 공식 앱이 아닙니다. 순정 시스템에 앱을 설치하는 작업이라 보증/AS 불이익이 있을 수 있고,' Yellow
 Note '책임은 본인에게 있습니다. 모든 작업은 정차 · 시동 켠 상태에서 하세요.' Yellow
@@ -272,9 +272,9 @@ if(-not $Uninstall -and -not $Diag){
 # --- 차 화면 안내 + 연결 대기 -------------------------------------------------
 Head '2) 차 화면에서 먼저 (사람이 직접)'
 Note '  (1) 설정 → SW 정보/업데이트 화면 (자세히: docs/ADB.md)' Gray
-Note '  (2) 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 5회 → 오른쪽 숨은 영역 1회 (10초 안에, 엔지니어링 모드)' Gray
-Note '  (3) 암호(2026년 0567) → Diagnosis → Factory Test 에서  0A 01 → 65 01 → 0A 02  를 한 줄씩 SEND' Gray
-Note "      ('내 앱'이 이미 깔려 있으면 '내 앱' → USB 디버깅 → ON 으로 대신할 수 있습니다)" Gray
+Note '  (2) 아래 업데이트 버튼 줄의 왼쪽 숨은 영역 10회 → 오른쪽 숨은 영역 10회 (엔지니어링 모드)' Gray
+Note '  (3) 암호 입력(G70 암호는 싣지 않습니다: docs/G70_ko.md) → Diagnosis → Factory Test 에서  0A 01 → 65 01 → 0A 02  를 한 줄씩: 입력 → SEND → 지우기' Gray
+Note "      ('내 앱' → USB 디버깅 → ON 은 G70에서 확인 전입니다)" Gray
 Note '  (4) USB 케이블 연결' Gray
 if(-not $Yes -and -not $Gui){ Read-Host '위 단계가 끝나고 USB를 연결했으면 Enter' | Out-Null }
 
@@ -336,7 +336,7 @@ while(-not $serial){
   foreach($line in ($dl -split "`r?`n")){
     if($line -match '^(\S+)\s+device\b'){
       $sn = $Matches[1]   # capture before the next -match overwrites $Matches
-      if($line -match ('product:' + $Product + '(\s|$)')){ $pd += $sn } else { $others += $sn }   # exactly jsn_kr, not jsn_kr2
+      if($line -match ('product:' + $Product + '(\s|$)')){ $pd += $sn } else { $others += $sn }   # exactly ik19_kr, not ik19_kr2
     }
   }
   if($pd.Count -gt 0){ $serial = $pd[0]; break }
@@ -411,7 +411,7 @@ if($bundled){ Note "설치할 버전: $bundled" DarkGray }
 if($Diag){
   Head '진단 기록 모으기 (차에는 아무것도 바꾸지 않습니다)'
   $sb = New-Object Text.StringBuilder
-  [void]$sb.AppendLine("벨로스터 N 계기판 진단 기록 — $(Get-Date -Format 'yyyy-MM-dd HH:mm') / PC 설치기 $InstallerVersion (Windows)").AppendLine().AppendLine('[내비]')
+  [void]$sb.AppendLine("제네시스 G70 계기판 진단 기록 — $(Get-Date -Format 'yyyy-MM-dd HH:mm') / PC 설치기 $InstallerVersion (Windows)").AppendLine().AppendLine('[내비]')
   foreach($k in ($pv.Keys | Sort-Object)){ [void]$sb.AppendLine("${k}: $($pv[$k])") }
   [void]$sb.AppendLine("시각: $((Adb '-s' $serial 'shell' 'date').Trim())").AppendLine().AppendLine('[앱]')
   foreach($app in $Apps){
@@ -432,7 +432,7 @@ if($Diag){
   if($Gui){ Write-Host "@@FILE $out" } elseif(-not $Yes){ Start-Process explorer.exe "/select,`"$out`"" }
   UsbOffNote; Done
 }
-# jsn_kr · API 17이 아니면 설치하지 않는다. 빌드 번호만 다르면 경고하고 설치한다(앱은 API 17 공개 API만 쓴다). 삭제는 막지 않는다.
+# ik19_kr · API 17이 아니면 설치하지 않는다. 빌드 번호만 다르면 경고하고 설치한다(앱은 API 17 공개 API만 쓴다). 삭제는 막지 않는다.
 if(-not $Uninstall -and $sdk -ne '17'){
   Die "지원하지 않는 내비입니다(API $sdk / $build). 이 설치기는 API 17 내비에만 설치합니다." 1
 }

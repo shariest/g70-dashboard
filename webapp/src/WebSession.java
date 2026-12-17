@@ -47,7 +47,7 @@ public final class WebSession extends Service implements Stream.Source,Stream.Ac
     public void onCreate(){
         super.onCreate();
         Notification notice=new Notification.Builder(this).setSmallIcon(android.R.drawable.stat_notify_sync)
-            .setContentTitle("N Web").setContentText("휴대폰 연결 · g70.local:8787")
+            .setContentTitle("G70 Web").setContentText("휴대폰 연결 · g70.local:8787")
             .setContentIntent(PendingIntent.getActivity(this,0,new Intent(this,DashboardActivity.class),0))
             .setOngoing(true).setPriority(Notification.PRIORITY_MIN).build();
         startForeground(8787,notice);

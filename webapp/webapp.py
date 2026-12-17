@@ -8,7 +8,6 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 RESOURCES = {
-    'BRAND': ('art/n-performance.png', '941344987f5853542831fb2129fad0c84d1208ea218f66cc703d8a8dc726bba3'),
     'CHAKRA': ('res/raw/chakra_petch_bold.ttf', '65fbf76d95651697275e19db4d717c0e95a789ddd3476478b05292104db278a0'),
     'WHEEL': ('assets/formula/wheel.jpg', '53ed152ab7e285a6c471b1b271b64ec3388d4ff517a4fc8b7865135ccd171eb7'),
     'VFD': ('assets/retro/teal.jpg', 'db48a0bf126b475e3790cda3ef3f07f3ae814ab007f2b08df85f8df45069b707'),
@@ -18,7 +17,7 @@ RESOURCES = {
 def circuits(app):
     """Forward the dashboard's ODbL track geometry, in metres from the start."""
     raw = (app / 'shared/src/com/github/shariest/g70/vehicle/CircuitData.java').read_bytes()
-    if sha256(raw).hexdigest() != 'a5e575a370780638d9c49846a7df9d1a3437c1ebb6046b7eb53df20ae7b2e94c':
+    if sha256(raw).hexdigest() != 'eb65757ec1f38dddfb4d4a2723299594fe56e68c6c718aeeab370df040ba59e2':
         raise ValueError('Check CircuitData format and attribution')
     # The head unit computes splits. Map markers must use those exact fractions.
     session = (app / 'shared/src/com/github/shariest/g70/vehicle/CircuitSession.java').read_text()

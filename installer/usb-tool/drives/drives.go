@@ -100,7 +100,7 @@ func Check(d Drive) []Finding {
 
 func writeTest(mount string) error {
 	p := filepath.Join(mount, fmt.Sprintf(".g70-write-test-%d", time.Now().UnixNano()))
-	want := []byte("veloster n usb write test\n")
+	want := []byte("g70 usb write test\n")
 	if err := os.WriteFile(p, want, 0o644); err != nil {
 		return err
 	}

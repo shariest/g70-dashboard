@@ -537,6 +537,28 @@ public class PerformancePreview {
   EntryChecks.run(fixture());
   EntryChecks.taximeter();
   EntryChecks.dragStrip();
+  // Genesis G70 fork: the G70 APEX page on G70 frames (3rd gear in D, 3,000 rpm), then with no data at all.
+  VehicleProfile ownCar=VehicleProfile.active;VehicleProfile.active=VehicleProfile.G70;
+  Telemetry g70Data=new Telemetry();g70Data.speed(75,1000);
+  g70Data.hscanG70(0x0b,new byte[]{0,0,(byte)0xe0,0x2e,0,0,0,0},1000);
+  g70Data.hscanG70(0x0c,new byte[]{0,(byte)184,0,0,0,0,51,0},1000);
+  g70Data.hscanG70(0x1c,new byte[]{0,5,0,0,0,0,0,0},1000);
+  g70Data.hscanG70(0x1e,new byte[]{0,0,0x30,0,0,0,0,0},1000);
+  g70Data.hscanG70(0x0d,new byte[]{0,0,0,(byte)141,0,0,0,0},1000);
+  g70Data.hscanG70(0x13,new byte[]{0,0,0,0,(byte)160,0,0,0},1000);
+  g70Data.hscanG70(0x18,new byte[]{0x2c,0x01,10,0,0},1000);
+  g70Data.hscanG70(0x15,new byte[]{0x61,0x64,(byte)0x98,0,0,0,0,0},1000);   // +0.10 G lateral, +0.20 G longitudinal, brake 0 bar
+  PitRenderer g70Apex=new PitRenderer();g70Apex.setPage(DashboardPage.G70_APEX);DashboardPage.setCurrent(DashboardPage.G70_APEX);
+  g70Apex.setTabScroll(DashboardPage.reveal(DashboardPage.G70_APEX,0));   // the tab on show, as VehicleDash scrolls it
+  Canvas g70Live=new Canvas(800,480);g70Apex.draw(g70Live,800,480,false,g70Data,1000,5000);
+  check(g70Live.texts.contains("BRAKE")&&g70Live.texts.contains("ACCEL")&&g70Live.texts.contains("3")&&g70Live.texts.contains("3000")
+      &&g70Live.texts.contains("90°")&&g70Live.texts.contains("14.1 V")&&g70Live.texts.contains("59")&&g70Live.texts.contains("-30°")
+      &&g70Live.texts.contains("+0.20 g")&&g70Live.texts.contains("0")&&g70Live.texts.contains("LIVE"),
+      "G70 APEX: gear, rpm, coolant, battery, boost (kPa), steering, G, brake and live from G70 frames "+g70Live.texts);
+  g70Live.write(args[0]+"/g70-apex.png");
+  Canvas g70Empty=new Canvas(800,480);g70Apex.draw(g70Empty,800,480,false,new Telemetry(),80000,5000);
+  check(g70Empty.texts.contains("NO DATA")&&g70Empty.texts.contains("—")&&!g70Empty.texts.contains("LIVE"),"G70 APEX without data shows dashes");
+  VehicleProfile.active=ownCar;DashboardPage.setCurrent(DashboardPage.OVERVIEW);
   System.out.println("PASS "+rendered+" performance renders, 4 existing page renders, 9 retro styles, 3 Apex panels and 3 tyre views");
  }
 }'''
@@ -1218,7 +1240,7 @@ public class BitmapFactory {
         p = root / 'PerformancePreview.java'
         p.write_text(HARNESS)
         sources.append(p)
-        sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','DialArt','TpmsCar','G70Silhouette','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
+        sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','G70ApexRenderer','Palette','DialArt','TpmsCar','G70Silhouette','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
         sources.append(ROOT / 'shared/src/com/github/shariest/g70/i18n/UiText.java')
         result = subprocess.run([javac,'-encoding','UTF-8','-d',str(root),*map(str,sources)],capture_output=True,text=True)
         if result.returncode: raise AssertionError(result.stderr)

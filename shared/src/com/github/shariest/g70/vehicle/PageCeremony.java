@@ -69,6 +69,12 @@ final class PageCeremony {
                     rail(c,15,195,top+122,f,ink);
                 }
                 break;
+            case G70_APEX:   // Genesis G70 fork: the rev arc, then the two pedal columns and the footer
+                rim(c,400,222,140,140,260,t,accent);
+                scan(c,14,88,70,408,delay(t,.12f),accent);
+                scan(c,730,88,786,408,delay(t,.12f),MINT);
+                rails(c,84,708,392,delay(t,.18f),accent);
+                break;
             case PERFORMANCE:
                 rim(c,142,193,102,127,286,t,accent);
                 rim(c,449,193,102,127,286,t,MINT);

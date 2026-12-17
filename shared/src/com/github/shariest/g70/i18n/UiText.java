@@ -76,6 +76,7 @@ public final class UiText {
         EN.put("F1 핸들 스킨","F1 wheel skins");
         EN.put("G 원","G circle");
         EN.put("G70 계기판","G70 Dashboard");
+        EN.put("G70 에이펙스","G70 APEX");
         EN.put("GPS 끊김","GPS lost");
         EN.put("GPS 신호를 기다리는 중","Waiting for GPS");
         EN.put("GPS 없음","no GPS");
@@ -414,6 +415,7 @@ public final class UiText {
         EN.put("브레이크 압력","Brake pressure");
         EN.put("브레이크 압력 bar","Brake pressure bar");
         EN.put("브레이크·안전","Brakes · safety");
+        EN.put("브레이크·액셀 막대·기어","Brake and accelerator bars, gear");
         EN.put("블루 쇼룸","Blue showroom");
         EN.put("블루투스","Bluetooth");
         EN.put("블루투스 기기 검색·페어링","Bluetooth discovery and pairing");

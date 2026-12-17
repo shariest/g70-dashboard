@@ -1,0 +1,422 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Apex Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: GT3/F1 cluster — central Canvas radial tach with gear+rpm core, speed/accel pod left,
+   boost pod right, throttle+brake pedal traces, four tyre corners + temps + controls below.
+   Single committed dark "carbon cockpit" theme; subtle chrome, readouts carry the look. */
+:root{
+  color-scheme:dark;
+  --bg:#06070a; --bg2:#0a0c11; --panel:#0e1118; --panel2:#141922; --line:#232a36; --line2:#2e3747;
+  --fg:#f4f7fc; --mut:#8a93a6; --dim:#545c6d;
+  --grn:#1ee861; --lime:#b6e400; --amb:#ff8c1a; --red:#ff2d2d; --vio:#b14bff;
+  --warn:#ffb020; --crit:#ff3b3b; --cold:#2aa7ff;
+  --accent:#ff8000; --accent2:#0ce0ff;      /* team preset overrides */
+  --font-d:'Orbitron', ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-u:'Rajdhani', system-ui, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(120% 80% at 50% -8%, #141823 0%, var(--bg2) 46%, var(--bg) 100%),
+    repeating-linear-gradient(45deg, #ffffff03 0 2px, transparent 2px 7px);
+  color:var(--fg); font-family:var(--font-u); overflow:hidden; -webkit-text-size-adjust:100%;}
+.wrap{
+  height:100%; display:flex; flex-direction:column; gap:clamp(6px,1.4vh,13px);
+  padding-block:clamp(7px,1.8vh,15px);
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+}
+
+/* ---- main cluster row ---- */
+.main{flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1fr auto 1fr;
+  align-items:center; gap:clamp(6px,2vw,30px);}
+.pod{display:flex; flex-direction:column; justify-content:center; gap:clamp(6px,1.4vh,12px); min-width:0;}
+.pod.right{align-items:flex-end; text-align:right;}
+.kpi{display:flex; align-items:baseline; gap:8px;}
+.pod.right .kpi{flex-direction:row-reverse;}
+.kpi .big{font-family:var(--font-d); font-weight:900; line-height:.9; font-variant-numeric:tabular-nums;
+  font-size:clamp(44px,10vw,104px); letter-spacing:-.01em; text-shadow:0 0 24px rgba(255,255,255,.07);}
+.kpi .big.accent{color:var(--accent); text-shadow:0 0 28px color-mix(in srgb,var(--accent) 45%,transparent);}
+.kpi .u{font-size:clamp(11px,1.5vw,15px); letter-spacing:.2em; color:var(--dim); text-transform:uppercase;}
+.sub{display:flex; align-items:baseline; gap:8px; color:var(--mut);}
+.sub .sl{font-size:clamp(9px,1.3vw,12px); letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
+.sub .sv{font-family:var(--font-d); font-weight:700; font-size:clamp(14px,2vw,22px); font-variant-numeric:tabular-nums; color:var(--fg);}
+.mini{width:min(42vw,220px); max-width:100%; height:6px; border-radius:4px; background:#0a0c11;
+  border:1px solid var(--line); overflow:hidden;}
+.pod.right .mini{align-self:flex-end;}
+.mini>i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .08s linear;}
+
+/* ---- radial tach ---- */
+.tach{position:relative; height:100%; aspect-ratio:1/1; max-height:100%; max-width:46vw;
+  display:flex; align-items:center; justify-content:center; margin-inline:auto;}
+.tach canvas{position:absolute; inset:0; width:100%; height:100%;}
+.tcenter{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; line-height:.9;}
+.gear{font-family:var(--font-d); font-weight:900; font-size:clamp(78px,20vw,180px); color:var(--fg);
+  text-shadow:0 0 30px color-mix(in srgb,var(--accent) 55%,transparent);}
+.gear.n{color:var(--mut); text-shadow:none;}
+.rpm{font-family:var(--font-d); font-weight:700; font-variant-numeric:tabular-nums; color:var(--accent2);
+  font-size:clamp(20px,4vw,40px); margin-top:clamp(2px,1vh,8px);
+  text-shadow:0 0 18px color-mix(in srgb,var(--accent2) 40%,transparent);}
+.rpml{font-size:clamp(8px,1.2vw,11px); letter-spacing:.3em; color:var(--dim); text-transform:uppercase; margin-top:2px;}
+
+/* ---- stage: vertical pedals flank the cluster (brake left / accel right) ---- */
+.stage{flex:1 1 auto; min-height:0; display:flex; align-items:stretch; gap:clamp(8px,1.6vw,18px);}
+.center{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:clamp(6px,1.4vh,13px);}
+.pedalV{flex:0 0 auto; width:clamp(46px,7vw,82px); display:flex; flex-direction:column; align-items:center; gap:clamp(4px,1vh,8px);}
+.pedalV .plabel{font-size:clamp(9px,1.3vw,12px); letter-spacing:.16em; text-transform:uppercase; color:var(--mut);}
+.ptrack{flex:1 1 auto; min-height:0; width:clamp(26px,4.6vw,50px); border-radius:11px; background:#0a0c11;
+  border:1px solid var(--line); position:relative; overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px), #ffffff10 calc(10% - 1px) 10%);}
+.ptrack>i{position:absolute; left:0; right:0; bottom:0; height:0%; border-radius:9px 9px 0 0; transition:height .07s linear;}
+#brkFill{background:linear-gradient(180deg,#ff5050,#9c1322); box-shadow:0 0 16px color-mix(in srgb,var(--red) 40%,transparent);}
+#thrFill{background:linear-gradient(180deg,#2bf06a,#0d8236); box-shadow:0 0 16px color-mix(in srgb,var(--grn) 40%,transparent);}
+.pedalV .pval{font-family:var(--font-d); font-weight:700; font-variant-numeric:tabular-nums; font-size:clamp(14px,2vw,20px); min-height:1.2em;}
+
+/* ---- footer: tyres + temps + controls ---- */
+.footer{display:flex; align-items:center; gap:clamp(6px,1.3vw,13px); flex-wrap:wrap;}
+.tyres{display:grid; grid-template-columns:auto auto; gap:3px 7px; padding:5px 9px;
+  border:1px solid var(--line); border-radius:11px; background:var(--panel);}
+.ty{display:flex; align-items:center; gap:6px; padding-left:7px; border-left:3px solid var(--line2); border-radius:2px;}
+.ty.ok{border-left-color:var(--grn);} .ty.warnp{border-left-color:var(--warn);} .ty.low{border-left-color:var(--crit);}
+.ty .typ{font-size:10px; letter-spacing:.1em; color:var(--dim);}
+.ty .tyv{font-family:var(--font-d); font-weight:700; font-variant-numeric:tabular-nums;
+  font-size:clamp(13px,1.8vw,18px); min-width:2.4ch; text-align:right;}
+.stat{display:flex; flex-direction:column; gap:3px; line-height:1;}
+.stat .k{font-size:clamp(9px,1.2vw,11px); letter-spacing:.14em; color:var(--dim); text-transform:uppercase;}
+.stat .v{font-family:var(--font-d); font-weight:700; font-size:clamp(15px,2.1vw,21px); font-variant-numeric:tabular-nums;}
+.v.warn{color:var(--warn)} .v.crit{color:var(--crit)} .v.cold{color:var(--cold)}
+.spacer{flex:1 1 auto; min-width:6px;}
+button,select{font-family:var(--font-u); font-weight:600; color:var(--fg); background:var(--panel2);
+  border:1px solid var(--line); border-radius:9px; padding:7px 12px; font-size:clamp(12px,1.5vw,15px); cursor:pointer;}
+button:hover,select:hover{border-color:var(--accent);}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent2); outline-offset:2px;}
+.btn-go{background:color-mix(in srgb,var(--accent) 22%,var(--panel2)); border-color:var(--accent);}
+.chip{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; border:1px solid var(--line);
+  font-size:clamp(10px,1.3vw,13px); letter-spacing:.1em; text-transform:uppercase;}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--dim);}
+.dot.live{background:var(--grn); box-shadow:0 0 8px var(--grn);}
+.dot.demo{background:var(--warn); box-shadow:0 0 8px var(--warn);}
+
+dialog{border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--fg); padding:0; width:min(540px,92vw); max-height:88vh;}
+dialog::backdrop{background:rgba(0,0,0,.64);}
+.sheet{padding:18px; display:flex; flex-direction:column; gap:13px;}
+.sheet h2{margin:0; font-family:var(--font-d); font-weight:700; font-size:18px; letter-spacing:.05em;}
+.field{display:flex; justify-content:space-between; align-items:center; gap:14px;}
+.field label{font-size:14px;} .field small{display:block; color:var(--mut); font-size:12px; margin-top:2px; max-width:32ch;}
+.field input,.field select{width:118px; text-align:right; background:var(--panel2); border:1px solid var(--line);
+  border-radius:8px; color:var(--fg); padding:7px 9px; font-family:var(--font-d); font-variant-numeric:tabular-nums;}
+.note{font-size:12.5px; color:var(--mut); line-height:1.5; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+.note b{color:var(--fg); font-weight:600;}
+.actions{display:flex; justify-content:flex-end; gap:10px;}
+
+.hint{position:fixed; left:50%; bottom:calc(10px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%);
+  font-size:12px; color:var(--dim); background:var(--panel); border:1px solid var(--line); padding:5px 12px; border-radius:999px; z-index:5; white-space:nowrap;}
+@media (min-aspect-ratio:1/1){ .hint{display:none;} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;} }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap">
+
+<div class="wrap">
+  <div class="stage">
+   <div class="pedalV brake"><div class="plabel">Brake</div><div class="ptrack"><i id="brkFill"></i></div><div class="pval" id="brkNum">—</div></div>
+   <div class="center">
+    <div class="main">
+    <div class="pod left">
+      <div class="kpi"><div class="big" id="speedVal">0</div><div class="u">km/h</div></div>
+      <div class="sub"><span class="sl">G</span><span class="sv" id="accelVal">0.0 g</span></div>
+    </div>
+
+    <div class="tach">
+      <canvas id="tachC" aria-hidden="true"></canvas>
+      <div class="tcenter">
+        <div class="gear n" id="gearVal">N</div>
+        <div class="rpm" id="rpmVal">820</div>
+        <div class="rpml">rpm</div>
+      </div>
+    </div>
+
+    <div class="pod right">
+      <div class="kpi"><div class="big accent" id="boostVal">—</div><div class="u" id="boostU">bar</div></div>
+      <div class="mini"><i id="boostFill"></i></div>
+      <div class="sub"><span class="sl">Map</span><span class="sv" id="mapVal">—</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="tyres" title="Tire pressure · psi">
+      <div class="ty" id="tFL"><span class="typ">FL</span><span class="tyv">—</span></div>
+      <div class="ty" id="tFR"><span class="typ">FR</span><span class="tyv">—</span></div>
+      <div class="ty" id="tRL"><span class="typ">RL</span><span class="tyv">—</span></div>
+      <div class="ty" id="tRR"><span class="typ">RR</span><span class="tyv">—</span></div>
+    </div>
+    <div class="stat"><span class="k">Coolant</span><span class="v" id="coolVal">—</span></div>
+    <div class="stat"><span class="k">Intake</span><span class="v" id="intakeVal">—</span></div>
+    <span class="spacer"></span>
+    <span class="chip"><span class="dot demo" id="modeDot"></span><span id="modeTxt">Demo</span></span>
+    <select id="teamSel" aria-label="Team colours">
+      <option value="papaya">Papaya · McLaren</option>
+      <option value="petronas">Petronas · Mercedes</option>
+      <option value="energy">Energy · Red Bull</option>
+      <option value="rosso">Rosso · Ferrari</option>
+    </select>
+    <button id="connectBtn" class="btn-go">Connect OBD</button>
+    <button id="setBtn" aria-label="Settings">⚙</button>
+  </div>
+   </div>
+   <div class="pedalV throttle"><div class="plabel">Accel</div><div class="ptrack"><i id="thrFill"></i></div><div class="pval" id="thrNum">0%</div></div>
+  </div>
+</div>
+
+<div class="hint">가로로 돌려서 보세요 · rotate to landscape</div>
+
+<dialog id="setDlg">
+  <form method="dialog" class="sheet">
+    <h2>Setup &amp; calibration</h2>
+    <div class="field"><div><label for="shiftIn">Shift RPM</label><small>Rev arc flashes at this point.</small></div><input id="shiftIn" type="number" min="3000" max="9000" step="50"></div>
+    <div class="field"><div><label for="redIn">Redline RPM</label><small>Top of the tach sweep.</small></div><input id="redIn" type="number" min="4000" max="10000" step="50"></div>
+    <div class="field"><div><label for="thrMinIn">Throttle 0% raw</label><small>Pedal reading with your foot off.</small></div><input id="thrMinIn" type="number" min="0" max="100" step="1"></div>
+    <div class="field"><div><label for="thrMaxIn">Throttle 100% raw</label><small>Pedal reading at full press.</small></div><input id="thrMaxIn" type="number" min="0" max="100" step="1"></div>
+    <div class="field"><div><label for="boostUnitIn">Boost unit</label></div><select id="boostUnitIn"><option value="bar">bar</option><option value="psi">psi</option></select></div>
+    <div class="note">
+      <b>엑셀 27%?</b> 그건 스로틀 밸브(PID 0111)라 공회전에 열립니다. 이 앱은 <b>가속 페달(PID 0149)</b>을 읽어 발 떼면 0%.
+      여전히 치우치면 위 0%/100% raw로 보정하세요.<br>
+      <b>공기압·브레이크</b>는 표준 OBD에 없어 제조사 확장 PID(mode 22)가 필요 — Demo엔 보이고 Live는 G70 PID 확인 후 연결.
+      <b>Accel</b>은 속도 변화로 계산한 종방향 G(추정), <b>Gear</b>도 rpm/속도 추정입니다.<br>
+      <b>Live</b>: Android Chrome + <b>BLE</b> ELM327 동글만. iOS Safari·클래식 블루투스는 Web Bluetooth 불가 — Demo는 어디서나.
+    </div>
+    <div class="actions"><button value="cancel" type="submit">Close</button><button value="save" class="btn-go" type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<script>
+"use strict";
+(function(){
+  var TEAMS={ papaya:{a:"#ff8000",b:"#0ce0ff"}, petronas:{a:"#00d2be",b:"#c7ccd6"},
+              energy:{a:"#ffc500",b:"#2f6bff"}, rosso:{a:"#ff2800",b:"#ffe400"} };
+  var defaults={team:"papaya", shiftRpm:6400, redline:6750, thrMin:0, thrMax:100, boostUnit:"bar"};
+  var cfg=load();
+  function load(){ var c={}; for(var k in defaults)c[k]=defaults[k];
+    try{ var s=JSON.parse(localStorage.getItem("apexDash")||"{}"); for(var k2 in s) if(k2 in defaults)c[k2]=s[k2]; }catch(e){}
+    return c; }
+  function save(){ try{ localStorage.setItem("apexDash",JSON.stringify(cfg)); }catch(e){} }
+
+  // telemetry (null = not received -> shows —)
+  var S={rpm:820, speed:0, gear:"N", pedalRaw:0, mapKpa:null, baroKpa:101, boostBar:-0.55,
+         coolant:89, intake:28, brake:0, tFL:33, tFR:33, tRL:32, tRR:32};
+
+  var $=function(id){return document.getElementById(id);};
+  var canvas=$("tachC"), tctx=canvas.getContext("2d"), cssW=0, cssH=0;
+  var gearVal=$("gearVal"), rpmVal=$("rpmVal"), speedVal=$("speedVal"), accelVal=$("accelVal"),
+      boostVal=$("boostVal"), boostU=$("boostU"), boostFill=$("boostFill"), mapVal=$("mapVal"),
+      thrNum=$("thrNum"), thrFill=$("thrFill"), brkNum=$("brkNum"), brkFill=$("brkFill"),
+      coolVal=$("coolVal"), intakeVal=$("intakeVal"),
+      modeDot=$("modeDot"), modeTxt=$("modeTxt"), teamSel=$("teamSel"),
+      connectBtn=$("connectBtn"), setBtn=$("setBtn"), setDlg=$("setDlg"),
+      tCell={FL:$("tFL"),FR:$("tFR"),RL:$("tRL"),RR:$("tRR")};
+
+  function applyTeam(){ var t=TEAMS[cfg.team]||TEAMS.papaya;
+    var r=document.documentElement.style; r.setProperty("--accent",t.a); r.setProperty("--accent2",t.b); teamSel.value=cfg.team; }
+  applyTeam();
+
+  // ---- canvas sizing ----
+  function sizeTach(){ var box=canvas.parentNode.getBoundingClientRect();
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cssW=box.width; cssH=box.height;
+    canvas.width=Math.max(1,Math.round(cssW*dpr)); canvas.height=Math.max(1,Math.round(cssH*dpr));
+    tctx.setTransform(dpr,0,0,dpr,0,0); }
+  window.addEventListener("resize",sizeTach);
+  if(window.ResizeObserver) new ResizeObserver(sizeTach).observe(canvas.parentNode);
+
+  function zoneColor(f){ return f<0.55?"#1ee861":f<0.72?"#b6e400":f<0.86?"#ff8c1a":f<0.95?"#ff2d2d":"#b14bff"; }
+  function drawTach(flash){
+    if(!cssW||!cssH) return;
+    var W=cssW,H=cssH,cx=W/2,cy=H/2,R=Math.min(W,H)*0.44,lw=Math.max(6,R*0.16);
+    var A0=Math.PI*0.78, A1=Math.PI*2.22, span=A1-A0;
+    var frac=Math.max(0,Math.min(1,(S.rpm||0)/cfg.redline)), segs=56;
+    tctx.clearRect(0,0,W,H);
+    for(var i=0;i<segs;i++){
+      var f0=i/segs, a0=A0+span*f0, a1=A0+span*((i+1)/segs)-0.004, on=f0<frac;
+      tctx.beginPath(); tctx.arc(cx,cy,R,a0,a1); tctx.lineWidth=lw; tctx.lineCap="butt";
+      if(flash){ tctx.strokeStyle="#c86bff"; tctx.shadowColor="#c86bff"; tctx.shadowBlur=lw; }
+      else if(on){ var c=zoneColor(f0); tctx.strokeStyle=c; tctx.shadowColor=c; tctx.shadowBlur=lw*0.8; }
+      else { tctx.strokeStyle="rgba(255,255,255,0.06)"; tctx.shadowBlur=0; }
+      tctx.stroke();
+    }
+    tctx.shadowBlur=0;
+    var sf=Math.max(0,Math.min(1,cfg.shiftRpm/cfg.redline)), sa=A0+span*sf;
+    tctx.beginPath();
+    tctx.moveTo(cx+Math.cos(sa)*(R-lw), cy+Math.sin(sa)*(R-lw));
+    tctx.lineTo(cx+Math.cos(sa)*(R+lw*0.65), cy+Math.sin(sa)*(R+lw*0.65));
+    tctx.lineWidth=2.5; tctx.strokeStyle="#fff"; tctx.globalAlpha=.65; tctx.stroke(); tctx.globalAlpha=1;
+  }
+
+  function setTemp(el,v,cold,hot){ el.className="v"; if(v==null)return;
+    if(v>=hot)el.classList.add("crit"); else if(v>=hot-10)el.classList.add("warn"); else if(v<cold)el.classList.add("cold"); }
+  function tp(cell,v){ var e=cell.querySelector(".tyv"); cell.className="ty";
+    if(v==null){ e.textContent="—"; return; } e.textContent=v.toFixed(0);
+    if(v<28)cell.classList.add("low"); else if(v>38||v<30)cell.classList.add("warnp"); else cell.classList.add("ok"); }
+
+  var flashOn=false,lastFlash=0, lastGt=0,lastGspd=0,accelSmooth=0;
+  function render(ts){
+    var over=(S.rpm||0)>=cfg.shiftRpm;
+    if(over){ if(ts-lastFlash>55){flashOn=!flashOn;lastFlash=ts;} } else flashOn=false;
+    drawTach(over&&flashOn);
+
+    var g=(S.gear==null)?"N":String(S.gear);
+    gearVal.textContent=g; gearVal.classList.toggle("n", g==="N"||g==="0");
+    rpmVal.textContent=S.rpm==null?"—":Math.round(S.rpm);
+    speedVal.textContent=S.speed==null?"—":Math.round(S.speed);
+
+    // longitudinal G from speed change
+    if(lastGt){ var dt=(ts-lastGt)/1000;
+      if(dt>=0.05){ var a=(((S.speed||0)-lastGspd)*0.27778)/dt/9.81; accelSmooth+=(a-accelSmooth)*0.25; lastGspd=S.speed||0; lastGt=ts; } }
+    else { lastGt=ts; lastGspd=S.speed||0; }
+    accelVal.textContent=(accelSmooth>=0?"+":"")+accelSmooth.toFixed(1)+" g";
+    accelVal.style.color=accelSmooth>0.05?"var(--grn)":accelSmooth<-0.05?"var(--red)":"var(--mut)";
+
+    // boost
+    if(S.boostBar==null){ boostVal.textContent="—"; boostFill.style.width="0%"; }
+    else { var bv=cfg.boostUnit==="psi"?S.boostBar*14.5038:S.boostBar;
+      boostVal.textContent=bv.toFixed(cfg.boostUnit==="psi"?1:2);
+      boostFill.style.width=Math.max(0,Math.min(100,S.boostBar/1.6*100)).toFixed(0)+"%"; }
+    boostU.textContent=cfg.boostUnit;
+    mapVal.textContent=S.mapKpa==null?"—":Math.round(S.mapKpa)+" kPa";
+
+    // pedals
+    if(S.pedalRaw==null){ thrNum.textContent="—"; thrFill.style.height="0%"; }
+    else { var span=Math.max(1,cfg.thrMax-cfg.thrMin), p=Math.max(0,Math.min(100,(S.pedalRaw-cfg.thrMin)/span*100));
+      thrNum.textContent=Math.round(p)+"%"; thrFill.style.height=p.toFixed(0)+"%"; }
+    if(S.brake==null){ brkNum.textContent="—"; brkFill.style.height="0%"; }
+    else { brkNum.textContent=Math.round(S.brake)+"%"; brkFill.style.height=Math.round(S.brake)+"%"; }
+
+    // tyres + temps
+    tp(tCell.FL,S.tFL); tp(tCell.FR,S.tFR); tp(tCell.RL,S.tRL); tp(tCell.RR,S.tRR);
+    setTemp(coolVal,S.coolant,70,112); coolVal.textContent=S.coolant==null?"—":Math.round(S.coolant)+"°";
+    intakeVal.textContent=S.intake==null?"—":Math.round(S.intake)+"°";
+
+    requestAnimationFrame(render);
+  }
+
+  // ---------- DEMO ----------
+  var WP=[
+    {t:0,g:"N",rpm:820,spd:0,thr:0},   {t:1.2,g:1,rpm:2200,spd:4,thr:100},
+    {t:2.0,g:1,rpm:6500,spd:32,thr:100},{t:2.3,g:2,rpm:4400,spd:38,thr:100},
+    {t:3.4,g:2,rpm:6500,spd:60,thr:100},{t:3.7,g:3,rpm:4600,spd:64,thr:100},
+    {t:5.0,g:3,rpm:6500,spd:94,thr:100},{t:5.3,g:4,rpm:4800,spd:100,thr:100},
+    {t:6.9,g:4,rpm:6400,spd:138,thr:100},{t:7.2,g:5,rpm:4900,spd:146,thr:100},
+    {t:8.9,g:5,rpm:6200,spd:184,thr:95},{t:9.3,g:6,rpm:5100,spd:192,thr:85},
+    {t:11.0,g:6,rpm:6000,spd:224,thr:70},{t:12.2,g:6,rpm:6050,spd:228,thr:30},
+    {t:13.2,g:6,rpm:4400,spd:210,thr:0},{t:14.6,g:4,rpm:3900,spd:150,thr:0},
+    {t:15.6,g:3,rpm:4300,spd:96,thr:0}, {t:16.4,g:3,rpm:3400,spd:82,thr:30},
+    {t:17.8,g:3,rpm:5400,spd:102,thr:100},{t:19.2,g:4,rpm:5300,spd:138,thr:100},
+    {t:20.8,g:5,rpm:5200,spd:172,thr:100},{t:22.6,g:6,rpm:5400,spd:208,thr:65},
+    {t:24.2,g:6,rpm:4200,spd:188,thr:0},{t:25.4,g:2,rpm:1900,spd:22,thr:0},{t:26.2,g:"N",rpm:820,spd:0,thr:0}
+  ];
+  var LAP=WP[WP.length-1].t;
+  function lerp(a,b,f){return a+(b-a)*f;}
+  function demoAt(t){ t=t%LAP; var i=0; while(i<WP.length-1&&WP[i+1].t<=t)i++;
+    var a=WP[i], b=WP[Math.min(i+1,WP.length-1)], f=(b.t===a.t)?0:(t-a.t)/(b.t-a.t);
+    var rpm=lerp(a.rpm,b.rpm,f), spd=lerp(a.spd,b.spd,f), thr=lerp(a.thr,b.thr,f), boost;
+    if(thr<8)boost=lerp(-0.6,-0.1,thr/8);
+    else boost=(thr/100)*(0.35+0.95*Math.max(0,Math.min(1,(rpm-1500)/3200)))*1.45;
+    return {gear:a.g,rpm:rpm,speed:spd,pedalRaw:thr,boostBar:boost,mapKpa:S.baroKpa+boost*100,
+            coolant:88+9*Math.min(1,t/22),intake:26+Math.max(0,boost)*10}; }
+  var demoT0=performance.now(), demoRAF=0, mode="demo", prevSpd=null, lastNow=0;
+  function demoLoop(now){ if(mode!=="demo")return;
+    var t=(now-demoT0)/1000, dt=lastNow?Math.max(0.001,(now-lastNow)/1000):0.016; lastNow=now;
+    var st=demoAt(t); for(var k in st)S[k]=st[k];
+    var dv=(prevSpd==null)?0:(st.speed-prevSpd); prevSpd=st.speed;
+    S.brake=(st.pedalRaw<6)?Math.min(100,Math.max(0,-dv)/dt*2.4):0;
+    S.tFL=33+Math.sin(t*0.30)*0.3; S.tFR=33+Math.sin(t*0.30+1)*0.3;
+    S.tRL=32+Math.sin(t*0.25+2)*0.3; S.tRR=32+Math.sin(t*0.25+3)*0.3;
+    demoRAF=requestAnimationFrame(demoLoop); }
+  function startDemo(){ mode="demo"; modeTxt.textContent="Demo"; modeDot.className="dot demo";
+    connectBtn.textContent="Connect OBD"; connectBtn.classList.add("btn-go");
+    demoT0=performance.now(); cancelAnimationFrame(demoRAF); demoRAF=requestAnimationFrame(demoLoop); }
+
+  // ---------- LIVE: ELM327 over Web Bluetooth ----------
+  var elm=null;
+  function Elm(){ this.buf=""; this.q=[]; this.cur=null; }
+  Elm.prototype.connect=function(){ var self=this;
+    var svc=[0xfff0,0xffe0,0xffe5,0xfff6,"0000fff0-0000-1000-8000-00805f9b34fb","0000ffe0-0000-1000-8000-00805f9b34fb",
+      "6e400001-b5a3-f393-e0a9-e50e24dcca9e","e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
+    return navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:svc})
+     .then(function(dev){ self.dev=dev; dev.addEventListener("gattserverdisconnected",function(){onLiveLost("Dongle disconnected");}); return dev.gatt.connect(); })
+     .then(function(server){ return server.getPrimaryServices(); })
+     .then(function(services){ return Promise.all(services.map(function(s){ return s.getCharacteristics().then(function(c){return c;},function(){return [];}); })); })
+     .then(function(groups){ var all=[]; groups.forEach(function(g){g.forEach(function(c){all.push(c);});});
+       self.notify=null; self.wr=null;
+       all.forEach(function(c){ var p=c.properties; if(!self.notify&&p.notify)self.notify=c; if(!self.wr&&(p.write||p.writeWithoutResponse))self.wr=c; });
+       if(!self.notify||!self.wr) throw new Error("No usable ELM327 characteristics");
+       self.noResp=self.wr.properties.writeWithoutResponse&&!self.wr.properties.write;
+       self.notify.addEventListener("characteristicvaluechanged",function(e){self._rx(e);});
+       return self.notify.startNotifications(); })
+     .then(function(){ return self._init(); }); };
+  Elm.prototype._rx=function(e){ var dv=e.target.value,s=""; for(var i=0;i<dv.byteLength;i++)s+=String.fromCharCode(dv.getUint8(i));
+    this.buf+=s; if(this.buf.indexOf(">")>=0&&this.cur){ var c=this.cur; this.cur=null; clearTimeout(c.to); c.resolve(this.buf); this.buf=""; this._next(); } };
+  Elm.prototype.send=function(cmd){ var self=this; return new Promise(function(res){ self.q.push({cmd:cmd,resolve:res,to:0}); if(!self.cur)self._next(); }); };
+  Elm.prototype._next=function(){ if(this.cur||!this.q.length)return; var c=this.q.shift(); this.cur=c; this.buf="";
+    var data=new TextEncoder().encode(c.cmd+"\r"), self=this;
+    (this.noResp?this.wr.writeValueWithoutResponse(data):this.wr.writeValue(data)).catch(function(){});
+    c.to=setTimeout(function(){ if(self.cur===c){ self.cur=null; c.resolve(self.buf); self.buf=""; self._next(); } },1100); };
+  Elm.prototype._init=function(){ var self=this, seq=["ATZ","ATE0","ATL0","ATS0","ATH0","ATSP0"], i=0;
+    return new Promise(function(res){ (function step(){ if(i>=seq.length){res();return;} self.send(seq[i++]).then(function(){ setTimeout(step, seq[i-1]==="ATZ"?900:90); }); })(); }); };
+
+  function hexBytes(resp,pid){ var clean=resp.replace(/[\r\n>]/g," ").toUpperCase();
+    if(/NO DATA|UNABLE|STOPPED|SEARCHING|ERROR|\?/.test(clean)&&clean.indexOf("41")<0)return null;
+    var h=clean.replace(/[^0-9A-F]/g,""), tag="41"+pid.toUpperCase(), idx=h.indexOf(tag); if(idx<0)return null;
+    var rest=h.slice(idx+4), out=[]; for(var i=0;i+1<rest.length;i+=2)out.push(parseInt(rest.substr(i,2),16)); return out; }
+  var GEAR_R=[150,92,63,47,37,30,24,19];
+  function estGear(rpm,spd){ if(spd==null||spd<4||rpm==null||rpm<400)return "N";
+    var r=rpm/spd,best=1,bd=1e9; for(var g=0;g<GEAR_R.length;g++){var d=Math.abs(r-GEAR_R[g]); if(d<bd){bd=d;best=g+1;}} return best; }
+
+  var POLL=["010C","0149","010C","0149","010D","010B","010C","0149","0105","010F","0133"], pollStop=false, pi=0;
+  function pollLoop(){ if(pollStop||!elm)return; var cmd=POLL[pi%POLL.length]; pi++;
+    elm.send(cmd).then(function(resp){ apply(cmd.slice(2),hexBytes(resp,cmd.slice(2))); setTimeout(pollLoop,8); },
+                       function(){ setTimeout(pollLoop,30); }); }
+  function apply(pid,b){ switch(pid){
+      case "0C": S.rpm=b?((b[0]*256+b[1])/4):null; break;
+      case "0D": S.speed=b?b[0]:null; break;
+      case "49": S.pedalRaw=b?(b[0]*100/255):null; break;
+      case "05": S.coolant=b?(b[0]-40):null; break;
+      case "0F": S.intake=b?(b[0]-40):null; break;
+      case "33": if(b)S.baroKpa=b[0]; break;
+      case "0B": if(b){S.mapKpa=b[0]; S.boostBar=(b[0]-(S.baroKpa||101))/100;} else {S.mapKpa=null;S.boostBar=null;} break;
+    } if(pid==="0C"||pid==="0D")S.gear=estGear(S.rpm,S.speed); }
+
+  function onLiveLost(msg){ pollStop=true; elm=null; connectBtn.disabled=false; startDemo(); if(msg)flash(msg); }
+  function flash(msg){ connectBtn.textContent=msg; setTimeout(function(){ if(mode==="demo")connectBtn.textContent="Connect OBD"; },2600); }
+
+  connectBtn.addEventListener("click",function(){
+    if(mode==="live"){ pollStop=true; try{elm.dev.gatt.disconnect();}catch(e){} elm=null; startDemo(); return; }
+    if(!navigator.bluetooth){ flash("Needs Android Chrome + BLE dongle"); return; }
+    connectBtn.textContent="Pairing…"; connectBtn.disabled=true; connectBtn.classList.remove("btn-go");
+    var e=new Elm();
+    e.connect().then(function(){ elm=e; mode="live"; pollStop=false; pi=0; cancelAnimationFrame(demoRAF);
+      S.mapKpa=null;S.boostBar=null;S.coolant=null;S.intake=null;S.pedalRaw=null;
+      S.brake=null;S.tFL=null;S.tFR=null;S.tRL=null;S.tRR=null; // need G70 extended PIDs
+      modeTxt.textContent="Live"; modeDot.className="dot live"; connectBtn.textContent="Disconnect"; connectBtn.disabled=false; pollLoop();
+    }).catch(function(err){ connectBtn.disabled=false; startDemo();
+      flash((err&&err.name==="NotFoundError")?"No dongle selected":"Connect failed"); });
+  });
+
+  teamSel.addEventListener("change",function(){ cfg.team=teamSel.value; applyTeam(); save(); });
+  setBtn.addEventListener("click",function(){ $("shiftIn").value=cfg.shiftRpm; $("redIn").value=cfg.redline;
+    $("thrMinIn").value=cfg.thrMin; $("thrMaxIn").value=cfg.thrMax; $("boostUnitIn").value=cfg.boostUnit;
+    if(typeof setDlg.showModal==="function")setDlg.showModal(); });
+  setDlg.addEventListener("close",function(){ if(setDlg.returnValue==="save"){
+      cfg.shiftRpm=clampN($("shiftIn").value,3000,9000,cfg.shiftRpm);
+      cfg.redline=clampN($("redIn").value,4000,10000,cfg.redline);
+      cfg.thrMin=clampN($("thrMinIn").value,0,99,cfg.thrMin); cfg.thrMax=clampN($("thrMaxIn").value,1,100,cfg.thrMax);
+      if(cfg.thrMax<=cfg.thrMin)cfg.thrMax=cfg.thrMin+1;
+      cfg.boostUnit=$("boostUnitIn").value==="psi"?"psi":"bar"; save(); } });
+  function clampN(v,lo,hi,d){ v=parseFloat(v); if(isNaN(v))return d; return Math.max(lo,Math.min(hi,v)); }
+
+  sizeTach(); startDemo(); requestAnimationFrame(render);
+})();
+</script>
+
+</body></html>

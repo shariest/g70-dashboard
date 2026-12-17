@@ -58,6 +58,8 @@ public final class PitRenderer {
     private DriveStats stats=new DriveStats();
     /** Screens from the i30 PD build (sung9155/i30-pd-dashboard, MIT): 레이스, 람다 (Λ), 타코. */
     private final RaceRenderer raceRenderer=new RaceRenderer();
+    /** Genesis G70 fork: the G70 APEX page. */
+    private final G70ApexRenderer g70Apex=new G70ApexRenderer();
     private final LambdaCluster lambda=new LambdaCluster();
     private final TachoCluster tacho=new TachoCluster();
     // More screens from the i30 PD build (sung9155/i30-pd-dashboard v1.17.7, MIT): unchanged, on the shared ClusterKit.
@@ -115,7 +117,7 @@ public final class PitRenderer {
         return true;
     }
     /** Ported screens that animate (needles, stars, the G tail): redraw about 20 times a second. */
-    public static boolean animated(int p){return p==DashboardPage.F1||p==DashboardPage.APEX||p==DashboardPage.HUD||p==DashboardPage.GCIRCLE||p==DashboardPage.WARP||p==DashboardPage.DRAG||p==DashboardPage.CASSETTE||p==DashboardPage.SHOW||p==DashboardPage.CIRCUIT||p==DashboardPage.RETRO;}
+    public static boolean animated(int p){return p==DashboardPage.F1||p==DashboardPage.APEX||p==DashboardPage.HUD||p==DashboardPage.GCIRCLE||p==DashboardPage.WARP||p==DashboardPage.DRAG||p==DashboardPage.CASSETTE||p==DashboardPage.SHOW||p==DashboardPage.CIRCUIT||p==DashboardPage.RETRO||p==DashboardPage.G70_APEX;}
     private final RecordsRenderer recordsRenderer=new RecordsRenderer();
     public void setRecords(DriveStats value){stats=value;}
     /** Settings open: the gear button is lit. */
@@ -250,13 +252,14 @@ public final class PitRenderer {
         if(phone!=null)phone.icon(c,DashboardPage.PHONE_LEFT+22,27,now);
         gearIcon(c,DashboardPage.GEAR_LEFT+22,27,settingsOpen?BLUE:MUTED);
         homeIcon(c,DashboardPage.HOME_LEFT+22,27,MUTED);
-        boolean own=page==DashboardPage.APEX||page==DashboardPage.RACE||page==DashboardPage.LAMBDA||page==DashboardPage.TACHO||page==DashboardPage.NEON||page==DashboardPage.CAR3D||kit(page)!=null||page==DashboardPage.SHOW;   // ported screens with their own media handling
+        boolean own=page==DashboardPage.APEX||page==DashboardPage.RACE||page==DashboardPage.LAMBDA||page==DashboardPage.TACHO||page==DashboardPage.NEON||page==DashboardPage.CAR3D||kit(page)!=null||page==DashboardPage.SHOW||page==DashboardPage.G70_APEX;   // ported screens with their own media handling
         if(settingsOpen||listOpen){cancelEntry();dismissDragNotice();formula.dismiss();}
         boolean entering=page!=DashboardPage.NEON&&page!=DashboardPage.CAR3D&&motion.advance(page,now);
         if(entering)entry.begin(c,page,motion.phase());
         if(page==DashboardPage.NEON)centered(c,UiText.t("네온 드라이브"),400,270,22,MUTED,true);   // the Neon Drive view covers this while it runs
         else if(page==DashboardPage.CAR3D)centered(c,UiText.t("내 차"),400,270,22,MUTED,true);   // the 3D car view covers this while it runs
         else if(page==DashboardPage.APEX)apex.draw(c,samples,model,now,shiftTarget,cue,motion);
+        else if(page==DashboardPage.G70_APEX)g70Apex.draw(c,samples,now,shiftTarget,model.profile());
         else if(page==DashboardPage.RECORDS)recordsRenderer.draw(c,stats,now);
         else if(page==DashboardPage.RACE)raceRenderer.draw(c,samples,cue,now,stats,model.profile(),raceMusic,music,artwork);
         else if(page==DashboardPage.LAMBDA)lambda.frame(c,samples,model,stats,model.profile(),now,null);
@@ -346,7 +349,7 @@ public final class PitRenderer {
             case DashboardPage.TACHO:return UiText.t("타코");
             case DashboardPage.NEON:return UiText.t("네온 드라이브");
             case DashboardPage.NIGHT:case DashboardPage.HUD:case DashboardPage.GCIRCLE:case DashboardPage.WARP:
-            case DashboardPage.DRAG:case DashboardPage.CASSETTE:case DashboardPage.SHOW:case DashboardPage.CIRCUIT:case DashboardPage.CAR3D:case DashboardPage.RETRO:case DashboardPage.APEX:return UiText.t(DashboardPage.NAMES[page]);
+            case DashboardPage.DRAG:case DashboardPage.CASSETTE:case DashboardPage.SHOW:case DashboardPage.CIRCUIT:case DashboardPage.CAR3D:case DashboardPage.RETRO:case DashboardPage.APEX:case DashboardPage.G70_APEX:return UiText.t(DashboardPage.NAMES[page]);
             default:return UiText.t("전체 조망");
         }
     }

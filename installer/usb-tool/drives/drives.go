@@ -1,7 +1,7 @@
 // Package drives lists USB sticks, checks them for the head unit and formats them FAT32.
 //
 // Only removable USB disks are listed (macOS: external physical disks on the USB bus; Windows: Get-Disk BusType USB,
-// never the boot or system disk). For tests, VN_USB_TOOL_ALLOW_IMAGE names one disk image (macOS disk5, Windows a
+// never the boot or system disk). For tests, G70_USB_TOOL_ALLOW_IMAGE names one disk image (macOS disk5, Windows a
 // virtual disk's number) that is listed too; nothing else is ever listed.
 package drives
 
@@ -15,13 +15,13 @@ import (
 )
 
 // Label is the volume name a format gives (FAT32: at most 11 upper-case characters).
-const Label = "VNUPDATE"
+const Label = "G70UPDATE"
 
 // Drive is one USB stick and the volume the tool works with (its first mounted partition).
 type Drive struct {
 	ID         string `json:"id"`         // macOS: disk4; Windows: the disk number
 	Volume     string `json:"volume"`     // macOS: disk4s1; Windows: the drive letter
-	Mount      string `json:"mount"`      // /Volumes/VNUPDATE or E:\ ("" when nothing is mounted)
+	Mount      string `json:"mount"`      // /Volumes/G70UPDATE or E:\ ("" when nothing is mounted)
 	Name       string `json:"name"`       // volume label
 	Model      string `json:"model"`      // the stick's product name
 	FS         string `json:"fs"`         // FAT32, FAT16, exFAT, NTFS, APFS, HFS+, or ""
@@ -34,7 +34,7 @@ type Drive struct {
 }
 
 // allowedImage is the one disk image tests may use, or "".
-func allowedImage() string { return os.Getenv("VN_USB_TOOL_ALLOW_IMAGE") }
+func allowedImage() string { return os.Getenv("G70_USB_TOOL_ALLOW_IMAGE") }
 
 // Status of one check.
 const (
@@ -99,7 +99,7 @@ func Check(d Drive) []Finding {
 }
 
 func writeTest(mount string) error {
-	p := filepath.Join(mount, fmt.Sprintf(".vn-write-test-%d", time.Now().UnixNano()))
+	p := filepath.Join(mount, fmt.Sprintf(".g70-write-test-%d", time.Now().UnixNano()))
 	want := []byte("veloster n usb write test\n")
 	if err := os.WriteFile(p, want, 0o644); err != nil {
 		return err
@@ -158,12 +158,12 @@ var formatSteps = []struct {
 	{"Formatting", 0.60, "FAT32로 포맷하는 중"},
 	{"Mounting", 0.90, "다시 연결하는 중"},
 	{"Finished erase", 1, "포맷 완료"},
-	{"VNSTEP clear", 0.10, "기존 파티션 지우는 중"},
-	{"VNSTEP init", 0.25, "MBR 파티션 표 만드는 중"},
-	{"VNSTEP partition", 0.40, "파티션 만드는 중"},
-	{"VNSTEP format", 0.55, "FAT32로 포맷하는 중"},
-	{"VNSTEP letter", 0.90, "드라이브 문자 붙이는 중"},
-	{"VNSTEP done", 1, "포맷 완료"},
+	{"G70STEP clear", 0.10, "기존 파티션 지우는 중"},
+	{"G70STEP init", 0.25, "MBR 파티션 표 만드는 중"},
+	{"G70STEP partition", 0.40, "파티션 만드는 중"},
+	{"G70STEP format", 0.55, "FAT32로 포맷하는 중"},
+	{"G70STEP letter", 0.90, "드라이브 문자 붙이는 중"},
+	{"G70STEP done", 1, "포맷 완료"},
 }
 
 // formatLine reports the step a formatter output line marks, if any.

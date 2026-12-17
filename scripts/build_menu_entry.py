@@ -80,11 +80,11 @@ def compile_helper(args, work):
     run(work, "helper-dex", [args.java, "-cp", args.tools / "r8.jar", "com.android.tools.r8.D8",
                            "--min-api", "17", "--lib", args.tools / "android-api16.jar",
                            "--classpath", classes, "--output", dex,
-                           classes / "com/veloster/menu/HubEntryHelper.class"])
+                           classes / "com/github/shariest/g70/menu/HubEntryHelper.class"])
     run(work, "helper-disassemble", [args.java, "-jar", args.tools / "baksmali.jar", "disassemble",
                                    "-a", "17", "-o", smali, dex / "classes.dex"])
     files = list(smali.rglob("*.smali"))
-    assert len(files) == 1 and files[0].relative_to(smali).as_posix() == "com/veloster/menu/HubEntryHelper.smali"
+    assert len(files) == 1 and files[0].relative_to(smali).as_posix() == "com/github/shariest/g70/menu/HubEntryHelper.smali"
     return files[0]
 
 
@@ -130,7 +130,7 @@ def build(args):
         (candidate / patch.ACTIVITY).write_text(patched)
         if name == "downloadmenu":
             helper = compile_helper(args, work)
-            target = candidate / "com/veloster/menu/HubEntryHelper.smali"
+            target = candidate / "com/github/shariest/g70/menu/HubEntryHelper.smali"
             target.parent.mkdir(parents=True)
             shutil.copyfile(helper, target)
         models = {}
@@ -154,7 +154,7 @@ def build(args):
         expected = {(cls, "init", "()V")}
         if name == "downloadmenu":
             expected.add((cls, "addItem", "()V"))
-            assert shape(models["candidate"])["classes"] - original_shape["classes"] == {"Lcom/veloster/menu/HubEntryHelper;"}
+            assert shape(models["candidate"])["classes"] - original_shape["classes"] == {"Lcom/github/shariest/g70/menu/HubEntryHelper;"}
         else:
             assert original_shape == shape(models["candidate"])
         assert changed == expected

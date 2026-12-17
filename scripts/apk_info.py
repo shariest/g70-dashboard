@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 # The two release APKs every installer carries, and the package each must be.
-BUNDLE = (("N-Dashboard-API17.apk", "com.veloster.dashboard"), ("My-Apps-API17.apk", "com.veloster.carplayhub"))
+BUNDLE = (("G70-Dashboard-API17.apk", "com.github.shariest.g70.dashboard"), ("My-Apps-API17.apk", "com.github.shariest.g70.carplayhub"))
 ANDROID_NS_ATTRS = {0x0101021B: "versionCode", 0x0101021C: "versionName"}
 
 

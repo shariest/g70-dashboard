@@ -49,16 +49,16 @@ func Server(t *testing.T, version string, files map[string][]byte, badSum string
 }
 
 func TestLatestAndFetch(t *testing.T) {
-	Server(t, "1.16.0", map[string][]byte{"vn-usb-update.zip": []byte("zipdata")}, "")
+	Server(t, "1.16.0", map[string][]byte{"g70-usb-update.zip": []byte("zipdata")}, "")
 	r, err := Latest(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Version != "1.16.0" || !r.Has("vn-usb-update.zip") {
+	if r.Version != "1.16.0" || !r.Has("g70-usb-update.zip") {
 		t.Fatalf("%+v", r)
 	}
 	var last int64
-	p, err := r.Fetch(context.Background(), "vn-usb-update.zip", t.TempDir(), func(d, _ int64) { last = d })
+	p, err := r.Fetch(context.Background(), "g70-usb-update.zip", t.TempDir(), func(d, _ int64) { last = d })
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,10 +71,10 @@ func TestLatestAndFetch(t *testing.T) {
 }
 
 func TestFetchRefusesWrongHash(t *testing.T) {
-	Server(t, "1.16.0", map[string][]byte{"vn-usb-update.zip": []byte("zipdata")}, "vn-usb-update.zip")
+	Server(t, "1.16.0", map[string][]byte{"g70-usb-update.zip": []byte("zipdata")}, "g70-usb-update.zip")
 	r, _ := Latest(context.Background())
 	dir := t.TempDir()
-	if _, err := r.Fetch(context.Background(), "vn-usb-update.zip", dir, nil); err == nil || !strings.Contains(err.Error(), "SHA-256") {
+	if _, err := r.Fetch(context.Background(), "g70-usb-update.zip", dir, nil); err == nil || !strings.Contains(err.Error(), "SHA-256") {
 		t.Fatal(err)
 	}
 	if entries, _ := os.ReadDir(dir); len(entries) != 0 {

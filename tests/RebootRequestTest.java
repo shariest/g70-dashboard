@@ -1,4 +1,4 @@
-import com.veloster.carplayhub.RebootRequest;
+import com.github.shariest.g70.carplayhub.RebootRequest;
 
 public class RebootRequestTest {
     static class Backend implements RebootRequest.Backend {

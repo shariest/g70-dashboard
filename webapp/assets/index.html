@@ -386,7 +386,7 @@ const lastPage={recent:0,results:0,saved:0,connection:0,gauges:0,circuit:0,ledge
 let homeMode='recent';
 let results=[],recents=[],stars=[],pending=false,reason='',lookup,attempt=0,recognizer,ime=false,dictating=false,deliveryId='';
 const cache=new Map();
-const key='vn.places.v1';
+const key='g70.places.v1';
 const text=(s,n)=>String(s||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n).trim();
 const inKorea=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=33&&lat<=39&&lon>=124&&lon<=132;
 function valid(p){
@@ -759,9 +759,9 @@ document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefaul
 document.addEventListener('touchmove',e=>{if(e.target!==field||e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
-if(fixed.startsWith('http://veloster.local:')){$('fixed').href=fixed;$('fixed').hidden=false}
+if(fixed.startsWith('http://g70.local:')){$('fixed').href=fixed;$('fixed').hidden=false}
 $('linkHostLabel').textContent=preview?'차량에서 접속할 주소':'접속 주소';
-$('linkHost').textContent=preview?'http://veloster.local:8787':location.origin;
+$('linkHost').textContent=preview?'http://g70.local:8787':location.origin;
 $('recheck').hidden=preview;
 window.addEventListener('pagehide',()=>{stopVoice();cancelSearch()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});

@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Theme;
+import com.github.shariest.g70.vehicle.Theme;
 
 /** Theme selection, cycling and the N-palette remap. */
 public final class ThemeTest {

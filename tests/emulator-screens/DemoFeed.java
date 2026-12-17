@@ -1,17 +1,17 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import com.veloster.i18n.LanguageSettings;
-import com.veloster.vehicle.VehicleDash;
+import com.github.shariest.g70.i18n.LanguageSettings;
+import com.github.shariest.g70.vehicle.VehicleDash;
 
 /**
  * EMULATOR SCREENSHOT BUILD ONLY (never in a release): feeds a synthetic one-minute drive through the same public
  * VehicleDash entry points the car data client uses, then keeps cruising at about 104 km/h through gentle bends.
- * adb shell am broadcast -a com.veloster.dashboard.DEMO --ei page N --es lang ko|en
+ * adb shell am broadcast -a com.github.shariest.g70.dashboard.DEMO --ei page N --es lang ko|en
  */
 final class DemoFeed {
     private static Thread thread;
@@ -34,7 +34,7 @@ final class DemoFeed {
         a.getApplicationContext().registerReceiver(new BroadcastReceiver(){public void onReceive(Context c,Intent i){
             if(i.hasExtra("lang")){LanguageSettings.save(a,i.getStringExtra("lang"));LanguageSettings.init(a);}
             if(i.hasExtra("page"))VehicleDash.demoPage(i.getIntExtra("page",0));
-        }},new IntentFilter("com.veloster.dashboard.DEMO"));
+        }},new IntentFilter("com.github.shariest.g70.dashboard.DEMO"));
         if(thread!=null)return;
         thread=new Thread(new Runnable(){public void run(){
             long t0=System.currentTimeMillis();float last=0;
@@ -62,7 +62,7 @@ final class DemoFeed {
                 VehicleDash.calculateObserved();
                 try{Thread.sleep(100);}catch(InterruptedException e){return;}
             }
-        }},"vn-demo-feed");
+        }},"g70-demo-feed");
         thread.setDaemon(true);thread.start();
     }
 }

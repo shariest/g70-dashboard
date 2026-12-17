@@ -85,17 +85,17 @@ jobs:
           go test ./...
       - name: Real release bundle for the end-to-end test
         if: runner.os != 'Linux'
-        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/vn-usb-update.zip" https://github.com/reikop/veloster-n-dashboard/releases/download/v1.15.0/vn-usb-update.zip
+        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/g70-usb-update.zip" https://github.com/reikop/veloster-n-dashboard/releases/download/v1.15.0/g70-usb-update.zip
       - name: End to end on a disk image, release ZIPs (macOS)
         if: runner.os == 'macOS'
         run: |
           (cd installer/usb-tool && go build -o "$RUNNER_TEMP/vt" .)
-          bash installer/usb-tool/test/mac.sh "$RUNNER_TEMP/vt" "$RUNNER_TEMP/vn-usb-update.zip"
+          bash installer/usb-tool/test/mac.sh "$RUNNER_TEMP/vt" "$RUNNER_TEMP/g70-usb-update.zip"
           VERSION=0.0.0 bash scripts/build_usb_tool.sh
       - name: End to end on a VHD (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           Push-Location installer/usb-tool; go build -o "$env:RUNNER_TEMP\vt.exe" .; Pop-Location
-          ./installer/usb-tool/test/windows.ps1 -Tool "$env:RUNNER_TEMP\vt.exe" -Zip "$env:RUNNER_TEMP\vn-usb-update.zip"
+          ./installer/usb-tool/test/windows.ps1 -Tool "$env:RUNNER_TEMP\vt.exe" -Zip "$env:RUNNER_TEMP\g70-usb-update.zip"
 

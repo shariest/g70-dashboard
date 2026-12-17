@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 /** QR Model 2, version 2-L, byte mode, mask 0. Only the short local URL is encoded.
  *  The caller supplies the four-module quiet zone around this 25 x 25 matrix. */

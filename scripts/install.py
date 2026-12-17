@@ -16,7 +16,7 @@ import zipfile
 import menu_entry
 
 ROOT = Path(__file__).resolve().parents[1]
-HUB_COMPONENT = "com.veloster.carplayhub/.HubActivity"
+HUB_COMPONENT = "com.github.shariest.g70.carplayhub/.HubActivity"
 
 
 def new_backup(root=ROOT):
@@ -50,24 +50,24 @@ def install(args, root=ROOT):
         print("Checks passed. No installation, launch or shortcut setting was changed.")
         return journal
     menu_entry.require(journal.data["status"] == "verified", "Installation was not verified; My Apps was not launched")
-    journal.step(package="com.veloster.carplayhub", stage="launch_requested", component=HUB_COMPONENT)
+    journal.step(package="com.github.shariest.g70.carplayhub", stage="launch_requested", component=HUB_COMPONENT)
     try:
         output = adb.shell("am", "start", "-n", HUB_COMPONENT)
         launch_accepted(output)
     except (Exception, KeyboardInterrupt) as error:
         journal.data.update(status="apps_verified_launch_unconfirmed", launch_error=str(error))
-        journal.step(package="com.veloster.carplayhub", stage="launch_unconfirmed", error=str(error))
+        journal.step(package="com.github.shariest.g70.carplayhub", stage="launch_unconfirmed", error=str(error))
         print("Apps remain installed and verified. Opening My Apps was not confirmed; no uninstall or rollback was attempted.", file=sys.stderr)
         raise
     journal.data.update(status="apps_verified_launch_accepted", entry_verified_on_screen=False,
                         reboot_entry_verified=False)
-    journal.step(package="com.veloster.carplayhub", stage="launch_accepted", component=HUB_COMPONENT)
+    journal.step(package="com.github.shariest.g70.carplayhub", stage="launch_accepted", component=HUB_COMPONENT)
     print("Apps installed and read back successfully; Android accepted the My Apps launch request.")
     print("This is NOT yet confirmation that a usable shortcut is visible.")
     print("While parked, on the head-unit screen:")
     print("  1. Open 실행 바로가기 / Quick entry in My Apps.")
     print("  2. Select 가장자리 버튼 + 알림 / Floating + notification, then 저장 / Save.")
-    print("  3. Go HOME; tap the small 앱 / Apps button and open N 계기판 / N Dashboard.")
+    print("  3. Go HOME; tap the small 앱 / Apps button and open G70 계기판 / G70 Dashboard.")
     print("  4. Only after this works, disconnect the PC. Check the same route after a normal full reboot while parked.")
     print("If the button is missing, keep ADB connected and follow docs/QUICK_ENTRY.md; do not assume reinstalling adds a home icon.")
     print("No shortcut preference was enabled automatically. Receipt: " + str(journal.path))

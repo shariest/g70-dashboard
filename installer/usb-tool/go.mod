@@ -1,4 +1,4 @@
-module github.com/reikop/veloster-n-dashboard/installer/usb-tool
+module github.com/shariest/g70-dashboard/installer/usb-tool
 
 go 1.24
 

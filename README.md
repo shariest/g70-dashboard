@@ -8,7 +8,7 @@ A standalone dashboard for the Veloster N factory head unit, with **My Apps** fo
 
 [![CI](https://github.com/reikop/veloster-n-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/reikop/veloster-n-dashboard/actions/workflows/ci.yml) [![CodeQL](https://github.com/reikop/veloster-n-dashboard/actions/workflows/codeql.yml/badge.svg)](https://github.com/reikop/veloster-n-dashboard/actions/workflows/codeql.yml)
 
-N Dashboard uses the Internet permission for its local Bluetooth PAN server and app updates. My Apps has no Internet permission. [Permissions and release verification](SECURITY.md)
+G70 Dashboard uses the Internet permission for its local Bluetooth PAN server and app updates. My Apps has no Internet permission. [Permissions and release verification](SECURITY.md)
 
 ## v1.19.1 · Phone connectivity, app updates and N Web lap timing
 
@@ -18,7 +18,7 @@ N Dashboard uses the Internet permission for its local Bluetooth PAN server and 
 
 Choose a paired device under **phone icon → 연결 설정** to enable automatic connection at ignition and recovery. The panel shows estimated app internet usage for this connection and lets you disable automatic connection. The head unit must support Bluetooth PAN tethering. Hands-free pairing alone is insufficient. This release leaves the factory Bluetooth app unchanged. [Setup and updates](pan/README.md#english)
 
-On the phone or tablet providing tethering, scan the **QR code** or visit `http://veloster.local:8787`. The five Korean-language tabs offer destination search, eight gauges, circuits, a logbook with on-device fuel receipt recognition and dashboard settings backups.
+On the phone or tablet providing tethering, scan the **QR code** or visit `http://g70.local:8787`. The five Korean-language tabs offer destination search, eight gauges, circuits, a logbook with on-device fuel receipt recognition and dashboard settings backups.
 
 ![Tablet preview showing position, lap times and N CUSTOM at Inje Speedium](docs/images/nweb-laps.png)
 
@@ -28,7 +28,7 @@ On the phone or tablet providing tethering, scan the **QR code** or visit `http:
 | --- | --- | --- |
 | ![Forward view](docs/images/nweb-approach.png) | ![Bend comparison](docs/images/nweb-corner.png) | ![Web instruments](docs/images/nweb-gauges.png) |
 
-The [N CUSTOM panel](docs/images/nweb-custom.png) compares reported values with editable presets across nine equipment-dependent options. Saving a preset never changes the vehicle. [Usage and limits](webapp/README.md#english) · [Download interactive preview](https://github.com/reikop/veloster-n-dashboard/releases/download/v1.19.1/vn-web-preview.html)
+The [N CUSTOM panel](docs/images/nweb-custom.png) compares reported values with editable presets across nine equipment-dependent options. Saving a preset never changes the vehicle. [Usage and limits](webapp/README.md#english) · [Download interactive preview](https://github.com/reikop/veloster-n-dashboard/releases/download/v1.19.1/g70-web-preview.html)
 
 The Korean taxi meter has a revised face and controls. The retro VFD now centres its missing-gear indicator.
 
@@ -50,7 +50,7 @@ These screenshots come from an emulator with simulated driving and music data.
 <details>
 <summary>See an earlier version in the owner's car</summary>
 
-<img src="docs/images/dashboard-overview-in-car.jpg" alt="N Dashboard overview on the Korean Veloster N factory head unit" width="480">
+<img src="docs/images/dashboard-overview-in-car.jpg" alt="G70 Dashboard overview on the Korean Veloster N factory head unit" width="480">
 
 Owner-provided in-car photo. Missing readings display a dash. Location/camera metadata has been removed; image pixels are unchanged.
 
@@ -58,7 +58,7 @@ Owner-provided in-car photo. Missing readings display a dash. Location/camera me
 
 ## Features
 
-| N Dashboard | My Apps |
+| G70 Dashboard | My Apps |
 | --- | --- |
 | 22 screens with entry animations, N APEX, 12 F1 wheels and nine Retro interiors | Dashboard tile, four apps per page and an editable list |
 | 3D My Car, five Korean plate styles, automatic camera and lap timer for six Korean tracks | Default apps, tools, Bluetooth pairing and connection checks |
@@ -168,10 +168,10 @@ You need the car parked with the engine running, and one of: a Windows or macOS 
 
    | Device | File | Run |
    | --- | --- | --- |
-   | Windows | `vn-installer-windows.zip` | unzip, double-click `N계기판설치.cmd`, then **[설치]** in the window |
-   | macOS | `vn-installer-mac.zip` | unzip, open `N 계기판 설치.app` (first time: System Settings → Privacy & Security → Open Anyway) |
-   | Android phone or tablet | `vn-installer-android.apk` | install it, connect with a USB-C → USB-A OTG adapter and an A-A cable (car – A-to-C adapter – C-to-A cable – A-to-C adapter – phone has also worked), tap **[설치]** |
-   | Linux / Raspberry Pi | `vn-installer-linux.zip` | `unzip vn-installer-linux.zip -d vn && cd vn && bash install.sh` |
+   | Windows | `g70-installer-windows.zip` | unzip, double-click `G70계기판설치.cmd`, then **[설치]** in the window |
+   | macOS | `g70-installer-mac.zip` | unzip, open `G70 계기판 설치.app` (first time: System Settings → Privacy & Security → Open Anyway) |
+   | Android phone or tablet | `g70-installer-android.apk` | install it, connect with a USB-C → USB-A OTG adapter and an A-A cable (car – A-to-C adapter – C-to-A cable – A-to-C adapter – phone has also worked), tap **[설치]** |
+   | Linux / Raspberry Pi | `g70-installer-linux.zip` | `unzip g70-installer-linux.zip -d vn && cd vn && bash install.sh` |
 
 2. **Engineering mode** on the car: Settings → **SW 정보/업데이트**, tap the hidden area left of the update buttons **5 times**, then the right one **once**, within 10 seconds. Password: `0567` in 2026, `1278` in 2027.
 3. **USB debugging**: Engineering mode → **Diagnosis → Factory Test**, send these three lines one at a time, pressing [SEND] after each:
@@ -182,7 +182,7 @@ You need the car parked with the engine running, and one of: a Windows or macOS 
    0A 02
    ```
 
-   If My Apps or N Dashboard 1.11.0+ is already installed, **My Apps → USB 디버깅 → ON** or **N Dashboard settings → 정보 → USB 디버깅 ON** does the same.
+   If My Apps or G70 Dashboard 1.11.0+ is already installed, **My Apps → USB 디버깅 → ON** or **G70 Dashboard settings → 정보 → USB 디버깅 ON** does the same.
 4. **Connect** the car's USB port to the computer (a data cable, not a charge-only one) and start the install. The installer checks it is a `jsn_kr` head unit on API 17 (another build number only shows a warning), installs both apps and opens My Apps on the car screen.
 5. **USB debugging turns off** by itself when you restart the engine.
 

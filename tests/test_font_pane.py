@@ -9,14 +9,14 @@ from test_quick_entry_runtime import java_tools
 ROOT = Path(__file__).resolve().parents[1]
 # FontManager and FloatPanel need Android; the pane only reads these members.
 STUBS = {
-'com/veloster/vehicle/FontManager.java': '''package com.veloster.vehicle; import android.graphics.Typeface; import java.util.List;
+'com/github/shariest/g70/vehicle/FontManager.java': '''package com.github.shariest.g70.vehicle; import android.graphics.Typeface; import java.util.List;
 public final class FontManager {
  public static final class Entry{public final String name,detail;public final Typeface regular,bold;public final boolean usable;
   public boolean load;public Entry(String n,String d,Typeface r,Typeface b,boolean u){name=n;detail=d;regular=r;bold=b;usable=u;}public boolean needsLoad(){return load;}}
  public static final class Snapshot{public final List<Entry> entries;public final int current;public final String currentName;public final boolean pending,root;public final long free;
   public Snapshot(List<Entry> e,int c,String n,boolean p,boolean r,long f){entries=e;current=c;currentName=n;pending=p;root=r;free=f;}}
 }''',
-'com/veloster/vehicle/FloatPanel.java': '''package com.veloster.vehicle; public final class FloatPanel {
+'com/github/shariest/g70/vehicle/FloatPanel.java': '''package com.github.shariest.g70.vehicle; public final class FloatPanel {
  public static final int OFF=-1,MUSIC=9,N_STYLE=-2;public static final String[] CONTENT_NAMES={"a","b","c","d"};public static int content,shape=OFF,lastShape=0,skin=-1,count=4,size=1,alpha=0,dn=0,skinDay=0,skinNight=0;public static boolean musicStrip;
  public static final float[] SIZES={.85f,1,1.5f,2};
  public static boolean musicOnly(int s,int n){return s==MUSIC&&n==0;}
@@ -26,7 +26,7 @@ public final class FontManager {
  public static void drawStill(android.graphics.Canvas c,int a,int b,int d,Object e,Object f,long g){}public static Object example(){return null;}}''',
 'android/util/Log.java': 'package android.util; public class Log {public static int w(String a,String b){return 0;}public static int w(String a,String b,Throwable t){return 0;}public static int i(String a,String b){return 0;}}',
 }
-HARNESS = '''import com.veloster.vehicle.*;import com.veloster.i18n.UiText;import android.graphics.*;import java.util.*;
+HARNESS = '''import com.github.shariest.g70.vehicle.*;import com.github.shariest.g70.i18n.UiText;import android.graphics.*;import java.util.*;
 public class FontPanePreview {
  static void check(boolean v,String m){if(!v)throw new AssertionError(m);}
  static final Set<String> SAMPLE=new HashSet<String>(Arrays.asList("가나다라 벨로스터 N","목적지까지 12.4 km","서울특별시 강남구 테헤란로 152","ABCDEFG abcdefg 0123456789"));
@@ -90,7 +90,7 @@ def render(folder):
     java, javac = java_tools()
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='vn-fonts-render-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='g70-fonts-render-') as tmp:
         root = Path(tmp)
         sources = []
         for name, body in GRAPHICS.items():
@@ -108,9 +108,9 @@ def render(folder):
         p = root / 'FontPanePreview.java'
         p.write_text(HARNESS)
         sources.append(p)
-        sources += [ROOT / 'shared/src/com/veloster/vehicle' / (name + '.java') for name in
+        sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in
                     ('SettingsPanel', 'FloatBounds', 'DashboardPage', 'Theme', 'ThemedPaint', 'ThemeShapes', 'KeyPath', 'Fmt', 'DriveModes', 'SpeedChime', 'Records', 'DriveStats', 'VehicleProfile', 'ShiftGuide', 'Telemetry', 'GearRatios', 'ShiftCoach', 'RevMatch')]
-        sources.append(ROOT / 'shared/src/com/veloster/i18n/UiText.java')
+        sources.append(ROOT / 'shared/src/com/github/shariest/g70/i18n/UiText.java')
         result = subprocess.run([javac, '-encoding', 'UTF-8', '-d', str(root), *map(str, sources)], capture_output=True, text=True)
         if result.returncode:
             raise AssertionError(result.stderr)

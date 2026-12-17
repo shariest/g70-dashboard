@@ -1,4 +1,4 @@
-import com.veloster.vehicle.SpeedChime;
+import com.github.shariest.g70.vehicle.SpeedChime;
 
 public final class SpeedChimeTest {
     private static int checks;

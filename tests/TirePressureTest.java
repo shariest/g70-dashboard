@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.Telemetry;
 
 /** Uses synthetic TPMS data and checks unknown/freshness boundaries. */
 public class TirePressureTest {

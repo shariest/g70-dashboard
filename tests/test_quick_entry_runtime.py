@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 STUBS = {
-    "com/veloster/diagnostics/ErrorLog.java": "package com.veloster.diagnostics;public class ErrorLog {public static void record(String s,Throwable e){}}",
+    "com/github/shariest/g70/diagnostics/ErrorLog.java": "package com.github.shariest.g70.diagnostics;public class ErrorLog {public static void record(String s,Throwable e){}}",
 "android/content/SharedPreferences.java": '''package android.content;
 public interface SharedPreferences {
  int getInt(String k,int d); String getString(String k,String d); float getFloat(String k,float d); boolean getBoolean(String k,boolean d);
@@ -38,7 +38,7 @@ public class Intent {
  public static final int FLAG_ACTIVITY_NEW_TASK=0x10000000,FLAG_ACTIVITY_CLEAR_TOP=0x4000000,FLAG_ACTIVITY_SINGLE_TOP=0x20000000;
  public boolean shortcut,visible;
  public boolean getBooleanExtra(String key,boolean fallback){return "visible".equals(key)?visible:fallback;}
- public Intent putExtra(String key,boolean value){if("com.veloster.dashboard.FROM_FLOAT".equals(key))shortcut=value;if("visible".equals(key))visible=value;return this;}
+ public Intent putExtra(String key,boolean value){if("com.github.shariest.g70.dashboard.FROM_FLOAT".equals(key))shortcut=value;if("visible".equals(key))visible=value;return this;}
  public String packageName,className;public Intent setClassName(String p,String c){packageName=p;className=c;return this;}
  private String action;public Class<?> component;public int flags;
  public Intent(){} public Intent(String a){action=a;}public Intent(Context c,Class<?> cls){component=cls;}
@@ -154,10 +154,10 @@ public class Button extends View {public String label;public Button(Context c){}
  public void setPadding(int a,int b,int c,int d){}public void setMinWidth(int i){}public void setMinimumWidth(int i){}public void setMinHeight(int i){}public void setMinimumHeight(int i){}
 }''',
 "android/R.java": '''package android;public class R {public static class drawable {public static final int ic_menu_view=1,ic_menu_close_clear_cancel=2;}}''',
-"com/veloster/carplayhub/HubActivity.java": '''package com.veloster.carplayhub;public class HubActivity {}''',
+"com/github/shariest/g70/carplayhub/HubActivity.java": '''package com.github.shariest.g70.carplayhub;public class HubActivity {}''',
 }
 HARNESS = r'''
-package com.veloster.carplayhub;
+package com.github.shariest.g70.carplayhub;
 import android.content.*;import android.app.Service;import android.os.Build;import android.view.*;import android.content.res.Configuration;
 public final class QuickEntryRuntimeHarness {
  static void check(boolean b,String label){if(!b)throw new AssertionError(label);}
@@ -187,7 +187,7 @@ public final class QuickEntryRuntimeHarness {
   check(Context.env.activities==0,"starting service never opens screen");
   check((Context.env.windows.last.flags&WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)!=0,"overlay cannot take keyboard focus");
   Context.env.windows.view.performClick();check(Context.env.activities==1,"explicit click opens app");
-  check("com.veloster.dashboard".equals(Context.env.lastActivity.packageName),"edge button tap opens the dashboard");
+  check("com.github.shariest.g70.dashboard".equals(Context.env.lastActivity.packageName),"edge button tap opens the dashboard");
   broadcast(Intent.ACTION_SCREEN_OFF);check(Context.env.windows.view==null,"screen-off immediately removes overlay");
   Context.env.power.on=false;broadcast(Intent.ACTION_SCREEN_ON);check(Context.env.windows.view==null,"power state remains off");
   Context.env.power.on=true;Context.env.keyguard.locked=true;broadcast(Intent.ACTION_SCREEN_ON);check(Context.env.windows.view==null,"locked screen stays hidden");
@@ -222,7 +222,7 @@ public final class QuickEntryRuntimeHarness {
  static void offActionAndStickyRestart(){
   reset();QuickEntryService s=start(2);check(s.onStartCommand(null,0,2)==Service.START_STICKY,"enabled restarts remain sticky");
   check(Context.env.windows.adds==1,"no duplicate overlay on repeated start");
-  int result=s.onStartCommand(new Intent("com.veloster.carplayhub.QUICK_ENTRY_OFF"),0,3);
+  int result=s.onStartCommand(new Intent("com.github.shariest.g70.carplayhub.QUICK_ENTRY_OFF"),0,3);
   check(result==Service.START_NOT_STICKY&&QuickEntryService.mode(s)==0,"notification off action persists off");s.onDestroy();
   check(Context.env.windows.view==null&&!Context.env.foreground,"off destruction cleans view and notification");
  }
@@ -239,7 +239,7 @@ public final class QuickEntryRuntimeHarness {
    WindowManager.LayoutParams p=Context.env.windows.last;
    check(p.width==widths[i]&&p.height==heights[i],"shape dimensions");
    check(p.x==800-p.width&&p.y==(480-p.height)/2,"uses separate width and height");
-   Intent showing=new Intent("com.veloster.carplayhub.DASHBOARD_VISIBLE").putExtra("visible",true);
+   Intent showing=new Intent("com.github.shariest.g70.carplayhub.DASHBOARD_VISIBLE").putExtra("visible",true);
    Context.env.receiver.onReceive(c,showing);
    check(Context.env.windows.last.width==(i==1?36:widths[i]),"only a wide button contracts");
    check(QuickEntryService.style(c)==i,"dashboard never overwrites the user's style");
@@ -283,14 +283,14 @@ public final class QuickEntryRuntimeHarness {
   check(Context.env.activities==0&&Context.env.prefs.getString("error","").length()>0,"denied restore never opens Activity");
  }
  static void languagePreferences(){
-  Context c=reset();com.veloster.i18n.LanguageSettings.init(c);
-  check("ko".equals(com.veloster.i18n.UiText.language()),"auto follows Korean system");
-  check(com.veloster.i18n.LanguageSettings.save(c,"en"),"save English preference");
-  com.veloster.i18n.LanguageSettings.init(c);
-  check("en".equals(com.veloster.i18n.UiText.language()),"saved override survives re-init");
+  Context c=reset();com.github.shariest.g70.i18n.LanguageSettings.init(c);
+  check("ko".equals(com.github.shariest.g70.i18n.UiText.language()),"auto follows Korean system");
+  check(com.github.shariest.g70.i18n.LanguageSettings.save(c,"en"),"save English preference");
+  com.github.shariest.g70.i18n.LanguageSettings.init(c);
+  check("en".equals(com.github.shariest.g70.i18n.UiText.language()),"saved override survives re-init");
   check(java.util.Locale.getDefault().equals(java.util.Locale.KOREAN),"never change system locale");
-  Context.env.prefs.values.put("language",Integer.valueOf(3));com.veloster.i18n.LanguageSettings.init(c);
-  check("ko".equals(com.veloster.i18n.UiText.language()),"wrong preference type falls back safely");
+  Context.env.prefs.values.put("language",Integer.valueOf(3));com.github.shariest.g70.i18n.LanguageSettings.init(c);
+  check("ko".equals(com.github.shariest.g70.i18n.UiText.language()),"wrong preference type falls back safely");
  }
  static final String KO="계기판 열기 · 길게 눌러 내 앱 · 끌어서 위치 변경",EN="Open the dashboard; hold for My Apps; drag to move";
  static void holdAndFade(){
@@ -302,7 +302,7 @@ public final class QuickEntryRuntimeHarness {
   v.touch.onTouch(v,new MotionEvent(MotionEvent.ACTION_UP,790,240));check(Context.env.activities==1,"release after a hold does not also open the dashboard");
   check(!v.pressed&&v.posted.size()==1,"release schedules the fade again");
   v.posted.clear();v.touch.onTouch(v,new MotionEvent(MotionEvent.ACTION_DOWN,790,240));v.touch.onTouch(v,new MotionEvent(MotionEvent.ACTION_UP,790,240));
-  check(Context.env.activities==2&&"com.veloster.dashboard".equals(Context.env.lastActivity.packageName),"short tap opens the dashboard");
+  check(Context.env.activities==2&&"com.github.shariest.g70.dashboard".equals(Context.env.lastActivity.packageName),"short tap opens the dashboard");
   v.posted.clear();v.touch.onTouch(v,new MotionEvent(MotionEvent.ACTION_DOWN,790,240));v.touch.onTouch(v,new MotionEvent(MotionEvent.ACTION_MOVE,790,100));
   check(v.posted.isEmpty(),"dragging cancels the hold");v.touch.onTouch(v,new MotionEvent(MotionEvent.ACTION_UP,790,100));check(Context.env.activities==2,"drag opens nothing");
   s.onDestroy();
@@ -310,12 +310,12 @@ public final class QuickEntryRuntimeHarness {
  static void languageRefresh(){
   Context c=reset();QuickEntryService s=start(2);
   check(KO.equals(Context.env.windows.view.description),"Korean overlay");
-  com.veloster.i18n.LanguageSettings.save(c,"en");s.onStartCommand(null,0,2);
+  com.github.shariest.g70.i18n.LanguageSettings.save(c,"en");s.onStartCommand(null,0,2);
   check(EN.equals(Context.env.windows.view.description),"existing overlay rebuilt in English");
   Context.env.prefs.edit().putString("error","바로가기 서비스 종료 요청에 실패했습니다.").commit();
   check(QuickEntryService.status(c).contains("Could not request"),"persisted error key translated at display");
   check(Context.env.windows.adds-Context.env.windows.removes==1,"language refresh leaves exactly one overlay");
-  com.veloster.i18n.LanguageSettings.save(c,"ko");s.onStartCommand(null,0,3);
+  com.github.shariest.g70.i18n.LanguageSettings.save(c,"ko");s.onStartCommand(null,0,3);
   check(KO.equals(Context.env.windows.view.description),"Korean switch back");s.onDestroy();
  }
  static final String OEM_OFF="com.mobis.intent.action.SCREEN_OFF",OEM_ON="com.mobis.intent.action.SCREEN_ON",QUICKBOOT="android.intent.action.QUICKBOOT_POWERON";
@@ -353,7 +353,7 @@ public final class QuickEntryRuntimeHarness {
  }
  static void sleepingLanguageRefresh(){
   Context c=reset();QuickEntryService s=start(2);broadcast(OEM_OFF);
-  com.veloster.i18n.LanguageSettings.save(c,"en");s.onStartCommand(null,0,2);
+  com.github.shariest.g70.i18n.LanguageSettings.save(c,"en");s.onStartCommand(null,0,2);
   check(Context.env.windows.view==null,"language refresh does not show sleeping overlay");
   broadcast(OEM_ON);check(EN.equals(Context.env.windows.view.description),"wake uses latest language");s.onDestroy();
  }
@@ -407,18 +407,18 @@ class QuickEntryRuntimeTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(contents, encoding="utf-8")
                 sources.append(path)
-            harness = base / "com/veloster/carplayhub/QuickEntryRuntimeHarness.java"
+            harness = base / "com/github/shariest/g70/carplayhub/QuickEntryRuntimeHarness.java"
             harness.write_text(HARNESS, encoding="utf-8")
             sources.append(harness)
-            production = ROOT / "apps/hub/src/com/veloster/carplayhub"
-            sources.extend((ROOT / "shared/src/com/veloster/i18n" / (name + ".java")) for name in ("UiText", "LanguageSettings"))
+            production = ROOT / "apps/hub/src/com/github/shariest/g70/carplayhub"
+            sources.extend((ROOT / "shared/src/com/github/shariest/g70/i18n" / (name + ".java")) for name in ("UiText", "LanguageSettings"))
             sources.extend(production / (name + ".java") for name in ("QuickEntryPolicy", "QuickEntryService", "QuickEntryReceiver", "DashBadge"))
             classes = base / "classes"
             classes.mkdir()
             compiled = subprocess.run([javac, "-encoding", "UTF-8", "-source", "7", "-target", "7", "-d", str(classes),
                                        *map(str, sources)], capture_output=True, text=True)
             self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
-            ran = subprocess.run([java, "-cp", str(classes), "com.veloster.carplayhub.QuickEntryRuntimeHarness"],
+            ran = subprocess.run([java, "-cp", str(classes), "com.github.shariest.g70.carplayhub.QuickEntryRuntimeHarness"],
                                  capture_output=True, text=True)
             self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
             self.assertIn("PASS: 25", ran.stdout)

@@ -19,15 +19,15 @@ From the project directory, query the Korean catalog and download into a **separ
 ```sh
 nudl list -b hyundai -r KR -m JSNAS.S5AMC.KR
 
-VN_FW_DIR='../veloster-n-firmware-research/raw/Veloster_N_BlueLink'
-mkdir -p "$VN_FW_DIR"
+G70_FW_DIR='../veloster-n-firmware-research/raw/Veloster_N_BlueLink'
+mkdir -p "$G70_FW_DIR"
 
 # Reproduce the analyzed package only if it is still listed by the server.
 nudl download -b hyundai -r KR -m JSNAS.S5AMC.KR \
   -v JSN.KOR.SOP.V141.260114.STD_H \
-  -o "$VN_FW_DIR"
+  -o "$G70_FW_DIR"
 
-nudl verify -d "$VN_FW_DIR"
+nudl verify -d "$G70_FW_DIR"
 ```
 
 The `-m`, `-r`, `-v`, output, and verification options are defined in the [upstream CLI](https://github.com/chenxiaolong/nudl/blob/master/src/cli.rs). On Windows, use `nudl.exe` and Windows-compatible paths; the multiline example above uses a POSIX shell.
@@ -118,7 +118,7 @@ This comparison is why the additional receiver in the current app checks both pr
 
 Early work used emulation and synthetic inputs to understand the UI. We then tried adding our dashboard to the factory N Mode entry flow. The added button could disappear after a complete head-unit restart, making that route unreliable for this project.
 
-We moved to `com.veloster.dashboard`, an independent package, with a separate My Apps launcher. The public app uses authored UI code and compile-only OEM API declarations; it does not embed the OEM framework implementations. The factory home screen still needs a working app entry point, as explained in [INSTALL.md](INSTALL.md).
+We moved to `com.github.shariest.g70.dashboard`, an independent package, with a separate My Apps launcher. The public app uses authored UI code and compile-only OEM API declarations; it does not embed the OEM framework implementations. The factory home screen still needs a working app entry point, as explained in [INSTALL.md](INSTALL.md).
 
 The build targets API 17 and DEX 035. Signing compatibility also mattered: a generic locally signed My Apps build was rejected on the tested unit. The distributed versions use the verified public AOSP test certificate with legacy V1 signing. This is not an OTA key or a universal installation guarantee.
 

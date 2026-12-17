@@ -15,16 +15,16 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/bundle"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/release"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/bundle"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/release"
 )
 
 // Asset and Entry name this OS's release ZIP and the executable inside it.
 func Asset() string {
 	if runtime.GOOS == "windows" {
-		return "vn-usb-tool-windows.zip"
+		return "g70-usb-tool-windows.zip"
 	}
-	return "vn-usb-tool-mac.zip"
+	return "g70-usb-tool-mac.zip"
 }
 
 // Entry is the executable's path inside Asset.
@@ -37,9 +37,9 @@ func Entry() string {
 
 // Release file names (scripts/build_usb_tool.sh makes them).
 const (
-	WindowsExe = "N계기판USB.exe"
-	MacApp     = "N 계기판 USB.app"
-	MacExe     = "vn-usb-tool"
+	WindowsExe = "G70 계기판USB.exe"
+	MacApp     = "G70 계기판 USB.app"
+	MacExe     = "g70-usb-tool"
 )
 
 // Newer is the latest release when it is newer than current and has a build for this OS, else nil.
@@ -59,7 +59,7 @@ func Newer(ctx context.Context, current string) (*release.Release, error) {
 
 // Apply downloads r's build for this OS and puts it in place of exe. It returns the path to start.
 func Apply(ctx context.Context, r *release.Release, exe string) (string, error) {
-	dir, err := os.MkdirTemp("", "vn-usb-tool-update-")
+	dir, err := os.MkdirTemp("", "g70-usb-tool-update-")
 	if err != nil {
 		return "", err
 	}

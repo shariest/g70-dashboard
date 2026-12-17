@@ -12,7 +12,7 @@ import javax.imageio.ImageIO;
  * Frame FRAME of the sheet (CarSprite.ANGLE: 3 straight, 5 = 20 deg showing the left side) is drawn as Neon Drive draws it:
  * the body row, the first wheel phase and the tail-lamp row. Written out as
  *   installer/icon/installer.ico             Windows (16..256 px, PNG entries): the window installer's window icon
- *   installer/icon/installer.icns            macOS (iconutil): the "N 계기판 설치.app" icon
+ *   installer/icon/installer.icns            macOS (iconutil): the "G70 계기판 설치.app" icon
  *   installer/icon/installer.png             1024 px master
  *   installer/android/res/drawable-nodpi/ic_launcher_bg.png / ic_launcher_fg.png / ic_launcher_mono.png   the phone installer's
  *                                            launcher icon (the scene, the car, the themed mask)
@@ -35,7 +35,7 @@ public class IconMaker {
         for (int s : sizes) img.put(s, tile(car, s));
         ImageIO.write(img.get(1024), "png", icon.resolve("installer.png").toFile());
         writeIco(icon.resolve("installer.ico"), img, new int[]{16, 24, 32, 48, 64, 128, 256});
-        Path set = Files.createTempDirectory("vn-icon").resolve("installer.iconset"); Files.createDirectories(set);
+        Path set = Files.createTempDirectory("g70-icon").resolve("installer.iconset"); Files.createDirectories(set);
         int[][] mac = {{16, 1}, {16, 2}, {32, 1}, {32, 2}, {128, 1}, {128, 2}, {256, 1}, {256, 2}, {512, 1}, {512, 2}};
         for (int[] m : mac) ImageIO.write(img.get(m[0] * m[1]), "png", set.resolve("icon_" + m[0] + "x" + m[0] + (m[1] == 2 ? "@2x" : "") + ".png").toFile());
         try {

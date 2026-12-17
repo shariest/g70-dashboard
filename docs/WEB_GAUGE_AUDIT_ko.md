@@ -4,7 +4,7 @@
 
 ## 어디까지 비교했나
 
-[DashboardPage](../shared/src/com/veloster/vehicle/DashboardPage.java)의 유효 화면 22개와 [휴대폰 계기판](../webapp/assets/instruments.js) 8종, [휴대폰·태블릿 서킷](../webapp/assets/circuit.js)을 대조했다. 예전 VFD의 ID 12는 레트로로 연결되므로 별도 화면 수에서 제외했다. 휴대폰과 태블릿의 하단 메뉴는 네비·게이지·서킷·차계부·설정이다. 게이지 탭에 대표 계기판 8종을 두고 서킷은 별도 탭으로 분리했다.
+[DashboardPage](../shared/src/com/github/shariest/g70/vehicle/DashboardPage.java)의 유효 화면 22개와 [휴대폰 계기판](../webapp/assets/instruments.js) 8종, [휴대폰·태블릿 서킷](../webapp/assets/circuit.js)을 대조했다. 예전 VFD의 ID 12는 레트로로 연결되므로 별도 화면 수에서 제외했다. 휴대폰과 태블릿의 하단 메뉴는 네비·게이지·서킷·차계부·설정이다. 게이지 탭에 대표 계기판 8종을 두고 서킷은 별도 탭으로 분리했다.
 
 **공통 원인**은 웹으로 전달한 신호의 범위였다. 기존 [Readings](../webapp/src/Readings.java)는 속도, RPM, 기어, 계산 부스트, 오일 온도, 냉각수 온도, 스로틀만 전송했다. 화면 모양을 옮기면서 조향각과 브레이크가 다른 항목으로 바뀌었다. 기존 화면 검사에서는 이 차이를 검출할 수 없었다.
 
@@ -53,7 +53,7 @@
 | 용인 AMG 스피드웨이 | [Gridtime 코스도](https://gridtime.aluxzenlabs.com/en/circuits/kr/amg-speedway)에서 현재 대회의 중간 계측선 위치는 확인하지 못했다. | 가상 3분할 |
 | 포천 레이스웨이 | [LapTrophy 코스 자료](https://www.laptrophy.com/tracks/glh0bo-Pocheon-Raceway)에서 공식 중간 계측선 위치는 확인하지 못했다. | 가상 3분할 |
 
-[계측기](../shared/src/com/veloster/vehicle/CircuitSession.java)와 [웹 지도 빌드](../webapp/webapp.py)가 같은 경계값을 사용한다. S1과 S2 표식은 각 구간의 끝이고 결승선이 S3의 끝이다. [랩 타이머](../shared/src/com/veloster/vehicle/CircuitLap.java)는 경계 양쪽 GPS 표본의 진행 거리와 시각을 선형 보간한다. 수신 공백이나 급격한 위치 이동 때문에 통과를 확인할 수 없으면 해당 시간은 —로 둔다.
+[계측기](../shared/src/com/github/shariest/g70/vehicle/CircuitSession.java)와 [웹 지도 빌드](../webapp/webapp.py)가 같은 경계값을 사용한다. S1과 S2 표식은 각 구간의 끝이고 결승선이 S3의 끝이다. [랩 타이머](../shared/src/com/github/shariest/g70/vehicle/CircuitLap.java)는 경계 양쪽 GPS 표본의 진행 거리와 시각을 선형 보간한다. 수신 공백이나 급격한 위치 이동 때문에 통과를 확인할 수 없으면 해당 시간은 —로 둔다.
 
 완료한 최근 5랩, 별도 베스트랩과 구간별 최고 기록은 내비 프로세스의 현재 세션에 둔다. 계측 코스 변경, 계측 초기화, 프로세스 종료 시 세션 기록이 지워진다. 웹 지도만 바꾸면 내비 세션은 유지된다. 내비 기록실의 기존 랩 기록 저장은 그대로 동작한다.
 
@@ -61,13 +61,13 @@
 
 ## 코너별 최대 횡G
 
-[코너 범위](../shared/src/com/veloster/vehicle/CornerPeaks.java)는 내장 중심선의 굴곡에서 정한 시작·종료 거리다. 출발선부터 지도 순서대로 C01부터 번호를 매겼고 역주행하면 목록 순서만 뒤집는다. 같은 방향으로 이어진 복합 굴곡은 방향 변화가 약해지는 곳에서 나눴다. 구간 계측선 S1·S2와 독립적이다. 실제 코너 번호·진입점·탈출점과의 일치는 미확인이다.
+[코너 범위](../shared/src/com/github/shariest/g70/vehicle/CornerPeaks.java)는 내장 중심선의 굴곡에서 정한 시작·종료 거리다. 출발선부터 지도 순서대로 C01부터 번호를 매겼고 역주행하면 목록 순서만 뒤집는다. 같은 방향으로 이어진 복합 굴곡은 방향 변화가 약해지는 곳에서 나눴다. 구간 계측선 S1·S2와 독립적이다. 실제 코너 번호·진입점·탈출점과의 일치는 미확인이다.
 
-[계기판](../shared/src/com/veloster/vehicle/VehicleDash.java)이 수신한 유효한 횡가속의 절댓값을 사용한다. 2.5초 이내의 연속 GPS 표본 사이에서 코스 진행 거리를 수신 시각에 따라 선형 보간한다. 역행·비정상적인 위치 도약·신호 공백은 계산에서 제외한다. GPS 정확도와 신호 수신 간격에 따라 코너 배정에 오차가 생길 수 있다. 웹은 0.01G 단위의 최대값만 받아 이번 랩과 직전 두 완료 랩을 비교한다. 값의 증감만 표시하며 주행 성능을 평가하지 않는다.
+[계기판](../shared/src/com/github/shariest/g70/vehicle/VehicleDash.java)이 수신한 유효한 횡가속의 절댓값을 사용한다. 2.5초 이내의 연속 GPS 표본 사이에서 코스 진행 거리를 수신 시각에 따라 선형 보간한다. 역행·비정상적인 위치 도약·신호 공백은 계산에서 제외한다. GPS 정확도와 신호 수신 간격에 따라 코너 배정에 오차가 생길 수 있다. 웹은 0.01G 단위의 최대값만 받아 이번 랩과 직전 두 완료 랩을 비교한다. 값의 증감만 표시하며 주행 성능을 평가하지 않는다.
 
 ## 재현과 검증
 
-- 태그의 [PitRenderer](../shared/src/com/veloster/vehicle/PitRenderer.java)는 VFD의 누적 처리만 호출했다. 그리는 함수인 ClusterKit.frame은 tick을 실행하지 않는다. 같은 모의 GPS와 속도를 넣은 렌더러 검사에서 기존 코드는 GPS 정확도만 보이고 LAP — 상태였고 워프 거리가 증가하지 않았다. 수정 후 다른 계기판에서 선을 통과하고 돌아와도 LAP 1과 누적 거리를 확인했다.
+- 태그의 [PitRenderer](../shared/src/com/github/shariest/g70/vehicle/PitRenderer.java)는 VFD의 누적 처리만 호출했다. 그리는 함수인 ClusterKit.frame은 tick을 실행하지 않는다. 같은 모의 GPS와 속도를 넣은 렌더러 검사에서 기존 코드는 GPS 정확도만 보이고 LAP — 상태였고 워프 거리가 증가하지 않았다. 수정 후 다른 계기판에서 선을 통과하고 돌아와도 LAP 1과 누적 거리를 확인했다.
 - [공유 계측기 검사](../tests/CircuitSessionTest.java)는 6개 코스별 모의 7랩과 역방향 사례, 중복 입력, 구간 기록 합계, 최근 5랩보다 앞선 최고 랩 유지, 최고 랩 대비 시간 차, 수신 중단 및 이탈을 확인한다. 수신이 5초 이상 끊기거나 중심선에서 30m를 벗어나면 진행 중인 랩을 중단한다. 완료한 기록은 보존한다. 추정 출발선과 겹치는 KIC 구간은 실제 차량 위치와 대조할 필요가 있다.
 - 웹은 코스 번호와 중심선 위의 진행률을 받는다. 알려진 코스와 결합하면 대략적인 위치를 알 수 있다. 원본 좌표와 이탈 지점은 보내지 않는다. 웹만 사용할 때 서킷 보기를 닫으면 마지막 요청 후 약 5~6초에 GPS 구독을 해제한다. 계기판 자체의 GPS 사용은 별개다.
 - [서킷 화면 전환 검사](../webapp/tests/circuit.cjs)는 독립 탭의 요청 시작·중단, 전체·전방 전환, 정방향·역방향의 구간 표시, 신호 소실과 기록표를 확인한다. 게이지와 서킷은 주행 신호 연결 하나를 공유한다. 서킷 탭을 볼 때만 랩 기록을 별도로 요청한다.

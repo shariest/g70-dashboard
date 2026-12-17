@@ -1,14 +1,14 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.io.*;
 import java.net.URL;
 import java.util.*;
-import static com.veloster.dashboard.ReleaseFile.*;
+import static com.github.shariest.g70.dashboard.ReleaseFile.*;
 
 /** HTTPS byte ranges only. Every redirect is checked before starting the next process. */
 final class ReleaseHttp implements Source {
     static final String BASE="https://github.com/reikop/veloster-n-dashboard/releases/";
-    static final String ASSET="/vn-usb-update.zip";
+    static final String ASSET="/g70-usb-update.zip";
     interface Route {
         boolean valid();
         List<String> binding();
@@ -17,7 +17,7 @@ final class ReleaseHttp implements Source {
         void begin(String host)throws Exception;
         void end();
     }
-    private static final String AGENT="N-Dashboard";
+    private static final String AGENT="G70-Dashboard";
     // The allowed URLs are ASCII, with no nonstandard port or fragment.
     // This is the complete HTTP/1.1 request generated for one ranged GET.
     static int requestBytes(URL url,String range){

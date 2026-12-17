@@ -1,5 +1,5 @@
-import com.veloster.vehicle.DayNight;
-import com.veloster.vehicle.DayPhase;
+import com.github.shariest.g70.vehicle.DayNight;
+import com.github.shariest.g70.vehicle.DayPhase;
 
 /** Day/night decision: stock screen mode, illumination, headlamps, clock, the 3 s hold and the first-read migration. */
 public final class DayNightTest {

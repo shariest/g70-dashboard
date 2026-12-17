@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 final class OdometerCheck {
     public static final class Example {

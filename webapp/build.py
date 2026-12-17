@@ -12,27 +12,27 @@ PUBLIC = HERE.parent
 
 
 def check(dest, work):
-    core = PUBLIC / 'shared/src/com/veloster/vehicle'
+    core = PUBLIC / 'shared/src/com/github/shariest/g70/vehicle'
     common = [core / (s + '.java') for s in ['VehicleProfile', 'Telemetry', 'DriveModes', 'Fmt', 'ShiftGuide', 'DashboardPage']]
     server = [p for p in sorted((HERE/'src').glob('*.java')) if p.stem not in ('WebSession', 'NaviDestination')]
     pan = PUBLIC / 'pan'
     transport = [pan / 'src' / (name + '.java') for name in (
         'DriveLoop', 'InstallOrder', 'InternetUsage', 'InternetRecovery', 'NetPlan', 'ReleaseFile', 'ReleaseHttp')]
-    verifier = PUBLIC / 'apps/hub/src/com/veloster/carplayhub/usb'
+    verifier = PUBLIC / 'apps/hub/src/com/github/shariest/g70/carplayhub/usb'
     transport += [verifier / 'UsbBundle.java', verifier / 'UsbUpdateKey.java']
     transport += sorted((pan / 'tests').glob('*.java'))
     page = work / 'index.html'
     page.write_text(bundle(PUBLIC))
     (work / 'receipt.js.gz').write_bytes(compressed_worker(PUBLIC))
     subprocess.run(['javac', '-encoding', 'UTF-8', '-d', work, *common, *server, *transport, *sorted((HERE/'tests').glob('*.java'))],check=True)
-    subprocess.run(['java', '-ea', '-cp', work, 'com.veloster.dashboard.Check', page],check=True)
-    subprocess.run(['java', '-ea', '-cp', work, 'com.veloster.dashboard.AutoCheck'], check=True)
-    subprocess.run(['java', '-ea', '-cp', work, 'com.veloster.dashboard.OtaCheck',
+    subprocess.run(['java', '-ea', '-cp', work, 'com.github.shariest.g70.dashboard.Check', page],check=True)
+    subprocess.run(['java', '-ea', '-cp', work, 'com.github.shariest.g70.dashboard.AutoCheck'], check=True)
+    subprocess.run(['java', '-ea', '-cp', work, 'com.github.shariest.g70.dashboard.OtaCheck',
                     pan / 'tests/release-1.18.1-prefix.b64'], check=True)
     if os.name == 'posix':
         subprocess.run([sys.executable, pan / 'tests/net_test.py', work], check=True)
     subprocess.run([sys.executable, HERE/'tests/loopback.py', work, work, page],check=True)
-    subprocess.run([sys.executable, HERE/'tests/preview.py', dest/'vn-web-preview.html'],check=True)
+    subprocess.run([sys.executable, HERE/'tests/preview.py', dest/'g70-web-preview.html'],check=True)
 
 
 if __name__ == '__main__':

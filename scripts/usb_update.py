@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Make the USB update bundle (vn-usb-update.zip) from the two signed release APKs and the update key.
+"""Make the USB update bundle (g70-usb-update.zip) from the two signed release APKs and the update key.
 
-    python3 scripts/usb_update.py --dashboard N-Dashboard-API17.apk --hub My-Apps-API17.apk \
-        --key update-signing-key.pem --cert platform.x509.pem --out vn-usb-update.zip
+    python3 scripts/usb_update.py --dashboard G70-Dashboard-API17.apk --hub My-Apps-API17.apk \
+        --key update-signing-key.pem --cert platform.x509.pem --out g70-usb-update.zip
 
-The zip holds one folder, vn-update/, to unzip onto the top of a USB stick: manifest.txt (the release, the head unit
+The zip holds one folder, g70-update/, to unzip onto the top of a USB stick: manifest.txt (the release, the head unit
 it is for, the APK signer and each app's versionCode / size / SHA-256 / file name), manifest.sig (RSA SHA-256 over
 manifest.txt with the update key, via openssl) and the APKs. My Apps checks all of it before installing
 (apps/hub/.../usb/UsbBundle.java has the format). Version numbers come from the app manifests in this tree, which
@@ -24,8 +24,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-APPS = (("com.veloster.dashboard", "apps/dashboard/AndroidManifest.xml", "dashboard.apk"),
-        ("com.veloster.carplayhub", "apps/hub/AndroidManifest.xml", "hub.apk"))
+APPS = (("com.github.shariest.g70.dashboard", "apps/dashboard/AndroidManifest.xml", "dashboard.apk"),
+        ("com.github.shariest.g70.carplayhub", "apps/hub/AndroidManifest.xml", "hub.apk"))
 PRODUCT, SDK = "jsn_kr", 17
 
 
@@ -55,7 +55,7 @@ def cert_sha256(pem_path):
 
 
 def manifest_text(release, signer, apps, product=PRODUCT, sdk=SDK):
-    lines = ["VNUSB1", "release=" + release, "product=" + product, "sdk=%d" % sdk, "signer=" + signer]
+    lines = ["G70USB1", "release=" + release, "product=" + product, "sdk=%d" % sdk, "signer=" + signer]
     for package, version, size, digest, name in apps:
         lines.append("app=%s,%d,%d,%s,%s" % (package, version, size, digest, name))
     return ("\n".join(lines) + "\n").encode("ascii")
@@ -72,7 +72,7 @@ def build(dashboard, hub, key, cert, out, product=PRODUCT, sdk=SDK):
         raise SystemExit("the two apps have different releases: %s" % sorted(releases))
     release = releases.pop()
     text = manifest_text(release, cert_sha256(cert), apps, product, sdk)
-    with tempfile.TemporaryDirectory(prefix="vn-usb-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="g70-usb-") as tmp:
         m, s = Path(tmp) / "manifest.txt", Path(tmp) / "manifest.sig"
         m.write_bytes(text)
         subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(key), "-out", str(s), str(m)], check=True)
@@ -82,10 +82,10 @@ def build(dashboard, hub, key, cert, out, product=PRODUCT, sdk=SDK):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:   # APKs are already compressed
-        z.writestr("vn-update/manifest.txt", text)
-        z.writestr("vn-update/manifest.sig", signature)
-        z.write(dashboard, "vn-update/dashboard.apk")
-        z.write(hub, "vn-update/hub.apk")
+        z.writestr("g70-update/manifest.txt", text)
+        z.writestr("g70-update/manifest.sig", signature)
+        z.write(dashboard, "g70-update/dashboard.apk")
+        z.write(hub, "g70-update/hub.apk")
     return release, text
 
 
@@ -100,7 +100,7 @@ def main():
     p.add_argument("--sdk", type=int, default=SDK, help=argparse.SUPPRESS)
     a = p.parse_args()
     release, text = build(a.dashboard, a.hub, a.key, a.cert, a.out, a.product, a.sdk)
-    sys.stdout.write("vn-usb-update %s -> %s\n%s" % (release, a.out, text.decode("ascii")))
+    sys.stdout.write("g70-usb-update %s -> %s\n%s" % (release, a.out, text.decode("ascii")))
 
 
 if __name__ == "__main__":

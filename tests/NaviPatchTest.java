@@ -1,4 +1,4 @@
-package com.veloster.navipatch;
+package com.github.shariest.g70.navipatch;
 
 import java.io.*;
 import java.nio.file.*;
@@ -83,7 +83,7 @@ public class NaviPatchTest {
    check(calls.equals(want),"wrapper calls of "+w.name+": "+calls);
    check(wrap.getImplementation().getRegisterCount()==w.params.length&&(wrap.getAccessFlags()&0x9)==0x9,"wrapper is public static with its parameters only: "+w.name);
   }
-  check(ms.containsKey(NaviPatcher.POPUP+"->requestScreenCapture")&&!ms.containsKey(NaviPatcher.POPUP+"->vnOrigRequestScreenCapture"),"other methods untouched");
+  check(ms.containsKey(NaviPatcher.POPUP+"->requestScreenCapture")&&!ms.containsKey(NaviPatcher.POPUP+"->g70OrigRequestScreenCapture"),"other methods untouched");
   try{NaviPatcher.rewrite(classes.subList(1,classes.size()),null,null,bridge,new NaviPatcher.Log(){public void line(String s){}public void progress(int p){}});check(false,"a missing class must be refused");}
   catch(NaviPatcher.Refused expected){}
   try{List<ClassDef> twice=new ArrayList<ClassDef>(classes);twice.add(new DexBackedDexFile(Opcodes.forApi(17),bridge).getClasses().iterator().next());
@@ -91,7 +91,7 @@ public class NaviPatchTest {
   catch(NaviPatcher.Refused expected){}
 
   // V1 signature: MANIFEST / SF digests and the PKCS#7 signature, with a throwaway key
-  Path tmp=Files.createTempDirectory("vn-sign");
+  Path tmp=Files.createTempDirectory("g70-sign");
   try{
    Process kt=new ProcessBuilder(Paths.get(System.getProperty("java.home"),"bin","keytool").toString(),"-genkeypair","-keyalg","RSA","-keysize","2048","-alias","k",
      "-dname","CN=test","-validity","2","-storetype","PKCS12","-keystore",tmp.resolve("k.p12").toString(),"-storepass","password","-keypass","password").redirectErrorStream(true).start();

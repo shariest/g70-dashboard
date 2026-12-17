@@ -1,10 +1,10 @@
-import com.veloster.car3d.CarModel;
-import com.veloster.car3d.CarFrameGate;
-import com.veloster.car3d.CarScene;
-import com.veloster.car3d.CarCamera;
-import com.veloster.car3d.PlateText;
-import com.veloster.car3d.CarState;
-import com.veloster.neondrive.DriveSignals;
+import com.github.shariest.g70.car3d.CarModel;
+import com.github.shariest.g70.car3d.CarFrameGate;
+import com.github.shariest.g70.car3d.CarScene;
+import com.github.shariest.g70.car3d.CarCamera;
+import com.github.shariest.g70.car3d.PlateText;
+import com.github.shariest.g70.car3d.CarState;
+import com.github.shariest.g70.neondrive.DriveSignals;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
@@ -48,10 +48,10 @@ public class Car3DTest {
         check(!gate.present(pending) && gate.present(gate.drawn(CarScene.STUDIO)), "first frame retried on resume");
         check(CarScene.TRACK == 2 && CarScene.FILES[2].endsWith("bg_track.jpg"), "saved pit choice now opens the track");
 
-        byte[] data = Files.readAllBytes(Paths.get(System.getProperty("vn.root", "."), "apps/dashboard/assets/car3d/veloster_n.bin"));
+        byte[] data = Files.readAllBytes(Paths.get(System.getProperty("g70.root", "."), "apps/dashboard/assets/car3d/veloster_n.bin"));
         CarModel m = CarModel.parse(data);
         check(m.triangles > 50000 && m.triangles < 125000, "triangle budget for the head unit: " + m.triangles);
-        byte[] motion = Files.readAllBytes(Paths.get(System.getProperty("vn.root", "."), "apps/dashboard/assets/car3d/motion.idx"));
+        byte[] motion = Files.readAllBytes(Paths.get(System.getProperty("g70.root", "."), "apps/dashboard/assets/car3d/motion.idx"));
         int reduced = m.readMotion(new java.io.ByteArrayInputStream(motion));
         CarModel.Chunk body = m.chunks[0];
         check(body.motion == CarModel.FIXED && body.program == CarModel.BODY, "steering is in the body frame");
@@ -289,13 +289,13 @@ public class Car3DTest {
         live.update(null, 0, t0 + 700);
         check(!live.live && live.glow[CarState.HEAD] < 1f, "losing the signal fades the lamps");
         // backdrops: every table has a row per scene, stored values are clamped
-        java.lang.reflect.Field[] fs = com.veloster.car3d.CarScene.class.getDeclaredFields();
-        for (java.lang.reflect.Field f : fs) if (f.getType().isArray()) { f.setAccessible(true); check(java.lang.reflect.Array.getLength(f.get(null)) == com.veloster.car3d.CarScene.COUNT, "scene table " + f.getName()); }
-        for (String f : com.veloster.car3d.CarScene.FILES) {   // panoramas: power-of-two (GLES 2.0 REPEAT wrap), 4:1
-            java.awt.image.BufferedImage im = javax.imageio.ImageIO.read(Paths.get(System.getProperty("vn.root", "."), "apps/dashboard/assets", f).toFile());
+        java.lang.reflect.Field[] fs = com.github.shariest.g70.car3d.CarScene.class.getDeclaredFields();
+        for (java.lang.reflect.Field f : fs) if (f.getType().isArray()) { f.setAccessible(true); check(java.lang.reflect.Array.getLength(f.get(null)) == com.github.shariest.g70.car3d.CarScene.COUNT, "scene table " + f.getName()); }
+        for (String f : com.github.shariest.g70.car3d.CarScene.FILES) {   // panoramas: power-of-two (GLES 2.0 REPEAT wrap), 4:1
+            java.awt.image.BufferedImage im = javax.imageio.ImageIO.read(Paths.get(System.getProperty("g70.root", "."), "apps/dashboard/assets", f).toFile());
             check(im != null && im.getWidth() == 2048 && im.getHeight() == 512, "backdrop panorama " + f);
         }
-        java.nio.file.Path assets = Paths.get(System.getProperty("vn.root", "."), "apps/dashboard/assets");
+        java.nio.file.Path assets = Paths.get(System.getProperty("g70.root", "."), "apps/dashboard/assets");
         for (int i = 0; i < CarScene.COUNT; i++) {
             try (java.io.InputStream in = Files.newInputStream(assets.resolve(CarScene.cubeFile(i)))) {
                 ByteBuffer[] faces = CarScene.readCube(in);
@@ -310,13 +310,13 @@ public class Car3DTest {
         } catch (java.io.EOFException truncated) { /* skip upload */ }
         java.awt.image.BufferedImage road = javax.imageio.ImageIO.read(assets.resolve("car3d/asphalt.jpg").toFile());
         check(road.getWidth() == 256 && road.getHeight() == 256, "power-of-two asphalt repeat texture");
-        check(com.veloster.car3d.CarScene.valid(9) == 0 && com.veloster.car3d.CarScene.valid(3) == 3, "stored scene clamped");
+        check(com.github.shariest.g70.car3d.CarScene.valid(9) == 0 && com.github.shariest.g70.car3d.CarScene.valid(3) == 3, "stored scene clamped");
         {   // reflection cube map (i30 PD fork 195169d): each face looks the panorama up where GL's cube table points (R = column, G = row)
             int pw = 256, ph = 128, n = 64; int[] pano = new int[pw * ph];
             for (int y = 0; y < ph; y++) for (int x = 0; x < pw; x++) pano[y * pw + x] = 0xff000000 | x << 16 | y << 8;
             int c = (n / 2 * n + n / 2) * 4;   // just right-below the face centre
-            byte[] pz = com.veloster.car3d.CarScene.cubeFace(pano, pw, ph, 4, n), px = com.veloster.car3d.CarScene.cubeFace(pano, pw, ph, 0, n);
-            byte[] py = com.veloster.car3d.CarScene.cubeFace(pano, pw, ph, 2, n), ny = com.veloster.car3d.CarScene.cubeFace(pano, pw, ph, 3, n);
+            byte[] pz = com.github.shariest.g70.car3d.CarScene.cubeFace(pano, pw, ph, 4, n), px = com.github.shariest.g70.car3d.CarScene.cubeFace(pano, pw, ph, 0, n);
+            byte[] py = com.github.shariest.g70.car3d.CarScene.cubeFace(pano, pw, ph, 2, n), ny = com.github.shariest.g70.car3d.CarScene.cubeFace(pano, pw, ph, 3, n);
             check(Math.abs((pz[c] & 255) - 128) <= 3 && Math.abs((pz[c + 1] & 255) - 102) <= 3, "+Z: azimuth 0 (u 0.5), horizon (v 0.8) " + (pz[c] & 255) + "," + (pz[c + 1] & 255));
             check(Math.abs((px[c] & 255) - 192) <= 3, "+X: u 0.75 " + (px[c] & 255));
             check((py[c + 1] & 255) <= 1 && (ny[c + 1] & 255) >= 126, "+Y the top row, -Y the bottom");

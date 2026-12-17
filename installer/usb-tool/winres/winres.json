@@ -5,8 +5,8 @@
   "RT_MANIFEST": {
     "#1": {
       "0409": {
-        "identity": { "name": "com.veloster.usbtool", "version": "1.0.0.0" },
-        "description": "N 계기판 USB",
+        "identity": { "name": "com.github.shariest.g70.usbtool", "version": "1.0.0.0" },
+        "description": "G70 계기판 USB",
         "minimum-os": "win10",
         "execution-level": "requireAdministrator",
         "dpi-awareness": "per monitor v2",

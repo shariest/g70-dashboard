@@ -1,6 +1,6 @@
 """Project-authored hooks for the exact profile-gated OEM menu only."""
 ACTIVITY = 'com/hkmc/system/app/downloadmenu/DownloadMenu.smali'
-HELPER = 'Lcom/veloster/menu/HubEntryHelper;'
+HELPER = 'Lcom/github/shariest/g70/menu/HubEntryHelper;'
 INSERTIONS = [
     ('    .line 551\n',
      '    invoke-static {p0}, ' + HELPER + '->prepare(Landroid/content/Context;)V\n\n'),

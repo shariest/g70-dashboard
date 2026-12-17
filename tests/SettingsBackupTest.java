@@ -1,4 +1,4 @@
-import com.veloster.vehicle.SettingsBackup;
+import com.github.shariest.g70.vehicle.SettingsBackup;
 import java.util.Map;
 import java.util.TreeMap;
 

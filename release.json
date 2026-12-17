@@ -6,8 +6,8 @@
   "signing_note": "Public AOSP platform test certificate; not a private publisher identity or OTA signing key. No private keys distributed.",
   "apks": [
     {
-      "file": "apks/N-Dashboard-v6-API17.apk",
-      "package": "com.veloster.dashboard",
+      "file": "apks/G70-Dashboard-v6-API17.apk",
+      "package": "com.github.shariest.g70.dashboard",
       "version_code": 6,
       "version_name": "1.5-i18n",
       "sha256": "e2bf05c2fa955b7a60dc74705e48de67582956a9e3c4ee45473b88a9093830e2",
@@ -17,7 +17,7 @@
     },
     {
       "file": "apks/My-Apps-v10-API17.apk",
-      "package": "com.veloster.carplayhub",
+      "package": "com.github.shariest.g70.carplayhub",
       "version_code": 10,
       "version_name": "1.9-i18n",
       "sha256": "6351e5d0806fecf2cf5e5901a67c33a7a5ab337513dce1a62b30c9318d352680",
@@ -26,8 +26,8 @@
       "scope": "2026-10-27 guided installation and APK readback SHA256 matched. Owner separately confirmed HOME edge-button reopening; receipt screen/reboot flags remain false. Full power-off restoration unverified."
     },
     {
-      "file": "apks/N-Dashboard-v5-API17.apk",
-      "package": "com.veloster.dashboard",
+      "file": "apks/G70-Dashboard-v5-API17.apk",
+      "package": "com.github.shariest.g70.dashboard",
       "version_code": 5,
       "version_name": "1.4-hscan-socket",
       "sha256": "cd8678169e5d7c3bb8d7d7a5c13a30c7c0290ce02d721b54c9161c4f9cf71c7a",
@@ -37,7 +37,7 @@
     },
     {
       "file": "apks/My-Apps-v9-API17.apk",
-      "package": "com.veloster.carplayhub",
+      "package": "com.github.shariest.g70.carplayhub",
       "version_code": 9,
       "version_name": "1.8-quick-entry",
       "sha256": "3fe7279fcf9de603fbf81668c2121cdd524cbe03fc4572035db4153402a449d2",
@@ -47,7 +47,7 @@
     },
     {
       "file": "apks/My-Apps-v8-API17.apk",
-      "package": "com.veloster.carplayhub",
+      "package": "com.github.shariest.g70.carplayhub",
       "version_code": 8,
       "version_name": "1.7-reboot-button",
       "sha256": "c9622bfaa42c477954429feef201e52e1dc0994e99a91970c45b44c1fb4deb35",
@@ -56,8 +56,8 @@
       "scope": "Historical installed release; no universal compatibility claim."
     },
     {
-      "file": "apks/rollback/N-Dashboard-v3-API17.apk",
-      "package": "com.veloster.dashboard",
+      "file": "apks/rollback/G70-Dashboard-v3-API17.apk",
+      "package": "com.github.shariest.g70.dashboard",
       "version_code": 3,
       "version_name": "1.2-tire-pressure",
       "sha256": "96dd7b8a7572bb6460b171203d9da40033839963a65baa8ae5c4e44934d5976f",

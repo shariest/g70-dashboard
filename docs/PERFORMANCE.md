@@ -25,7 +25,7 @@ Reproduce the preview with JDK 17 available:
 python3 tests/test_performance_renderer.py --out build/performance-preview
 ```
 
-Implementation: [PerformanceRenderer](../shared/src/com/veloster/vehicle/PerformanceRenderer.java), [DashboardPage](../shared/src/com/veloster/vehicle/DashboardPage.java), [VehicleDash](../shared/src/com/veloster/vehicle/VehicleDash.java). Fixtures are confined to tests. No new vehicle command or telemetry decoding was introduced.
+Implementation: [PerformanceRenderer](../shared/src/com/github/shariest/g70/vehicle/PerformanceRenderer.java), [DashboardPage](../shared/src/com/github/shariest/g70/vehicle/DashboardPage.java), [VehicleDash](../shared/src/com/github/shariest/g70/vehicle/VehicleDash.java). Fixtures are confined to tests. No new vehicle command or telemetry decoding was introduced.
 
 ## 한국어
 

@@ -1,4 +1,4 @@
-import com.veloster.carplayhub.RadioTrial;
+import com.github.shariest.g70.carplayhub.RadioTrial;
 import java.util.Arrays;
 
 public class RadioTrialTest {

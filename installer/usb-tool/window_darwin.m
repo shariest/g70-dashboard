@@ -39,9 +39,9 @@ static void addMenu(NSApplication *app) {
     NSMenuItem *appItem = [NSMenuItem new];
     [bar addItem:appItem];
     NSMenu *appMenu = [NSMenu new];
-    [appMenu addItemWithTitle:@"N 계기판 USB 가리기" action:@selector(hide:) keyEquivalent:@"h"];
+    [appMenu addItemWithTitle:@"G70 계기판 USB 가리기" action:@selector(hide:) keyEquivalent:@"h"];
     [appMenu addItem:[NSMenuItem separatorItem]];
-    [appMenu addItemWithTitle:@"N 계기판 USB 종료" action:@selector(terminate:) keyEquivalent:@"q"];
+    [appMenu addItemWithTitle:@"G70 계기판 USB 종료" action:@selector(terminate:) keyEquivalent:@"q"];
     appItem.submenu = appMenu;
     NSMenuItem *editItem = [NSMenuItem new];
     [bar addItem:editItem];

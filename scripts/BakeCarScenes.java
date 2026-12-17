@@ -1,4 +1,4 @@
-package com.veloster.car3d;
+package com.github.shariest.g70.car3d;
 
 import java.awt.image.BufferedImage;
 import java.io.BufferedOutputStream;
@@ -10,8 +10,8 @@ import javax.imageio.ImageIO;
 
 /**
  * Run when a panorama, its projection or the reflection sampling changes. From the repository root:
- * javac -d build/sky apps/dashboard/src/com/veloster/car3d/CarScene.java scripts/BakeCarScenes.java
- * java -cp build/sky com.veloster.car3d.BakeCarScenes
+ * javac -d build/sky apps/dashboard/src/com/github/shariest/g70/car3d/CarScene.java scripts/BakeCarScenes.java
+ * java -cp build/sky com.github.shariest.g70.car3d.BakeCarScenes
  * Ships raw RGBA faces compressed by the APK, so the head unit doesn't reproject them on every switch.
  */
 public final class BakeCarScenes {

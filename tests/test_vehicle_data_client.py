@@ -8,7 +8,7 @@ from test_quick_entry_runtime import java_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 STUBS = {
-    "com/veloster/diagnostics/ErrorLog.java": "package com.veloster.diagnostics;public class ErrorLog {public static void record(String s,Throwable e){}}",
+    "com/github/shariest/g70/diagnostics/ErrorLog.java": "package com.github.shariest.g70.diagnostics;public class ErrorLog {public static void record(String s,Throwable e){}}",
     'android/content/Context.java': 'package android.content; public class Context {public Context getApplicationContext(){return this;}}',
     'android/util/Log.java': 'package android.util; public class Log {public static int e(String t,String m,Throwable e){return 0;}}',
     'android/os/Handler.java': '''package android.os; import java.util.*;
@@ -18,7 +18,7 @@ public class Handler {
  public boolean postDelayed(Runnable r,long ms){jobs.add(r);delay=ms;return true;}
  public static void next(){if(jobs.size()!=1)throw new AssertionError("one scheduled retry required");jobs.remove(0).run();}
 }''',
-    'com/veloster/vehicle/VehicleDash.java': '''package com.veloster.vehicle;
+    'com/github/shariest/g70/vehicle/VehicleDash.java': '''package com.github.shariest.g70.vehicle;
 public class VehicleDash {public static int writes,clears;
  public static void ignition(boolean b){clears++;}public static void calculateObserved(){}
  public static void rpm(byte[] b){writes++;}public static void gforce(byte[] b){writes++;}
@@ -27,7 +27,7 @@ public class VehicleDash {public static int writes,clears;
  public static void speed(int s){writes++;}public static void rearView(int s){writes++;}
  public static void driveMode(byte v,byte m){writes++;}
 }''',
-    'com/veloster/dashboard/HscanDataClient.java': '''package com.veloster.dashboard;
+    'com/github/shariest/g70/dashboard/HscanDataClient.java': '''package com.github.shariest.g70.dashboard;
 final class HscanDataClient {interface Gate {boolean accepts();}static int fail,creates,starts,stops;static Gate gate;
  boolean live;HscanDataClient(Gate g){creates++;if(fail-->0)throw new IllegalStateException("HSCAN unavailable");gate=g;}
  void start(){if(!live){live=true;starts++;}}void stop(){if(live){live=false;stops++;}}
@@ -44,7 +44,7 @@ public class VehicleInfoManager {public static final String BCM_SERVICE="bcm";pu
     'com/hkmc/micom/VehicleInfoListener.java': 'package com.hkmc.micom;public class VehicleInfoListener {public void onVehicleSpeedChanged(int n){}}',
     'com/hkmc/bcm/BCMPowerListener.java': 'package com.hkmc.bcm;public class BCMPowerListener {public void onIgnitionChanged(boolean b){}}',
     'com/hkmc/micom/DriveMode.java': 'package com.hkmc.micom;public class DriveMode {public byte mIsValid,mCurrentDrviceMode;}',
-    'com/veloster/vehicle/DayNight.java': 'package com.veloster.vehicle;public class DayNight {public static volatile int oemDim=-1,oemIllum=-1;}',
+    'com/github/shariest/g70/vehicle/DayNight.java': 'package com.github.shariest.g70.vehicle;public class DayNight {public static volatile int oemDim=-1,oemIllum=-1;}',
     'com/hkmc/setup/VideoSetupListener.java': 'package com.hkmc.setup;public class VideoSetupListener {public void onDimChanged(int d){}public void onIlluminateStatusChanged(boolean on){}}',
     'com/hkmc/setup/VideoSetupManager.java': 'package com.hkmc.setup;public class VideoSetupManager {public VideoSetupManager(android.content.Context c){}public void addListener(VideoSetupListener l){}public void removeListener(VideoSetupListener l){}public boolean getIlluminateStatus(){return false;}public int getDim(){return 0;}}',
     'com/hkmc/pgs/PgsStatusListener.java': 'package com.hkmc.pgs;public class PgsStatusListener {public void onRVMViewStatusChanged(int n){}}',
@@ -67,8 +67,8 @@ public class {cls} {{
  public static void reset(){{creates=adds=removes=failCreate=failAdd=0;failRemove=false;ignition=true;current=previous=null;}}
 }}'''
 
-HARNESS = '''package com.veloster.dashboard;
-import android.content.Context;import android.os.Handler;import com.hkmc.micom.*;import com.hkmc.bcm.*;import com.hkmc.pgs.*;import com.veloster.vehicle.VehicleDash;
+HARNESS = '''package com.github.shariest.g70.dashboard;
+import android.content.Context;import android.os.Handler;import com.hkmc.micom.*;import com.hkmc.bcm.*;import com.hkmc.pgs.*;import com.github.shariest.g70.vehicle.VehicleDash;
 public class VehicleDataClientHarness {
  static void check(boolean ok,String s){if(!ok)throw new AssertionError(s);}
  static VehicleDataClient fresh(){Handler.jobs.clear();NModeManager.reset();VehicleInfoManager.reset();BCMManager.reset();PgsManager.reset();HscanDataClient.fail=HscanDataClient.creates=HscanDataClient.starts=HscanDataClient.stops=0;VehicleDash.writes=VehicleDash.clears=0;return new VehicleDataClient(new Context());}
@@ -107,12 +107,12 @@ class VehicleDataClientTests(unittest.TestCase):
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(text)
                 sources.append(p)
-            harness = root / 'com/veloster/dashboard/VehicleDataClientHarness.java'
+            harness = root / 'com/github/shariest/g70/dashboard/VehicleDataClientHarness.java'
             harness.write_text(HARNESS)
-            source = Path(os.environ.get('VN_VEHICLE_CLIENT_SOURCE', ROOT / 'apps/dashboard/src/com/veloster/dashboard/VehicleDataClient.java'))
+            source = Path(os.environ.get('G70_VEHICLE_CLIENT_SOURCE', ROOT / 'apps/dashboard/src/com/github/shariest/g70/dashboard/VehicleDataClient.java'))
             result = subprocess.run([javac, '-source', '7', '-target', '7', '-d', str(root), *map(str, sources), str(harness), str(source)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            result = subprocess.run([java, '-cp', str(root), 'com.veloster.dashboard.VehicleDataClientHarness'], capture_output=True, text=True, timeout=20)
+            result = subprocess.run([java, '-cp', str(root), 'com.github.shariest.g70.dashboard.VehicleDataClientHarness'], capture_output=True, text=True, timeout=20)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn('PASS 10', result.stdout)
 

@@ -14,11 +14,11 @@ SHA1_INFO = bytes([0x30, 0x21, 0x30, 0x09, 0x06, 0x05, 0x2b, 0x0e, 0x03, 0x02, 0
 port, logpath, server = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 known = []
 installed = {}   # package -> APK bytes, across connections
-PKG = lambda p: 'com.veloster.dashboard' if 'Dashboard' in p or 'dashboard' in p else 'com.veloster.carplayhub'
+PKG = lambda p: 'com.github.shariest.g70.dashboard' if 'Dashboard' in p or 'dashboard' in p else 'com.github.shariest.g70.carplayhub'
 VERIFIED = 'eng.vmadmin.20250902.081552'
 SERIAL = 'FAKESERIAL42'
 LOGCAT = ('11-02 16:18:22.123 I/VehicleDash( 812): draw avg 9.1 ms\n'
-          '11-02 16:18:23.000 I/VNCarPlayHub( 901): bt peer 00:1A:7D:DA:71:13 name Galaxy 010-1234-5678 kim@example.com\n'
+          '11-02 16:18:23.000 I/G70CarPlayHub( 901): bt peer 00:1A:7D:DA:71:13 name Galaxy 010-1234-5678 kim@example.com\n'
           '11-02 16:18:23.500 I/VNQuickEntry( 901): device FAKESERIAL42 ready\n'
           '11-02 16:18:24.000 E/AndroidRuntime( 812): FATAL EXCEPTION: main\n')
 
@@ -78,7 +78,7 @@ def session(s, no):
         log('auth pubkey')
     send(s, CNXN, 0x01000000, 4096, b'device::ro.product.name=jsn_kr;\0')
     files, rid, failed_once = {}, 100, False
-    star = 'com.veloster.carplayhub.STAR_KEY' if no == 3 else 'com.mobis.intent.action.CUSTOM_SHORTCUT'   # 3: ☆ points at '내 앱'
+    star = 'com.github.shariest.g70.carplayhub.STAR_KEY' if no == 3 else 'com.mobis.intent.action.CUSTOM_SHORTCUT'   # 3: ☆ points at '내 앱'
     while True:
         try: cmd, a0, a1, d = recv(s)
         except EOFError: return
@@ -106,12 +106,12 @@ def session(s, no):
                 out = ('Packages:\r\n  Package [%s] (41a0):\r\n    codePath=/data/app/%s-1.apk\r\n    versionCode=10 targetSdk=17\r\n    versionName=1.9\r\n'
                        '    firstInstallTime=2026-11-02 16:00:00\r\n    lastUpdateTime=2026-11-02 16:10:00\r\n' % (c[16:], c[16:])) if c[16:] in installed else ''
             elif c == 'date': out = 'Mon Nov  2 16:20:00 KST 2026'
-            elif c == 'run-as com.veloster.dashboard cat files/diagnostics/errors.log': out = 'VN-ERROR 1 1794880000000 rear_view\r\ntype java.lang.IllegalStateException\r\n at com.hkmc.pgs.PgsManager._init_:12\r\n'
-            elif c.startswith('run-as com.veloster.carplayhub '): out = "run-as: Package 'com.veloster.carplayhub' is unknown"
+            elif c == 'run-as com.github.shariest.g70.dashboard cat files/diagnostics/errors.log': out = 'G70-ERROR 1 1794880000000 rear_view\r\ntype java.lang.IllegalStateException\r\n at com.hkmc.pgs.PgsManager._init_:12\r\n'
+            elif c.startswith('run-as com.github.shariest.g70.carplayhub '): out = "run-as: Package 'com.github.shariest.g70.carplayhub' is unknown"
             elif c.startswith('run-as '): out = '/system/bin/sh: cat: files/diagnostics/errors.previous.log: No such file or directory'
             elif c.startswith('logcat -d -v time -s '): out = LOGCAT.replace('\n', '\r\n') * 2000
             elif c.startswith('rm -f '): files.pop(c[6:])
-            elif c.startswith('am start '): out = 'Starting: Intent { cmp=com.veloster.carplayhub/.HubActivity }'
+            elif c.startswith('am start '): out = 'Starting: Intent { cmp=com.github.shariest.g70.carplayhub/.HubActivity }'
             if out: reply(s, rid, local, (out + '\r\n').encode())
             send(s, CLSE, rid, local)
         elif svc == 'sync:':

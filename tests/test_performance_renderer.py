@@ -7,7 +7,7 @@ from graphics_test_support import GRAPHICS
 from test_quick_entry_runtime import java_tools
 
 ROOT = Path(__file__).resolve().parents[1]
-HARNESS = '''import com.veloster.vehicle.*;import com.veloster.i18n.UiText;import android.graphics.Canvas;
+HARNESS = '''import com.github.shariest.g70.vehicle.*;import com.github.shariest.g70.i18n.UiText;import android.graphics.Canvas;
 public class PerformancePreview {
  static void check(boolean v,String m){if(!v)throw new AssertionError(m);}
  static void checkWon(Canvas c,String price){
@@ -541,8 +541,8 @@ public class PerformancePreview {
  }
 }'''
 
-ENTRY_CHECKS = '''package com.veloster.vehicle;
-import static com.veloster.vehicle.DashboardPage.*;
+ENTRY_CHECKS = '''package com.github.shariest.g70.vehicle;
+import static com.github.shariest.g70.vehicle.DashboardPage.*;
 import android.graphics.Canvas;
 public class EntryChecks {
  static void check(boolean v,String m){if(!v)throw new AssertionError(m);}
@@ -618,10 +618,10 @@ public class EntryChecks {
   dial.screenTap(DRAG,125,421);
   dial.trim(OVERVIEW);
   check(!dial.dismissDragNotice(),"notice does not survive leaving");
-  com.veloster.i18n.UiText.configure("ko","ko");
+  com.github.shariest.g70.i18n.UiText.configure("ko","ko");
   dial.screenTap(DRAG,125,421);
   check(dragFrame(dial,0,5600).texts.contains("안전한 곳에서 측정해 주세요."),"Korean reminder");
-  com.veloster.i18n.UiText.configure("en","en");
+  com.github.shariest.g70.i18n.UiText.configure("en","en");
  }
  static void shiftPlot(){
   PitRenderer dial=new PitRenderer();dial.setPage(DRAG);
@@ -654,7 +654,7 @@ public class EntryChecks {
   }
  }
  public static void dragStrip(){
-  com.veloster.i18n.UiText.configure("en","en");
+  com.github.shariest.g70.i18n.UiText.configure("en","en");
   PitRenderer dial=new PitRenderer();
   dial.setPage(DRAG);dial.loadDrag(new android.content.Context());dial.enter(DRAG);
   Canvas start=dragFrame(dial,0,1000);
@@ -771,7 +771,7 @@ public class EntryChecks {
   face.load(context,TaxiMeter.KOREA);face.load(context,TaxiMeter.KOREA);
   Canvas ready=cabFrame(face,ride,0,1000);
   check(ready.pixel(9,90)!=0xff151619&&android.graphics.BitmapFactory.reads==reads+1,"Korean face loaded once, no bitmap for the horse");
-  java.awt.image.BufferedImage original=javax.imageio.ImageIO.read(new java.io.File(System.getProperty("vn.assets"),"../art/pro1.png"));
+  java.awt.image.BufferedImage original=javax.imageio.ImageIO.read(new java.io.File(System.getProperty("g70.assets"),"../art/pro1.png"));
   check(original.getWidth()==72&&original.getHeight()==54*5,"five full Pro-1 display crops");
   java.util.Set<Integer> frames=new java.util.HashSet<Integer>();
   checkPro1(ready,original,4);
@@ -1114,8 +1114,8 @@ public class EntryChecks {
    picker.draw(panel,0xffaadbff,data.snapshot(1000),null,1000);
    available.addAll(panel.texts);
   }
-  for(String label:Telemetry.CORE_LABELS)check(available.contains(com.veloster.i18n.UiText.t(label)),"missing "+label);
-  check(!available.contains(com.veloster.i18n.UiText.t(Telemetry.LABELS[Telemetry.ELSD])),"no unavailable e-LSD");
+  for(String label:Telemetry.CORE_LABELS)check(available.contains(com.github.shariest.g70.i18n.UiText.t(label)),"missing "+label);
+  check(!available.contains(com.github.shariest.g70.i18n.UiText.t(Telemetry.LABELS[Telemetry.ELSD])),"no unavailable e-LSD");
   choose(picker,7,203);
   check(!picker.active()&&result[0]==-1,"outside tap dismisses without changing a reading");
  }
@@ -1173,7 +1173,7 @@ def render(folder):
     java, javac = java_tools()
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='vn-render-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='g70-render-') as tmp:
         root = Path(tmp)
         sources = []
         for name, body in GRAPHICS.items():
@@ -1189,7 +1189,7 @@ public class Context {
                           ('android/content/res/AssetManager.java','''package android.content.res;
 public class AssetManager {
  public java.io.InputStream open(String name)throws java.io.IOException{
-  return new java.io.FileInputStream(new java.io.File(System.getProperty("vn.assets"),name));
+  return new java.io.FileInputStream(new java.io.File(System.getProperty("g70.assets"),name));
  }
 }'''),
                           ('android/graphics/BitmapFactory.java','''package android.graphics;
@@ -1210,19 +1210,19 @@ public class BitmapFactory {
  }
 }'''),
                           ('android/util/Log.java','package android.util; public class Log {public static int w(String a,String b){return 0;}public static int w(String a,String b,Throwable t){return 0;}public static int i(String a,String b){return 0;}}'),
-                          ('com/veloster/vehicle/EntryChecks.java',ENTRY_CHECKS),
-                          ('com/veloster/vehicle/PhoneLink.java','package com.veloster.vehicle; final class PhoneLink {void icon(android.graphics.Canvas c,float x,float y,long now){}}'),
-                          ('com/veloster/vehicle/Fonts.java','package com.veloster.vehicle; public final class Fonts {public static volatile android.graphics.Typeface MEDIUM,BOLD;}'),
-                          ('com/veloster/vehicle/ShiftBeep.java','package com.veloster.vehicle; final class ShiftBeep {static final int LATCH=1,UP=2,TAP=3;}')):   # the cassette keys' sound ids only
+                          ('com/github/shariest/g70/vehicle/EntryChecks.java',ENTRY_CHECKS),
+                          ('com/github/shariest/g70/vehicle/PhoneLink.java','package com.github.shariest.g70.vehicle; final class PhoneLink {void icon(android.graphics.Canvas c,float x,float y,long now){}}'),
+                          ('com/github/shariest/g70/vehicle/Fonts.java','package com.github.shariest.g70.vehicle; public final class Fonts {public static volatile android.graphics.Typeface MEDIUM,BOLD;}'),
+                          ('com/github/shariest/g70/vehicle/ShiftBeep.java','package com.github.shariest.g70.vehicle; final class ShiftBeep {static final int LATCH=1,UP=2,TAP=3;}')):   # the cassette keys' sound ids only
             q = root / rel; q.parent.mkdir(parents=True, exist_ok=True); q.write_text(body); sources.append(q)
         p = root / 'PerformancePreview.java'
         p.write_text(HARNESS)
         sources.append(p)
-        sources += [ROOT / 'shared/src/com/veloster/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','DialArt','TpmsCar','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
-        sources.append(ROOT / 'shared/src/com/veloster/i18n/UiText.java')
+        sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','DialArt','TpmsCar','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
+        sources.append(ROOT / 'shared/src/com/github/shariest/g70/i18n/UiText.java')
         result = subprocess.run([javac,'-encoding','UTF-8','-d',str(root),*map(str,sources)],capture_output=True,text=True)
         if result.returncode: raise AssertionError(result.stderr)
-        result = subprocess.run([java,'-Djava.awt.headless=true','-Dvn.assets='+str(ROOT/'apps/dashboard/assets'),'-cp',str(root),'PerformancePreview',str(folder.resolve())],capture_output=True,text=True,timeout=40)
+        result = subprocess.run([java,'-Djava.awt.headless=true','-Dg70.assets='+str(ROOT/'apps/dashboard/assets'),'-cp',str(root),'PerformancePreview',str(folder.resolve())],capture_output=True,text=True,timeout=40)
         if result.returncode: raise AssertionError(result.stdout + result.stderr)
         return result.stdout.strip()
 

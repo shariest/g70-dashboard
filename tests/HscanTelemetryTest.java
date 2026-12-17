@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.Telemetry;
 
 /** Packet fixtures exercise the documented layout; not claimed as new vehicle observations. */
 public final class HscanTelemetryTest {

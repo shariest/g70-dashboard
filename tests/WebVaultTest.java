@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.io.*;
 import java.nio.file.*;
@@ -6,7 +6,7 @@ import java.util.Arrays;
 
 public final class WebVaultTest {
     public static void main(String[] args)throws Exception{
-        File root=Files.createTempDirectory("vn-vault").toFile(),dir=new File(root,"web-settings");
+        File root=Files.createTempDirectory("g70-vault").toFile(),dir=new File(root,"web-settings");
         try{
             WebVault vault=new WebVault(root);
             String text="pit_vehicle_ui\tbackup_asked\tb\ttrue\nui_language\tlang\ts\t한국어\n";

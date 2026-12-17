@@ -7,7 +7,7 @@ d=os.path.dirname(os.path.abspath(__file__));a=sys.argv[1:]
 inst=os.path.join(d,'inst');tmp=os.path.join(d,'tmp');os.makedirs(inst,exist_ok=True);os.makedirs(tmp,exist_ok=True)
 open(os.path.join(d,'calls.log'),'a',encoding='utf-8').write(' '.join(a)+'\n')
 if a and a[0]=='-s':a=a[2:]
-PKG=lambda p:'com.veloster.dashboard' if 'Dashboard' in p else 'com.veloster.carplayhub'
+PKG=lambda p:'com.github.shariest.g70.dashboard' if 'Dashboard' in p else 'com.github.shariest.g70.carplayhub'
 if not a:sys.exit(0)
 if os.environ.get('FAKE_GONE')=='1' and (a[0]=='uninstall' or a[:3]==['shell','pm','path']):print("error: device 'FAKE123' not found");sys.exit(1)
 if a[0]=='version':print('Android Debug Bridge version 1.0.41')
@@ -33,11 +33,11 @@ elif a[0]=='shell':
         open(os.path.join(d,'clash.done'),'w').close();print('Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]\r')
     elif c[:3]==['pm','install','-r']:shutil.copy(os.path.join(tmp,os.path.basename(c[3])),os.path.join(inst,PKG(c[3])+'.apk'));print('\tpkg: %s\r\nSuccess\r'%c[3])
     elif c[:2]==['rm','-f']:pass
-    elif c[:2]==['am','start']:print('Starting: Intent { cmp=com.veloster.carplayhub/.HubActivity }')
+    elif c[:2]==['am','start']:print('Starting: Intent { cmp=com.github.shariest.g70.carplayhub/.HubActivity }')
     elif c[:1]==['date']:print('Mon Nov  2 16:20:00 KST 2026\r')
     elif c[:2]==['dumpsys','package']:
         if os.path.exists(os.path.join(inst,c[2]+'.apk')):
             print('Packages:\r\n  Package [%s] (41a0):\r\n    codePath=/data/app/%s-1.apk\r\n    versionCode=10 targetSdk=17\r\n    versionName=%s\r\n    lastUpdateTime=2026-11-02 16:10:00\r'%(c[2],c[2],os.environ.get('FAKE_VER','1.9')))   # FAKE_VER: the version on the car
     elif c[:1]==['logcat']:
         print(('11-02 16:18:22.123 I/VehicleDash( 812): draw avg 9.1 ms\r\n'
-               '11-02 16:18:23.000 I/VNCarPlayHub( 901): bt peer 00:1A:7D:DA:71:13 name Galaxy 010-1234-5678 kim@example.com\r\n')*2000,end='')
+               '11-02 16:18:23.000 I/G70CarPlayHub( 901): bt peer 00:1A:7D:DA:71:13 name Galaxy 010-1234-5678 kim@example.com\r\n')*2000,end='')

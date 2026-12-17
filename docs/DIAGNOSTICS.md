@@ -2,7 +2,7 @@
 
 [Documentation](README.md)
 
-Unreleased source candidate, 2026-11-02. Both apps initialize [ErrorLog](../shared/src/com/veloster/diagnostics/ErrorLog.java) from their Application before Activities, Services and receivers start. Uncaught Java exceptions are passed to the previous Android exception handler after a best-effort write; logging failure does not suppress that handler. Vehicle subscription/cleanup failures and shortcut start/notification/overlay failures also write records.
+Unreleased source candidate, 2026-11-02. Both apps initialize [ErrorLog](../shared/src/com/github/shariest/g70/diagnostics/ErrorLog.java) from their Application before Activities, Services and receivers start. Uncaught Java exceptions are passed to the previous Android exception handler after a best-effort write; logging failure does not suppress that handler. Vehicle subscription/cleanup failures and shortcut start/notification/overlay failures also write records.
 
 Each app retains at most two files of 32 KiB each in its own internal files directory:
 
@@ -11,18 +11,18 @@ files/diagnostics/errors.log
 files/diagnostics/errors.previous.log
 ```
 
-Records include a `VN-ERROR 1` header, wall-clock timestamp, fixed source label, exception class and bounded class/method/line frames (up to three causes and twelve frames per cause). Exception messages, media titles, device identifiers and telemetry payloads are not added to these files. Existing Android logcat behavior is separate. There is no public-storage copy, permission broadening, automatic upload or network endpoint.
+Records include a `G70-ERROR 1` header, wall-clock timestamp, fixed source label, exception class and bounded class/method/line frames (up to three causes and twelve frames per cause). Exception messages, media titles, device identifiers and telemetry payloads are not added to these files. Existing Android logcat behavior is separate. There is no public-storage copy, permission broadening, automatic upload or network endpoint.
 
 A small append closes the file, and rotation retains the preceding file. This is best-effort diagnostic persistence, not a crash-proof transaction log: hard power loss, native crashes, early Application failures and resource exhaustion may leave no record. Device wall time can also be wrong.
 
 For a deliberately connected test device, the debuggable candidate permits an attempted read via `run-as`. Replace `SERIAL` with the selected device, and substitute `errors.previous.log` to read the older file:
 
 ```sh
-adb -s SERIAL shell run-as com.veloster.dashboard cat files/diagnostics/errors.log
-adb -s SERIAL shell run-as com.veloster.carplayhub cat files/diagnostics/errors.log
+adb -s SERIAL shell run-as com.github.shariest.g70.dashboard cat files/diagnostics/errors.log
+adb -s SERIAL shell run-as com.github.shariest.g70.carplayhub cat files/diagnostics/errors.log
 ```
 
-These are read-only examples, not steps executed by the review. `run-as` availability on the target remains unverified. A missing file may mean no error was recorded; `run-as`/permission errors are not evidence of an empty log. Older Android ADB shell exit codes can be misleading: inspect the output for actual `VN-ERROR 1` records.
+These are read-only examples, not steps executed by the review. `run-as` availability on the target remains unverified. A missing file may mean no error was recorded; `run-as`/permission errors are not evidence of an empty log. Older Android ADB shell exit codes can be misleading: inspect the output for actual `G70-ERROR 1` records.
 
 Host tests verify message omission, rotation bounds, recreation, unavailable storage, bounded stack formatting and forwarding the original error. Vehicle persistence across power-off remains unverified.
 

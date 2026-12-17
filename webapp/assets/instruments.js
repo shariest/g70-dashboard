@@ -17,7 +17,7 @@ const Instruments=(()=>{
  let values=empty(),samples=[],minutes=1,current=0,active=false;
  const fmt=i=>values[i]==null?'—':i===22||i===23?(values[i]?'OFF':'ON'):i===24?(values[i]?'WARN':'OK'):values[i].toFixed([3,9,10,13].includes(i)?2:[7,8].includes(i)?1:0);
  const target=()=>values[31]??6000;
- const configKey='vn.meters.1';
+ const configKey='g70.meters.1';
  const defaults={1:[4,5],2:[1,0,6,4,5,7,9,10,16,17,3,8],3:[4,5,8]};
  const choices={},styles=defaults[2].map((_,i)=>i<3?0:2);
  let dense=false;
@@ -345,7 +345,7 @@ const Instruments=(()=>{
  }
  const faces=[['전체 조망',overview],['F1',formula],['게이지',gauges],['그래프',graphs],
               ['퍼포먼스',performanceFace],['타코',tacho],['나이트',night],['레트로 VFD',vfd]];
- const pref='vn.portrait.face';
+ const pref='g70.portrait.face';
  try{current=Math.max(0,faces.findIndex(([name])=>name===localStorage.getItem(pref)))}catch{}
  // Use the same transform as the canvas, including letterboxing and the graph toolbar.
  let hit=null;

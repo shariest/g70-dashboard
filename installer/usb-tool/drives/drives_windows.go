@@ -160,22 +160,22 @@ if (-not ($d | Where-Object { FILTER })) { throw 'USB 디스크가 아닙니다'
 if ([int64]$d.Size -ne SIZE) { throw '디스크가 바뀌었습니다' }
 if ($d.IsOffline) { Set-Disk -Number NUM -IsOffline $false }
 if ($d.IsReadOnly) { Set-Disk -Number NUM -IsReadOnly $false }
-Write-Output 'VNSTEP clear'
+Write-Output 'G70STEP clear'
 if ([string]$d.PartitionStyle -ne 'RAW') { Clear-Disk -Number NUM -RemoveData -RemoveOEM -Confirm:$false }
-Write-Output 'VNSTEP init'
+Write-Output 'G70STEP init'
 # Clear-Disk leaves a removable stick MBR (Windows cannot make removable media RAW) and Initialize-Disk refuses a disk
 # that is already initialized, so look again: initialize a RAW disk, convert a GPT one, keep an (empty) MBR one.
 $style = [string](Get-Disk -Number NUM).PartitionStyle
 if ($style -eq 'RAW') { Initialize-Disk -Number NUM -PartitionStyle MBR }
 elseif ($style -ne 'MBR') { Set-Disk -Number NUM -PartitionStyle MBR }
-Write-Output 'VNSTEP partition'
+Write-Output 'G70STEP partition'
 if ([int64]$d.Size -gt 32000MB) { $p = New-Partition -DiskNumber NUM -Size 32000MB -MbrType FAT32 }
 else { $p = New-Partition -DiskNumber NUM -UseMaximumSize -MbrType FAT32 }
-Write-Output 'VNSTEP format'
+Write-Output 'G70STEP format'
 Format-Volume -Partition $p -FileSystem FAT32 -NewFileSystemLabel 'LABEL' -Confirm:$false -Force | Out-Null
-Write-Output 'VNSTEP letter'
+Write-Output 'G70STEP letter'
 $p | Add-PartitionAccessPath -AssignDriveLetter
-Write-Output 'VNSTEP done'
+Write-Output 'G70STEP done'
 `
 
 func format(d Drive, p Progress) error {

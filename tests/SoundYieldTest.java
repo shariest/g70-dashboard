@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 /** 안내·통화 양보: the path opens, ducks or steps aside for the head unit's voices and comes back; our own MICOM
  *  events are told from the navigation's; the listener code table and 속도 따라 키우기. */

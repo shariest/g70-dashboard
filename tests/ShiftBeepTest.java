@@ -1,4 +1,4 @@
-import com.veloster.vehicle.ShiftGuide;
+import com.github.shariest.g70.vehicle.ShiftGuide;
 
 /** Optional shift beep timing: one beep per rising edge of the shift cue, none again within 1.5 s. */
 public final class ShiftBeepTest {

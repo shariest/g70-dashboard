@@ -19,7 +19,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "menu-entry" / "profile.json"
 MENU_ORDER = ("downloadmenu", "allmenu")
-COMPANIONS = ("com.veloster.dashboard", "com.veloster.carplayhub")
+COMPANIONS = ("com.github.shariest.g70.dashboard", "com.github.shariest.g70.carplayhub")
 REMOTE_PATH = re.compile(r"/(?:system|data)/(?:[A-Za-z0-9_+.\-]+/)*[A-Za-z0-9_+.\-]+\.apk")
 
 
@@ -289,7 +289,7 @@ def success(output, remote=None):
 
 
 def install_one(adb, package, artifact, journal, label):
-    remote = "/data/local/tmp/vn-menu-" + uuid.uuid4().hex + ".apk"
+    remote = "/data/local/tmp/g70-menu-" + uuid.uuid4().hex + ".apk"
     folder = journal.directory / "verification" / label
     folder.mkdir(parents=True)
     stage = "upload"
@@ -412,11 +412,11 @@ def main(argv=None):
         print(journal.data["status"] + ": " + str(journal.path))
         if args.action == "install" and not args.check:
             print("Now leave the menus, return HOME, then All menus > page 2 > Information > My Apps.")
-            print("Check that both My Apps and N Dashboard open; also verify reopening after a normal reboot while parked.")
+            print("Check that both My Apps and G70 Dashboard open; also verify reopening after a normal reboot while parked.")
         if args.action == "install-apps" and not args.check:
             print("Apps installed. Open My Apps now while the PC is connected:")
             print(shlex.join([args.adb, "-s", args.serial, "shell", "am", "start", "-n",
-                              "com.veloster.carplayhub/.HubActivity"]))
+                              "com.github.shariest.g70.carplayhub/.HubActivity"]))
             print("In My Apps, enable Quick entry (실행 바로가기) and check that its shortcut opens the app outside this screen.")
             print("Also verify reopening after a normal reboot while parked. Installation alone adds no factory home icon.")
         return 0

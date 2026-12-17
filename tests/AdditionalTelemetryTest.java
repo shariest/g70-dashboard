@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.Telemetry;
 
 public class AdditionalTelemetryTest {
     static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}

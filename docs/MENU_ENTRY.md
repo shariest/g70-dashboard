@@ -10,7 +10,7 @@ The menu route was checked on the car on 2026-10-20. The public reconstruction a
 
 ## Requirements
 
-- The [app installation](INSTALL_EN.md) must succeed first: current N Dashboard and My Apps installed, with My Apps opening through ADB.
+- The [app installation](INSTALL_EN.md) must succeed first: current G70 Dashboard and My Apps installed, with My Apps opening through ADB.
 - Product `jsn_kr`, API 17, incremental `eng.vmadmin.20250902.081552`; exact factory APK, ODEX and framework identities in [profile.json](../menu-entry/profile.json). Another build number only prints a warning; a different product, API level or any factory hash mismatch stops the procedure. Never edit the hashes to force compatibility.
 - Python 3.9+, JDK 17 and ADB on the computer. New output/backup directories at every step. Keep all captured originals, keys and generated OEM APKs private.
 - The generated updates use the same public AOSP platform test certificate as these exact factory APKs. This does not establish signing compatibility for other vehicles or OTA updates.
@@ -21,8 +21,8 @@ Commands below use bash/zsh. On Windows use `py -3` and substitute the serial di
 
 ```sh
 adb devices -l
-VN_SERIAL='YOUR_DEVICE_SERIAL'
-python3 scripts/menu_entry.py capture --serial "$VN_SERIAL" --out private-backups/menu-originals-01
+G70_SERIAL='YOUR_DEVICE_SERIAL'
+python3 scripts/menu_entry.py capture --serial "$G70_SERIAL" --out private-backups/menu-originals-01
 ```
 
 This reads the installed/system menu APKs, paired ODEX files and the pinned framework files. It makes no vehicle changes. Unknown active menu updates are backed up but not replaced. If a previous local bundle is already installed, pass `--bundle` pointing to that same bundle to recognize it. The original research vehicle's reviewed historical menu updates are also explicitly recognized by hash.
@@ -62,7 +62,7 @@ Fallback APKs preserve original code/resources but are **not byte-identical fact
 Reconnect the same head unit if needed, park, and verify the screen is available. Optional `--check` performs preflight/backups only; use another new backup directory for the subsequent real installation.
 
 ```sh
-python3 scripts/menu_entry.py install --serial "$VN_SERIAL" \
+python3 scripts/menu_entry.py install --serial "$G70_SERIAL" \
   --bundle build/menu-bundle-01 --backup private-backups/menu-install-01 --parked
 ```
 
@@ -74,7 +74,7 @@ The tool checks the target, original APK/ODEX identities, current apps, known me
 
 1. Leave the menu and return HOME, then reopen All menus.
 2. Find **Information (정보)**, previously page 2 on the research car, and open **My Apps (내 앱)**.
-3. Tap **N Dashboard (N 계기판)**, return HOME, and repeat using screen controls only.
+3. Tap **G70 Dashboard (G70 계기판)**, return HOME, and repeat using screen controls only.
 4. During a normal parked shutdown/restart, verify the same route again. This is a required per-vehicle check, not a result already established by the new tooling.
 
 If a menu has not refreshed, retain ADB access and the original route. Do not force-reboot merely to guess whether installation worked. The [Quick entry](QUICK_ENTRY.md) path is independent and can still be used if enabled.
@@ -84,8 +84,8 @@ If a menu has not refreshed, retain ADB access and the original route. Do not fo
 Use the **same bundle** and a **new backup directory**:
 
 ```sh
-python3 scripts/menu_entry.py restore --serial "$VN_SERIAL" \
+python3 scripts/menu_entry.py restore --serial "$G70_SERIAL" \
   --bundle build/menu-bundle-01 --backup private-backups/menu-restore-01 --parked
 ```
 
-Restore checks known installed versions and installs the original-code fallback at versionCode 2, AllMenu first and DownloadMenu second. My Apps/N Dashboard need not still be installed. It does not uninstall factory apps, remove their data, or downgrade to the old versionCode 1 APK. A disconnect during recovery is recorded as incomplete; reconnect and rerun with a new backup directory after inspecting the receipt. If an unknown update or target mismatch is found, stop and retain the backups for analysis.
+Restore checks known installed versions and installs the original-code fallback at versionCode 2, AllMenu first and DownloadMenu second. My Apps/G70 Dashboard need not still be installed. It does not uninstall factory apps, remove their data, or downgrade to the old versionCode 1 APK. A disconnect during recovery is recorded as incomplete; reconnect and rerun with a new backup directory after inspecting the receipt. If an unknown update or target mismatch is found, stop and retain the backups for analysis.

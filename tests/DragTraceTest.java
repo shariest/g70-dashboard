@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 public final class DragTraceTest {
     private static Telemetry.Sample gear(int value,long age){

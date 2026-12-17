@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/internal/testbundle"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/internal/testbundle"
 )
 
 func init() { Key = &testbundle.Key().PublicKey }
@@ -14,9 +14,9 @@ func init() { Key = &testbundle.Key().PublicKey }
 func TestWriteReplacesOldBundle(t *testing.T) {
 	mount := t.TempDir()
 	testbundle.WriteDir(mount, testbundle.Files("1.15.0", 35, 21))
-	os.WriteFile(filepath.Join(mount, "vn-update", "stale.txt"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(mount, "g70-update", "stale.txt"), []byte("x"), 0o644)
 	os.WriteFile(filepath.Join(mount, "keep.mp3"), []byte("music"), 0o644)
-	os.WriteFile(filepath.Join(mount, "._vn-update"), []byte("appledouble"), 0o644)
+	os.WriteFile(filepath.Join(mount, "._g70-update"), []byte("appledouble"), 0o644)
 	if st := ReadStick(mount); st.State != "ok" || st.Release != "1.15.0" {
 		t.Fatalf("%+v", st)
 	}
@@ -30,13 +30,13 @@ func TestWriteReplacesOldBundle(t *testing.T) {
 	if m.Release != "1.16.0" || ReadStick(mount).Release != "1.16.0" {
 		t.Fatal("not replaced")
 	}
-	if _, err := os.Stat(filepath.Join(mount, "vn-update", "stale.txt")); err == nil {
+	if _, err := os.Stat(filepath.Join(mount, "g70-update", "stale.txt")); err == nil {
 		t.Fatal("old folder content kept")
 	}
-	if _, err := os.Stat(filepath.Join(mount, "._vn-update")); err == nil {
+	if _, err := os.Stat(filepath.Join(mount, "._g70-update")); err == nil {
 		t.Fatal("AppleDouble file left")
 	}
-	if _, err := os.Stat(filepath.Join(mount, "vn-update.part")); err == nil {
+	if _, err := os.Stat(filepath.Join(mount, "g70-update.part")); err == nil {
 		t.Fatal("part folder left")
 	}
 	if b, _ := os.ReadFile(filepath.Join(mount, "keep.mp3")); string(b) != "music" {

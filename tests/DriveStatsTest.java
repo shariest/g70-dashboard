@@ -1,4 +1,4 @@
-import com.veloster.vehicle.DriveStats;
+import com.github.shariest.g70.vehicle.DriveStats;
 
 /** Synthetic sample streams for the session records: runs, peaks, cool-down, warm-up and the G trail. */
 public final class DriveStatsTest {

@@ -1,9 +1,9 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
-import com.veloster.carplayhub.usb.UsbBundle;
-import static com.veloster.dashboard.ReleaseFile.*;
+import com.github.shariest.g70.carplayhub.usb.UsbBundle;
+import static com.github.shariest.g70.dashboard.ReleaseFile.*;
 
 /** No internet. Public 1.18.1 ZIP headers, signed manifest and signature, no APK payload. */
 public final class OtaCheck {
@@ -24,7 +24,7 @@ public final class OtaCheck {
     private static void usageCheck()throws Exception{
         java.net.URL url=new java.net.URL("https://github.com/abc?q=test");
         String headers="GET /abc?q=test HTTP/1.1\r\nHost: github.com\r\nRange: bytes=1-2\r\n"
-            +"User-Agent: N-Dashboard\r\nAccept: */*\r\n\r\n";
+            +"User-Agent: G70-Dashboard\r\nAccept: */*\r\n\r\n";
         assert ReleaseHttp.requestBytes(url,"1-2")==headers.getBytes("US-ASCII").length;
         InternetUsage first=new InternetUsage(),second=new InternetUsage();
         assert first.count(new ByteArrayInputStream(new byte[0]),100).read()==-1;

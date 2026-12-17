@@ -108,7 +108,7 @@ func List() ([]Drive, error) {
 	return out, nil
 }
 
-// format erases the whole stick: one MBR partition, FAT32, label VNUPDATE (newfs_msdos through diskutil; any size).
+// format erases the whole stick: one MBR partition, FAT32, label G70UPDATE (newfs_msdos through diskutil; any size).
 // diskutil's output lines are read as they come and reported as steps.
 func format(d Drive, p Progress) error {
 	c := exec.Command("/usr/sbin/diskutil", "eraseDisk", "FAT32", Label, "MBRFormat", "/dev/"+d.ID)

@@ -3,7 +3,7 @@
 // The vehicle sends progress along a known course. Never infer a position from speed.
 const Circuit=(()=>{
  const tracks=__TRACKS__;
- const board=$('trackBoard'),box=$('trackPlot'),svg=$('course'),key='vn.circuit';
+ const board=$('trackBoard'),box=$('trackPlot'),svg=$('course'),key='g70.circuit';
  let selected=0;
  try{selected=Math.max(0,tracks.findIndex(t=>t.id===localStorage.getItem(key)))}catch{}
  function shape(parent,name,attrs){

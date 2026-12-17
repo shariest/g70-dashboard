@@ -10,7 +10,7 @@
 
 ## 준비
 
-- 먼저 [앱 설치](INSTALL.md)를 완료하고 ADB로 최신 ‘내 앱’과 N 계기판이 열리는지 확인합니다.
+- 먼저 [앱 설치](INSTALL.md)를 완료하고 ADB로 최신 ‘내 앱’과 G70 계기판이 열리는지 확인합니다.
 - 대상은 `jsn_kr`, API 17, `eng.vmadmin.20250902.081552`입니다. 원본 APK·ODEX·프레임워크도 [프로필](../menu-entry/profile.json) 해시와 일치해야 합니다. 빌드 번호만 다르면 경고 후 진행하고, 제품·API가 다르거나 원본 해시가 하나라도 다르면 중단합니다. 해시를 바꿔 우회하지 않습니다.
 - PC에 Python 3.9 이상, JDK 17, ADB가 필요합니다. 단계마다 새 출력·백업 폴더를 지정합니다.
 - 예시는 bash/zsh입니다. Windows는 `py -3`과 실제 일련번호를 직접 사용하고, 가상환경 Python 경로를 `.menu-venv\Scripts\python.exe`로 바꿉니다.
@@ -19,8 +19,8 @@
 
 ```sh
 adb devices -l
-VN_SERIAL='YOUR_DEVICE_SERIAL'
-python3 scripts/menu_entry.py capture --serial "$VN_SERIAL" --out private-backups/menu-originals-01
+G70_SERIAL='YOUR_DEVICE_SERIAL'
+python3 scripts/menu_entry.py capture --serial "$G70_SERIAL" --out private-backups/menu-originals-01
 ```
 
 순정/활성 메뉴 APK, ODEX, 필요한 프레임워크를 읽어 확인합니다. 알 수 없는 기존 메뉴 수정본은 백업 후 중단합니다. 본인이 이전에 만든 묶음을 설치했다면 `--bundle`로 같은 묶음을 지정합니다. 연구 차량에서 검토한 과거 수정본은 해시로 별도 인식합니다.
@@ -56,7 +56,7 @@ python3 scripts/prepare_menu_tools.py --out build/menu-tools-01
 정차·화면 확인 상태에서 같은 차량에 연결합니다. `--check`를 추가하면 백업·확인만 하며, 실제 적용 때는 또 다른 새 백업 폴더를 사용합니다.
 
 ```sh
-python3 scripts/menu_entry.py install --serial "$VN_SERIAL" \
+python3 scripts/menu_entry.py install --serial "$G70_SERIAL" \
   --bundle build/menu-bundle-01 --backup private-backups/menu-install-01 --parked
 ```
 
@@ -68,7 +68,7 @@ python3 scripts/menu_entry.py install --serial "$VN_SERIAL" \
 
 1. 메뉴를 나와 홈으로 돌아간 뒤 전체 메뉴를 다시 엽니다.
 2. **정보 → 내 앱**을 엽니다. 연구 차량에서는 2페이지였으며 위치가 달라질 수 있습니다.
-3. **N 계기판**을 열고, 홈에 돌아온 후 PC 없이 다시 엽니다.
+3. **G70 계기판**을 열고, 홈에 돌아온 후 PC 없이 다시 엽니다.
 4. 정차 상태에서 자연스러운 완전 종료·재시동 후 같은 경로를 확인합니다. 이번 도구 공개만으로 다른 차량의 재부팅 시험이 완료된 것은 아닙니다.
 
 갱신이 안 됐다고 추측으로 강제 재부팅하지 말고 ADB와 복구 경로를 유지합니다. 켜 둔 [실행 바로가기](QUICK_ENTRY_ko.md)는 순정 메뉴와 별개로 사용할 수 있습니다.
@@ -78,8 +78,8 @@ python3 scripts/menu_entry.py install --serial "$VN_SERIAL" \
 **적용에 쓴 같은 묶음**과 **새 백업 폴더**를 지정합니다.
 
 ```sh
-python3 scripts/menu_entry.py restore --serial "$VN_SERIAL" \
+python3 scripts/menu_entry.py restore --serial "$G70_SERIAL" \
   --bundle build/menu-bundle-01 --backup private-backups/menu-restore-01 --parked
 ```
 
-알려진 설치본인지 검사하고 같은 versionCode 2의 원래 코드 복구본을 AllMenu → DownloadMenu 순서로 설치합니다. ‘내 앱’·N 계기판이 남아 있을 필요는 없습니다. 순정 앱 제거·데이터 삭제·versionCode 1로 강제 다운그레이드는 하지 않습니다. 중간에 연결이 끊기면 미완료로 기록하며, 재연결 후 기록을 확인하고 새 백업 폴더로 다시 진행합니다. 알 수 없는 설치본이나 대상 불일치가 나오면 중단하고 분석용 백업을 보존합니다.
+알려진 설치본인지 검사하고 같은 versionCode 2의 원래 코드 복구본을 AllMenu → DownloadMenu 순서로 설치합니다. ‘내 앱’·G70 계기판이 남아 있을 필요는 없습니다. 순정 앱 제거·데이터 삭제·versionCode 1로 강제 다운그레이드는 하지 않습니다. 중간에 연결이 끊기면 미완료로 기록하며, 재연결 후 기록을 확인하고 새 백업 폴더로 다시 진행합니다. 알 수 없는 설치본이나 대상 불일치가 나오면 중단하고 분석용 백업을 보존합니다.

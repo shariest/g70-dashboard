@@ -1,6 +1,6 @@
-import com.veloster.vehicle.Telemetry;
-import com.veloster.vehicle.Tiles;
-import com.veloster.vehicle.VehicleProfile;
+import com.github.shariest.g70.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.Tiles;
+import com.github.shariest.g70.vehicle.VehicleProfile;
 
 /** The floating window's signal list on the Veloster N build: only what this build receives. */
 public class TilesTest {

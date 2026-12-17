@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -8,7 +8,7 @@ import android.graphics.drawable.StateListDrawable;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
-import static com.veloster.dashboard.Ota.State;
+import static com.github.shariest.g70.dashboard.Ota.State;
 
 /** No remote intent can supply a file, package name or installation action. */
 public final class OtaScreen extends Activity implements Runnable {
@@ -114,7 +114,7 @@ public final class OtaScreen extends Activity implements Runnable {
         }});
         if((last==State.ERROR||last==State.CURRENT)&&Ota.address!=null)button("다시 확인",true,new Runnable(){public void run(){Ota.check();}});
         if(last==State.DONE)button("계기판 열기",true,new Runnable(){public void run(){
-            Intent i=getPackageManager().getLaunchIntentForPackage("com.veloster.dashboard");
+            Intent i=getPackageManager().getLaunchIntentForPackage("com.github.shariest.g70.dashboard");
             if(i!=null)startActivity(i);finish();
         }});
     }

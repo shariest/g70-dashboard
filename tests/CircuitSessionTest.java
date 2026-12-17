@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 /** A 1 Hz synthetic drive on every bundled centreline, including both KIC layouts. */
 public final class CircuitSessionTest {

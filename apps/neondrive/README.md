@@ -1,11 +1,11 @@
 # Neon Drive / 네온 드라이브
 
-N 계기판의 `네온 드라이브` 화면 소스입니다. 따로 설치하는 단독 앱은 없습니다. 계기판 빌드(`scripts/build.py dashboard`)가 이 폴더의 소스를 함께 넣습니다.
+G70 계기판의 `네온 드라이브` 화면 소스입니다. 따로 설치하는 단독 앱은 없습니다. 계기판 빌드(`scripts/build.py dashboard`)가 이 폴더의 소스를 함께 넣습니다.
 
 80년대 네온 시티팝 분위기의 직선 고속도로를 달리는 스크린세이버형 화면입니다. 게임이 아니며, 화면 속 벨로스터 N이 실제 차량의 **가속페달·브레이크·좌우 방향지시등·비상등·조향**과 속도를 따라 움직입니다. 핸들을 돌리면 도로가 그쪽으로 휘고(주행 중) 차체가 기웁니다.
 
 - 입력: 계기판과 같은 수신 전용 `hscan_mux` 소켓만 사용합니다. OEM `automotive` 라이브러리, 진단 요청, 소켓 쓰기가 없습니다. `jsn_kr` 내비가 아니면 소켓을 열지 않고 데모를 재생합니다. 빌드 번호가 `250902`가 아니어도 소켓은 열며, 수신 형식이 다르면 값을 버리고 `NO SIGNAL`로 남습니다(데모 모드 끄기는 항상 됩니다).
-- 신호: CLU11 속도, EMS12 페달·브레이크 스위치, ESP12 제동 압력, SAS11 조향각, CGW1 방향지시등·비상등 스위치·하향등. 바이트/비트 배치는 `src/com/veloster/neondrive/DriveSignals.java` 주석에 있습니다.
+- 신호: CLU11 속도, EMS12 페달·브레이크 스위치, ESP12 제동 압력, SAS11 조향각, CGW1 방향지시등·비상등 스위치·하향등. 바이트/비트 배치는 `src/com/github/shariest/g70/neondrive/DriveSignals.java` 주석에 있습니다.
 - 조작: 탭=HUD·돌아가기 버튼 표시, 1.2초 길게 누르기=데모 강제 켜기/끄기, 뒤로=이전 계기판 화면.
 - 빌드: 계기판에 포함(`python3 scripts/build.py dashboard ...`). 테스트: `python3 scripts/test.py`(`tests/NeonDriveTest.java`). 미리보기: `tests/neondrive-preview/`의 Java2D 대역으로 실제 렌더러를 PNG/GIF로 그립니다.
 
@@ -17,5 +17,5 @@ N 계기판의 `네온 드라이브` 화면 소스입니다. 따로 설치하는
 
 ```sh
 java apps/neondrive/art/SpriteForge.java apps/neondrive/art/veloster-n-sheet-qwen.png \
-  apps/neondrive/res/drawable-nodpi/car_sprites.png apps/neondrive/src/com/veloster/neondrive/CarSprite.java 0.32 32
+  apps/neondrive/res/drawable-nodpi/car_sprites.png apps/neondrive/src/com/github/shariest/g70/neondrive/CarSprite.java 0.32 32
 ```

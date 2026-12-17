@@ -1,8 +1,8 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.io.*;
 import java.net.*;
-import static com.veloster.dashboard.DriveLoop.State.*;
+import static com.github.shariest.g70.dashboard.DriveLoop.State.*;
 
 /** JVM tests. No Bluetooth, external lookup, traffic or process execution. */
 public final class AutoCheck {

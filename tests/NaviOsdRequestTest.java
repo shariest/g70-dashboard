@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 /** The navigation OSD requests the dashboard takes over (NaviOsd) and the ones it leaves to the navigation. */
 public class NaviOsdRequestTest {

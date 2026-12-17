@@ -28,7 +28,7 @@ FORBIDDEN = re.compile(
     r"InMemoryDexClassLoader|System\.load(Library)?\(|Runtime\.getRuntime\(\)\.exec")
 # The only process the car apps start: the OEM setuid helper, one place in the source (FontManager.root), for
 # 설정 → 글꼴 and 설정 → 내비 → 내비 패치.
-ROOT_USE = ("shared/src/com/veloster/vehicle/FontManager.java",)
+ROOT_USE = ("shared/src/com/github/shariest/g70/vehicle/FontManager.java",)
 
 
 def declared(manifest):
@@ -73,7 +73,7 @@ class SecurityPolicyTest(unittest.TestCase):
 
     def test_embedded_web_is_read_only_for_drive_modes(self):
         manifest = (ROOT / "apps/dashboard/AndroidManifest.xml").read_text()
-        self.assertIn('name="com.veloster.dashboard.WebSession" android:exported="false"', manifest)
+        self.assertIn('name="com.github.shariest.g70.dashboard.WebSession" android:exported="false"', manifest)
         for path in java_files("webapp/src", "apps/dashboard/src"):
             text = path.read_text("utf-8")
             self.assertNotIn("setIndividualDriveMode", text, path)
@@ -86,7 +86,7 @@ class SecurityPolicyTest(unittest.TestCase):
     def test_native_pan_and_update_boundary(self):
         manifest = (ROOT / "apps/dashboard/AndroidManifest.xml").read_text()
         for component in ("AutoPan", "PanPanel", "OtaScreen", "Wake"):
-            self.assertIn('name="com.veloster.dashboard.' + component + '" android:exported="false"', manifest)
+            self.assertIn('name="com.github.shariest.g70.dashboard.' + component + '" android:exported="false"', manifest)
         native = list(java_files("pan/src"))
         self.assertEqual({p.name for p in native if "ProcessBuilder" in p.read_text()},
                          {"NetGuard.java", "ReleaseHttp.java"})
@@ -103,7 +103,7 @@ class SecurityPolicyTest(unittest.TestCase):
         self.assertIn('need(parked(),"PARK")', (ROOT / "pan/src/Ota.java").read_text())
 
     def test_phone_installer_talks_only_to_github(self):
-        src = (ROOT / "installer/android/src/com/veloster/installer/Flow.java").read_text("utf-8")
+        src = (ROOT / "installer/android/src/com/github/shariest/g70/installer/Flow.java").read_text("utf-8")
         hosts = set(re.findall(r'"https?://([^/"]+)', src))
         self.assertTrue(hosts)
         self.assertLessEqual(hosts, {"github.com", "api.github.com", "raw.githubusercontent.com"}, hosts)

@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.veloster.dashboard" android:versionCode="44" android:versionName="1.19.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.github.shariest.g70.dashboard" android:versionCode="44" android:versionName="1.19.1">
     <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="17" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.BLUETOOTH" />
@@ -14,27 +14,27 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- 설정 → 글꼴: the reboot a system font change needs (the same request as My Apps → 강제 재시작) -->
     <uses-permission android:name="android.permission.REBOOT" />
-    <application android:name="com.veloster.diagnostics.DiagnosticApplication" android:label="@string/app_name" android:allowBackup="false" android:debuggable="true" android:theme="@android:style/Theme.Holo.NoActionBar" android:largeHeap="true">
+    <application android:name="com.github.shariest.g70.diagnostics.DiagnosticApplication" android:label="@string/app_name" android:allowBackup="false" android:debuggable="true" android:theme="@android:style/Theme.Holo.NoActionBar" android:largeHeap="true">
         <uses-library android:name="automotive" android:required="true" />
-        <activity android:name="com.veloster.dashboard.DashboardActivity" android:exported="true" android:screenOrientation="landscape" android:launchMode="singleTop">
+        <activity android:name="com.github.shariest.g70.dashboard.DashboardActivity" android:exported="true" android:screenOrientation="landscape" android:launchMode="singleTop">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
-        <activity android:name="com.veloster.dashboard.PanPanel" android:exported="false" android:launchMode="singleTop" android:screenOrientation="landscape" android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen" />
-        <activity android:name="com.veloster.dashboard.OtaScreen" android:exported="false" android:launchMode="singleTop" android:screenOrientation="landscape" android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen" />
-        <service android:name="com.veloster.dashboard.AutoPan" android:exported="false" />
-        <receiver android:name="com.veloster.dashboard.Wake" android:exported="false">
+        <activity android:name="com.github.shariest.g70.dashboard.PanPanel" android:exported="false" android:launchMode="singleTop" android:screenOrientation="landscape" android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen" />
+        <activity android:name="com.github.shariest.g70.dashboard.OtaScreen" android:exported="false" android:launchMode="singleTop" android:screenOrientation="landscape" android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen" />
+        <service android:name="com.github.shariest.g70.dashboard.AutoPan" android:exported="false" />
+        <receiver android:name="com.github.shariest.g70.dashboard.Wake" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
                 <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
                 <action android:name="android.bluetooth.adapter.action.STATE_CHANGED" />
             </intent-filter>
         </receiver>
-        <service android:name="com.veloster.dashboard.WebSession" android:exported="false" />
-        <service android:name="com.veloster.dashboard.FloatService" android:exported="false" />
+        <service android:name="com.github.shariest.g70.dashboard.WebSession" android:exported="false" />
+        <service android:name="com.github.shariest.g70.dashboard.FloatService" android:exported="false" />
         <!-- 설정 → 내비 → 내비 패치: rewrites the head unit's own navigation in its own process (framework odex files read whole) -->
-        <service android:name="com.veloster.navipatch.NaviPatchService" android:exported="false" android:process=":navipatch" />
-        <receiver android:name="com.veloster.dashboard.BootReceiver" android:exported="true">
-            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="com.veloster.dashboard.FLOAT_START" /></intent-filter>
+        <service android:name="com.github.shariest.g70.navipatch.NaviPatchService" android:exported="false" android:process=":navipatch" />
+        <receiver android:name="com.github.shariest.g70.dashboard.BootReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="com.github.shariest.g70.dashboard.FLOAT_START" /></intent-filter>
         </receiver>
     </application>
 </manifest>

@@ -7,15 +7,15 @@
   무서명 .exe 가 SmartScreen/백신에 막히던 문제를 없애려고 배치 + PowerShell 로 바꿨다. powershell.exe 는
   Microsoft 서명본이라 SmartScreen 평판 차단이 없고, .cmd 는 파란 차단창 없이 노란 경고 한 번만 뜬다.
 
-  앱 파일: 설치기 ZIP에 든 N-Dashboard-API17.apk · My-Apps-API17.apk 만 설치한다. 옆의 bundle.txt(scripts/apk_info.py가 만듦)에
+  앱 파일: 설치기 ZIP에 든 G70-Dashboard-API17.apk · My-Apps-API17.apk 만 설치한다. 옆의 bundle.txt(scripts/apk_info.py가 만듦)에
   적힌 패키지·SHA-256과 다르면 설치하지 않는다. 앱을 인터넷에서 받지 않는다(adb가 없을 때만 받음). 테스트 버전은 'test' 사전 배포의 다른 ZIP.
   테스트 인자: -AdbPath <adb 경로>  -Yes(확인 모두 예, 대기/프롬프트 생략)  -Uninstall(두 앱 삭제)
               -Diag(설치하지 않고 진단 기록 파일만 만든다)
   창 설치기(gui.ps1)용: -Gui  묻지 않고(Enter 대기 없음) 차를 스스로 기다리며, 줄 단위로 찍고 아래 상태 줄을 낸다.
                  @@STEP <제목>  @@WAIT <초> <안내>  @@ASK <질문>(표준 입력에서 y/n 한 줄을 읽음)  @@FILE <경로>  @@DONE ok|fail <내용>
   업데이트: -CheckUpdate  최신 릴리스가 이 설치기보다 새것이면 '@@UPDATE <버전>' 한 줄만 찍는다(인터넷이 없으면 아무것도 안 찍음).
-            -Update  최신 릴리스의 vn-installer-windows.zip을 받아 SHA256SUMS.txt로 확인하고 %LOCALAPPDATA%\vn-installer\update\<버전>에
-                     푼다. -Gui면 '@@OPEN <새 N계기판설치.cmd>'를 찍고, 콘솔이면 새 설치.cmd를 연다. 시험용: VN_RELEASES(릴리스 주소)
+            -Update  최신 릴리스의 g70-installer-windows.zip을 받아 SHA256SUMS.txt로 확인하고 %LOCALAPPDATA%\g70-installer\update\<버전>에
+                     푼다. -Gui면 '@@OPEN <새 G70계기판설치.cmd>'를 찍고, 콘솔이면 새 설치.cmd를 연다. 시험용: G70_RELEASES(릴리스 주소)
 #>
 param([string]$AdbPath, [switch]$Yes, [switch]$Uninstall, [switch]$Diag, [switch]$Gui, [switch]$CheckUpdate, [switch]$Update)
 
@@ -74,10 +74,10 @@ $PT_URL = 'https://dl.google.com/android/repository/platform-tools-latest-window
 $USB_URL = 'https://dl.google.com/android/repository/usb_driver_r13-windows.zip'
 # APK를 폴더에서 못 찾으면 공개 배포 레포에서 받는다: 안정화 = 최신 정식 릴리스, 테스트 = 'test' 사전 배포(덮어쓰며 갱신).
 $Releases = 'https://github.com/reikop/veloster-n-dashboard/releases'
-if($env:VN_RELEASES){ $Releases = $env:VN_RELEASES.TrimEnd('/') }   # 시험용: 가짜 릴리스 서버
+if($env:G70_RELEASES){ $Releases = $env:G70_RELEASES.TrimEnd('/') }   # 시험용: 가짜 릴리스 서버
 $Apps = @(
-  [pscustomobject]@{ apk='N-Dashboard-API17.apk'; pkg='com.veloster.dashboard'; name='N 계기판' },
-  [pscustomobject]@{ apk='My-Apps-API17.apk';     pkg='com.veloster.carplayhub'; name="'내 앱'" }
+  [pscustomobject]@{ apk='G70-Dashboard-API17.apk'; pkg='com.github.shariest.g70.dashboard'; name='G70 계기판' },
+  [pscustomobject]@{ apk='My-Apps-API17.apk';     pkg='com.github.shariest.g70.carplayhub'; name="'내 앱'" }
 )
 $script:adbExe = $null
 # 차에 깔린 두 앱의 버전 한 줄.
@@ -87,7 +87,7 @@ function Versions {
     "$($_.name) " + $n
   }) -join ' · '
 }
-$LogDir = Join-Path $env:LOCALAPPDATA 'vn-installer'
+$LogDir = Join-Path $env:LOCALAPPDATA 'g70-installer'
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $Log = Join-Path $LogDir ("install_{0}.log" -f (Get-Date -Format yyyyMMdd_HHmmss))
 
@@ -164,7 +164,7 @@ function Stuck($where,$hint){
 function LatestVersion(){
   try {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
-    $r = [Net.HttpWebRequest]::Create("$Releases/latest"); $r.AllowAutoRedirect = $false; $r.Timeout = 8000; $r.UserAgent = 'vn-installer'
+    $r = [Net.HttpWebRequest]::Create("$Releases/latest"); $r.AllowAutoRedirect = $false; $r.Timeout = 8000; $r.UserAgent = 'g70-installer'
     $resp = $r.GetResponse(); $loc = [string]$resp.Headers['Location']; $resp.Close()
     if($loc -match '/tag/v(\d+\.\d+\.\d+)$'){ return $Matches[1] }
     Log "최신 릴리스 주소를 읽지 못함: $loc"
@@ -177,20 +177,20 @@ function DoUpdate([string]$v){
   Head "새 설치기 $v 받기"
   try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
   $up = Join-Path $LogDir 'update'; New-Item -ItemType Directory -Force -Path $up | Out-Null
-  $zip = Join-Path $up "vn-installer-windows-$v.zip"; $sums = Join-Path $up "SHA256SUMS-$v.txt"; $dir = Join-Path $up $v
-  Note "받는 중: $Releases/download/v$v/vn-installer-windows.zip" Gray
+  $zip = Join-Path $up "g70-installer-windows-$v.zip"; $sums = Join-Path $up "SHA256SUMS-$v.txt"; $dir = Join-Path $up $v
+  Note "받는 중: $Releases/download/v$v/g70-installer-windows.zip" Gray
   try {
-    Invoke-WebRequest -Uri "$Releases/download/v$v/vn-installer-windows.zip" -OutFile $zip -UseBasicParsing -TimeoutSec 120 -ErrorAction Stop
+    Invoke-WebRequest -Uri "$Releases/download/v$v/g70-installer-windows.zip" -OutFile $zip -UseBasicParsing -TimeoutSec 120 -ErrorAction Stop
     Invoke-WebRequest -Uri "$Releases/download/v$v/SHA256SUMS.txt" -OutFile $sums -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop
   } catch { Die "새 설치기를 받지 못했습니다: $($_.Exception.Message)" 2 }
-  $want = (Get-Content -LiteralPath $sums | Where-Object { $_ -match '^([0-9a-f]{64})\s+vn-installer-windows\.zip$' } | Select-Object -First 1) -replace '\s.*$',''
+  $want = (Get-Content -LiteralPath $sums | Where-Object { $_ -match '^([0-9a-f]{64})\s+g70-installer-windows\.zip$' } | Select-Object -First 1) -replace '\s.*$',''
   $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()
   if(-not $want -or $got -ne $want){ Remove-Item -LiteralPath $zip -ErrorAction SilentlyContinue; Die "받은 파일의 SHA-256이 릴리스 목록과 다릅니다(받은 것 $got). 설치기를 바꾸지 않았습니다." 2 }
   Note "SHA-256 확인: $got" DarkGray
   if(Test-Path -LiteralPath $dir){ Remove-Item -LiteralPath $dir -Recurse -Force }
   try { Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force -ErrorAction Stop } catch { Die "압축 해제 실패: $($_.Exception.Message)" 2 }
-  $gui = Join-Path $dir 'N계기판설치.cmd'
-  if(-not (Test-Path -LiteralPath $gui)){ Die "받은 설치기에 N계기판설치.cmd가 없습니다: $dir" 2 }
+  $gui = Join-Path $dir 'G70계기판설치.cmd'
+  if(-not (Test-Path -LiteralPath $gui)){ Die "받은 설치기에 G70계기판설치.cmd가 없습니다: $dir" 2 }
   Note "새 설치기: $dir" Green
   Note '이제 새 설치기를 엽니다. 예전 설치기 폴더는 지워도 됩니다.' Gray
   if($Gui){ Write-Host "@@OPEN $gui"; Done }
@@ -420,12 +420,12 @@ if($Diag){
     if($v.Count){ $v | ForEach-Object { [void]$sb.AppendLine($_) } } else { [void]$sb.AppendLine('  설치돼 있지 않음') }
   }
   Note '기록 읽는 중...' Gray
-  $tags = @('VehicleDash:V','VNCarPlayHub:V','VNQuickEntry:V','NDashboard:V','AndroidRuntime:E','PackageManager:I')
+  $tags = @('VehicleDash:V','G70CarPlayHub:V','VNQuickEntry:V','NDashboard:V','AndroidRuntime:E','PackageManager:I')
   $lc = & $script:adbExe -s $serial shell logcat -d -v time -s @tags 2>&1 | Out-String   # 설치기 기록에는 안 남긴다(아래에 그 기록을 붙임)
   [void]$sb.AppendLine().AppendLine("[기록: $($tags -join ' ')]").AppendLine(((($lc -split "`r?`n") | Select-Object -Last 3000) -join "`r`n"))
   [void]$sb.AppendLine().AppendLine('[이 PC 설치기 기록]').Append((Get-Content -Raw -LiteralPath $Log -Encoding UTF8))
   $desk = [Environment]::GetFolderPath('Desktop'); if(-not $desk -or -not (Test-Path $desk)){ $desk = $LogDir }
-  $out = Join-Path $desk ("vn_진단기록_{0}.txt" -f (Get-Date -Format yyyyMMdd_HHmmss))
+  $out = Join-Path $desk ("g70_진단기록_{0}.txt" -f (Get-Date -Format yyyyMMdd_HHmmss))
   [IO.File]::WriteAllText($out, (Mask $sb.ToString()), (New-Object Text.UTF8Encoding $true))
   Note "만든 파일: $out" Green
   Note '문제를 알릴 때 이 파일을 보내 주세요. 증상(언제, 어떤 화면에서, 무엇이)도 함께 알려 주세요.' White
@@ -496,7 +496,7 @@ Note "지금 차에 깔린 버전: $(Versions)" Green
 
 # --- '내 앱' 실행 -----------------------------------------------------------
 Head "5) '내 앱' 실행"
-Adb '-s' $serial 'shell' 'am' 'start' '-n' 'com.veloster.carplayhub/.HubActivity' | Out-Null
+Adb '-s' $serial 'shell' 'am' 'start' '-n' 'com.github.shariest.g70.carplayhub/.HubActivity' | Out-Null
 Write-Host ''
 Note "완료! 차 화면 '내 앱'에서 실행 바로가기를 켜면(docs/QUICK_ENTRY_ko.md)" Green
 Note "노트북 없이 HOME 가장자리 버튼으로 다시 열 수 있습니다." Green

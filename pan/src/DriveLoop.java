@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 /** A profile callback can precede the kernel device and its DHCP lease. Time each separately. */
 final class DriveLoop {

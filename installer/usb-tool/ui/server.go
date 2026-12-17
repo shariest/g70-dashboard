@@ -21,10 +21,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/bundle"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/drives"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/job"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/release"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/bundle"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/drives"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/job"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/release"
 )
 
 //go:embed index.html
@@ -135,7 +135,7 @@ func New(opt Options) *Server {
 		opt.Idle = 45 * time.Second
 	}
 	if opt.Cache == "" {
-		opt.Cache = filepath.Join(os.TempDir(), "vn-usb-tool")
+		opt.Cache = filepath.Join(os.TempDir(), "g70-usb-tool")
 	}
 	return &Server{opt: opt, token: hex.EncodeToString(b), sticks: map[stickKey]job.OnStick{}, quit: make(chan struct{}), lastPing: time.Now()}
 }
@@ -186,7 +186,7 @@ func (s *Server) Serve() error {
 // Browse opens an already started page in the browser and waits like Serve.
 func (s *Server) Browse(url string) error {
 	s.ping()
-	fmt.Println("N 계기판 USB 도구:", url)
+	fmt.Println("G70 계기판 USB 도구:", url)
 	if s.opt.Open != nil {
 		if err := s.opt.Open(url); err != nil {
 			fmt.Println("브라우저를 열지 못했습니다. 위 주소를 브라우저에 붙여 넣으세요.")
@@ -293,7 +293,7 @@ func (s *Server) refreshLatest() {
 	}
 	s.rel = r
 	s.latest.Version = r.Version
-	s.latest.HasBundle = r.Has("vn-usb-update.zip")
+	s.latest.HasBundle = r.Has("g70-usb-update.zip")
 }
 
 // stick reads the bundle on a mounted stick, cached until its manifest or APKs change.
@@ -495,11 +495,11 @@ func (s *Server) write(j *Job, d drives.Drive) error {
 	if err != nil {
 		return err
 	}
-	if !rel.Has("vn-usb-update.zip") {
+	if !rel.Has("g70-usb-update.zip") {
 		return fmt.Errorf("릴리스 %s에 USB 업데이트 파일이 없습니다", rel.Tag)
 	}
 	j.add("릴리스 " + rel.Version + " 받는 중")
-	zip, err := rel.Fetch(ctx, "vn-usb-update.zip", filepath.Join(s.opt.Cache, rel.Version), func(done, total int64) {
+	zip, err := rel.Fetch(ctx, "g70-usb-update.zip", filepath.Join(s.opt.Cache, rel.Version), func(done, total int64) {
 		if total > 0 {
 			s.mu.Lock()
 			j.Progress, j.Step = float64(done)/float64(total), "받는 중"

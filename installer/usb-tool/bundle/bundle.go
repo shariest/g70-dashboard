@@ -1,10 +1,10 @@
-// Package bundle reads and checks the USB update bundle: the folder vn-update/ (manifest.txt, manifest.sig and the
+// Package bundle reads and checks the USB update bundle: the folder g70-update/ (manifest.txt, manifest.sig and the
 // APKs it names) that scripts/usb_update.py makes and My Apps installs from. The rules are the head unit's own
-// (apps/hub/src/com/veloster/carplayhub/usb/UsbBundle.java), so a stick this tool accepts is one My Apps accepts.
+// (apps/hub/src/com/github/shariest/g70/carplayhub/usb/UsbBundle.java), so a stick this tool accepts is one My Apps accepts.
 //
 // manifest.txt (ASCII, LF, this order):
 //
-//	VNUSB1
+//	G70USB1
 //	release=1.15.0
 //	product=jsn_kr
 //	sdk=17
@@ -35,11 +35,11 @@ import (
 )
 
 const (
-	Folder        = "vn-update"
+	Folder        = "g70-update"
 	ManifestTxt   = "manifest.txt"
 	SignatureFile = "manifest.sig"
-	Dashboard     = "com.veloster.dashboard"
-	Hub           = "com.veloster.carplayhub"
+	Dashboard     = "com.github.shariest.g70.dashboard"
+	Hub           = "com.github.shariest.g70.carplayhub"
 	Product       = "jsn_kr"
 	SDK           = 17
 	MaxManifest   = 2048
@@ -114,7 +114,7 @@ func Parse(data, sig []byte, key *rsa.PublicKey) (*Manifest, error) {
 		}
 	}
 	lines := strings.Split(string(data), "\n")
-	if len(lines) < 7 || len(lines) > 8 || lines[len(lines)-1] != "" || lines[0] != "VNUSB1" {
+	if len(lines) < 7 || len(lines) > 8 || lines[len(lines)-1] != "" || lines[0] != "G70USB1" {
 		return nil, refuse("manifest.txt 형식 오류")
 	}
 	var m Manifest
@@ -264,17 +264,17 @@ func missing(err error, name string) error {
 	return refuse("%s를 읽지 못했습니다: %v", name, err)
 }
 
-// DirOpener opens files in a vn-update folder on disk.
+// DirOpener opens files in a g70-update folder on disk.
 func DirOpener(dir string) Opener {
 	return func(name string) (io.ReadCloser, error) { return os.Open(filepath.Join(dir, name)) }
 }
 
-// Zip is an opened vn-usb-update.zip.
+// Zip is an opened g70-usb-update.zip.
 type Zip struct {
 	*zip.ReadCloser
 }
 
-// OpenZip opens a release bundle ZIP (vn-update/ inside).
+// OpenZip opens a release bundle ZIP (g70-update/ inside).
 func OpenZip(file string) (*Zip, error) {
 	z, err := zip.OpenReader(file)
 	if err != nil {
@@ -283,7 +283,7 @@ func OpenZip(file string) (*Zip, error) {
 	return &Zip{z}, nil
 }
 
-// Open opens vn-update/<name> in the ZIP.
+// Open opens g70-update/<name> in the ZIP.
 func (z *Zip) Open(name string) (io.ReadCloser, error) {
 	f, err := z.ReadCloser.Open(path.Join(Folder, name))
 	if err != nil {

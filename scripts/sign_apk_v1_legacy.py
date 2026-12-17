@@ -5,7 +5,7 @@ JDK 17 jarsigner adds PKCS#7 signed attributes (signingTime,
 CMSAlgorithmProtection) and the sha1WithRSAEncryption OID; the API17
 PackageParser rejects that with "Incorrect signature". This writes SHA1
 digests and a detached PKCS#7 without signed attributes (rsaEncryption),
-matching the released N-Dashboard APKs. Local files only; never contacts a device.
+matching the released G70-Dashboard APKs. Local files only; never contacts a device.
 """
 import argparse
 import base64

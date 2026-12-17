@@ -1,4 +1,4 @@
-import com.veloster.vehicle.DashboardPage;
+import com.github.shariest.g70.vehicle.DashboardPage;
 public class DashboardPageTest {
  static void check(boolean v,String message){if(!v)throw new AssertionError(message);}
  public static void main(String[] args){

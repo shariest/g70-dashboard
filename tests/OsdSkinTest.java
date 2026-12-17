@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 /** The navigation OSD look on each page (OsdSkin). */
 public class OsdSkinTest {
@@ -26,7 +26,7 @@ public class OsdSkinTest {
   check(OsdSkin.of(DashboardPage.RETRO,1,n).key()!=OsdSkin.of(DashboardPage.RETRO,2,n).key(),"a 레트로 style change redraws it");
   Theme.select("n");
   // the pixel font inside the app: unchanged, full Hangul, its licence next to it
-  java.io.File font=new java.io.File(System.getProperty("vn.root","."),"apps/dashboard/assets/"+OsdSkin.PIXEL_FONT);
+  java.io.File font=new java.io.File(System.getProperty("g70.root","."),"apps/dashboard/assets/"+OsdSkin.PIXEL_FONT);
   check(font.isFile()&&new java.io.File(font.getParentFile(),"OFL-Galmuri.txt").isFile(),"pixel font and licence");
   check(sha(font).equals(OsdSkin.PIXEL_FONT_SHA256),"pixel font unchanged");
   try{FontFile ff=FontFile.read(font);check(ff.fullHangul()&&ff.family.startsWith("Galmuri11"),"pixel font has every Hangul syllable: "+ff);}

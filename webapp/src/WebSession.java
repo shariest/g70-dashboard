@@ -1,10 +1,10 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.app.*;
 import android.content.*;
 import android.os.*;
-import com.veloster.vehicle.VehicleDash;
-import com.veloster.vehicle.ShiftGuide;
+import com.github.shariest.g70.vehicle.VehicleDash;
+import com.github.shariest.g70.vehicle.ShiftGuide;
 import java.io.*;
 
 /** Persistent local listener. A new PAN lease gets a fresh token and new sockets. */
@@ -21,7 +21,7 @@ public final class WebSession extends Service implements Stream.Source,Stream.Ac
         catch(RuntimeException unavailable){android.util.Log.w("NWeb","Web service not started",unavailable);}
     }
     private final Handler ui=new Handler(Looper.getMainLooper());
-    private final HandlerThread worker=new HandlerThread("N-Web-monitor");
+    private final HandlerThread worker=new HandlerThread("G70-Web-monitor");
     private Handler monitor;
     private VehicleDataClient vehicle;
     private WebSettings settings;
@@ -33,7 +33,7 @@ public final class WebSession extends Service implements Stream.Source,Stream.Ac
     private volatile boolean closed;
     private boolean viewer,following;
     public String circuit(){
-        return com.veloster.vehicle.CircuitSession.LIVE.json(System.nanoTime()/1000000L);
+        return com.github.shariest.g70.vehicle.CircuitSession.LIVE.json(System.nanoTime()/1000000L);
     }
     private void follow(final boolean active){
         if(following==active)return;
@@ -47,7 +47,7 @@ public final class WebSession extends Service implements Stream.Source,Stream.Ac
     public void onCreate(){
         super.onCreate();
         Notification notice=new Notification.Builder(this).setSmallIcon(android.R.drawable.stat_notify_sync)
-            .setContentTitle("N Web").setContentText("휴대폰 연결 · veloster.local:8787")
+            .setContentTitle("N Web").setContentText("휴대폰 연결 · g70.local:8787")
             .setContentIntent(PendingIntent.getActivity(this,0,new Intent(this,DashboardActivity.class),0))
             .setOngoing(true).setPriority(Notification.PRIORITY_MIN).build();
         startForeground(8787,notice);
@@ -91,8 +91,8 @@ public final class WebSession extends Service implements Stream.Source,Stream.Ac
         };
         lease=p;qr=LocalQr.encode(stream.url);stream.settings=this;
         listening=stream;
-        new Thread(stream,"N-Web").start();
-        try{name=new PanName(p,stream);new Thread(name,"N-Web-name").start();}
+        new Thread(stream,"G70-Web").start();
+        try{name=new PanName(p,stream);new Thread(name,"G70-Web-name").start();}
         catch(IOException|RuntimeException unavailable){name=null;}
     }
     private void viewer(final boolean active){

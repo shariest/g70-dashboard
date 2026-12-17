@@ -6,7 +6,7 @@ See [Language settings](LANGUAGES.md) for Korean/English selection. Button label
 
 **English** | [한국어](MY_APPS_ko.md) | [Project](../README.md)
 
-**My Apps (내 앱)** is a separate companion app for opening N Dashboard, other installed apps, and selected head-unit settings. It is not required for telemetry decoding, and it does not replace the factory home screen. The current release is **`1.18.1`** (versionCode 28), package `com.veloster.carplayhub`. The historical package name does not mean that wireless CarPlay is implemented.
+**My Apps (내 앱)** is a separate companion app for opening G70 Dashboard, other installed apps, and selected head-unit settings. It is not required for telemetry decoding, and it does not replace the factory home screen. The current release is **`1.18.1`** (versionCode 28), package `com.github.shariest.g70.carplayhub`. The historical package name does not mean that wireless CarPlay is implemented.
 
 [Download the installer for both apps](https://github.com/reikop/veloster-n-dashboard/releases/latest) · [Installation guide](INSTALL_EN.md) · [Quick-entry setup](QUICK_ENTRY.md) · [Reopening after reboot](INSTALL_EN.md#after-reboot)
 
@@ -18,7 +18,7 @@ Installation hashes and reopening from the factory home screen were checked with
 
 The 1.18.0 layout was captured in an 800×480 Android emulator. The apps are examples. The emulator cannot read the car’s star key assignment. Earlier releases may have a different layout.
 
-- Tap **N Dashboard** on the left to launch it. The animated needle is decorative.
+- Tap **G70 Dashboard** on the left to launch it. The animated needle is decorative.
 - The right side shows up to four apps per page. Change pages with the arrows. Use **Edit app list** to choose apps or **Add your favorite apps** if the list is empty.
 - Open **Help** for shortcut recovery instructions. Use the upper left arrow to return from **System** or a tool.
 
@@ -28,8 +28,8 @@ The 1.18.0 layout was captured in an 800×480 Android emulator. The apps are exa
 | --- | --- |
 | **바로가기 버튼 — Shortcut button** | Choose button + notification, notification only, or off. The edge button (a small gauge) opens the dashboard on a tap and My Apps on a hold. OFF is the default; only an explicitly enabled shortcut is restored at boot. |
 | **USB 업데이트 — USB update** | Checks the USB drive for an update. Installation requires both **Install** and **Install now**. |
-| **별 버튼으로 계기판 열기 — Star key shortcut** | When on, a short press of the ☆ (user) button opens N Dashboard; turning it off restores the previous function. Opening the stock button settings with a long press unlinks it (shown in red as 연결 풀림/Unlinked); reopen My Apps by holding the shortcut button and turn it on again ([recovery](../INSTALL.md#star-unlinked)). Turn it off before removing My Apps. Not yet verified in the vehicle. |
-| **N 계기판 — N Dashboard** | Opens the separately installed `com.veloster.dashboard` app. It does not depend on the old button inside the factory N Mode app. |
+| **별 버튼으로 계기판 열기 — Star key shortcut** | When on, a short press of the ☆ (user) button opens G70 Dashboard; turning it off restores the previous function. Opening the stock button settings with a long press unlinks it (shown in red as 연결 풀림/Unlinked); reopen My Apps by holding the shortcut button and turn it on again ([recovery](../INSTALL.md#star-unlinked)). Turn it off before removing My Apps. Not yet verified in the vehicle. |
+| **G70 계기판 — G70 Dashboard** | Opens the separately installed `com.github.shariest.g70.dashboard` app. It does not depend on the old button inside the factory N Mode app. |
 | **USB 디버깅 — USB debugging** | Displays the requested OEM USB mode and offers ON/OFF. ON requests debug mode; OFF requests normal USB mode and can disconnect ADB. This differs from the generic Android developer-setting toggle. |
 | **엔지니어링 모드 — Engineering mode** | Opens the existing OEM engineering screen if it is installed and accessible. It does not add missing OEM menus. |
 | **안드로이드 기본앱 — Android utilities** | Opens available settings, app management, storage, developer settings, and other accessible system apps. Availability depends on the head unit. |
@@ -41,7 +41,7 @@ The 1.18.0 layout was captured in an 800×480 Android emulator. The apps are exa
 
 ## Open it without a computer
 
-After [installation and first ADB launch](INSTALL_EN.md), select **Shortcut button → Button + notification → Save**. Return to HOME and hold the gauge button to reopen My Apps. Tap it briefly for N Dashboard. Drag the edge button to move it. See the [full quick-entry guide](QUICK_ENTRY.md).
+After [installation and first ADB launch](INSTALL_EN.md), select **Shortcut button → Button + notification → Save**. Return to HOME and hold the gauge button to reopen My Apps. Tap it briefly for G70 Dashboard. Drag the edge button to move it. See the [full quick-entry guide](QUICK_ENTRY.md).
 
 The default is OFF. When enabled, My Apps requests restoration of the shortcut service after boot; it never automatically opens a full-screen app. It hides the floating button while the screen is off or keyguard is locked. Overlay denial keeps the notification fallback, but an OEM UI may also hide notification access. Force-stop and system policies can prevent restoration. Actual screen testing and a separate parked reboot check remain necessary.
 
@@ -74,6 +74,6 @@ The **연결 점검** page retains hotspot test, credentials display, and settin
 
 ![Earlier My Apps build running on the actual head unit](images/my-apps-earlier-in-car.png)
 
-This is an actual head-unit capture from **2026-10-20**, showing an earlier build. Its **새 N모드** label predates the separate **N 계기판** shortcut, and Bluetooth/restart controls had not yet been added to this screen. It illustrates the native appearance, not the current v10 feature set. This curated image contains no visible map, device addresses, or personal app list; the raw session logs are not published.
+This is an actual head-unit capture from **2026-10-20**, showing an earlier build. Its **새 N모드** label predates the separate **G70 계기판** shortcut, and Bluetooth/restart controls had not yet been added to this screen. It illustrates the native appearance, not the current v10 feature set. This curated image contains no visible map, device addresses, or personal app list; the raw session logs are not published.
 
 The v8 restart preview was prepared from the source available on 2026-10-25.

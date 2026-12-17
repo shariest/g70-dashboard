@@ -4,7 +4,7 @@
 
 계기판의 ARMv7 HTTPS 실행 파일과 CA 묶음은 [별도 고지문](third_party/vnnet/THIRD_PARTY_NOTICES.txt)의 curl, OpenSSL, c-ares, Mozilla 인증서 조건을 따릅니다. 이 고지문을 APK에도 넣습니다.
 
-별도 라이선스를 명시한 모듈을 제외하고, 이 폴더에서 직접 작성한 Java/Python 코드와 문서는 MIT 라이선스로 배포합니다. `compile-stubs/`는 호환성 컴파일을 위해 작성한 최소 클래스·메서드 선언이며 제조사 구현을 제공하지 않습니다. 기존 배포 APK의 정의된 클래스는 `com.veloster` 네임스페이스에 한정됩니다. 새 무선 수신기 preview에는 아래 JmDNS 클래스도 포함됩니다.
+별도 라이선스를 명시한 모듈을 제외하고, 이 폴더에서 직접 작성한 Java/Python 코드와 문서는 MIT 라이선스로 배포합니다. `compile-stubs/`는 호환성 컴파일을 위해 작성한 최소 클래스·메서드 선언이며 제조사 구현을 제공하지 않습니다. 기존 배포 APK의 정의된 클래스는 `com.github.shariest.g70` 네임스페이스에 한정됩니다. 새 무선 수신기 preview에는 아래 JmDNS 클래스도 포함됩니다.
 
 [연구 과정](docs/RESEARCH_ko.md)에 소개한 외부 도구 `nudl`은 GPL-3.0-only이며 별도로 설치합니다. 해당 도구 소스를 이 MIT 프로젝트로 복사하거나 라이선스를 변경해 배포하지 않습니다. 다운로더가 오픈소스라는 것과 내려받은 제조사 펌웨어의 권리는 구분합니다.
 
@@ -12,7 +12,7 @@
 
 배포 APK에는 호환성을 위해 공개 AOSP platform 테스트 인증서의 서명이 들어 있습니다. 개인키 파일은 포함하지 않습니다. 공개 테스트 인증서는 비밀인 배포자 신원 증명이 아니며, OTA 업데이트 서명 권한을 의미하지 않습니다. 기존 설치본과의 서명 일치는 확인하되 신뢰할 수 있는 배포 경로와 파일 해시도 확인해야 합니다.
 
-Hyundai, Veloster N, Android, CarPlay 등 명칭은 기기·호환 대상 설명에 사용합니다. 해당 회사의 공식 앱이나 승인된 제품이라는 뜻이 아닙니다. `com.veloster.carplayhub`는 초기 실험에서 남은 패키지 이름이며, 무선 CarPlay 기능 제공을 뜻하지 않습니다.
+Hyundai, Veloster N, Android, CarPlay 등 명칭은 기기·호환 대상 설명에 사용합니다. 해당 회사의 공식 앱이나 승인된 제품이라는 뜻이 아닙니다. `com.github.shariest.g70.carplayhub`는 초기 실험에서 남은 패키지 이름이며, 무선 CarPlay 기능 제공을 뜻하지 않습니다.
 
 계기판 시작 화면의 N 윤곽은 [현대 N 로고](https://www.hyundai-n.com/inc/images/img/img_logo.svg)를 바탕으로 만들었습니다. Veloster 레터링은 [순정 후면 엠블럼 86310-J3000](https://shop.ahw-shop.de/original-hyundai-veloster-schriftzug-aufkleber-heckklappe-emblem-logo-chrom-86310j3000)을 참고해 다시 그렸습니다. 로고와 상표에 대한 권리는 각 권리자에게 있으며 코드의 MIT 라이선스에 포함되지 않습니다.
 
@@ -20,15 +20,15 @@ Hyundai, Veloster N, Android, CarPlay 등 명칭은 기기·호환 대상 설명
 
 ## i30 PD 포팅에서 가져온 부분
 
-N 계기판의 플로팅 창(`FloatPanel`·`FloatSkin`·`FloatLayouts`·`FloatMusic`·`FloatService`), 설정 백업(`SettingsBackup`), 기록실(`Records`·`RecordsDialog`·`DriveStats`), 레이스·람다·타코 화면(`RaceRenderer`·`LambdaCluster`·`TachoCluster`·`ClusterKit`·`RevMatch`·`ShiftCoach`·`GearRatios`·`MilLamp`), 환영 화면, 주행 모드 화면 전환(`DriveModes`), 소리(`EngineSound`·`EngineSynth`·`SoundYield`·`ShiftBeep`·`SpeedChime`), 도형 재사용(`KeyPath`), 테마(`Theme`·`ThemeShapes`), 화면 목록 개념, 상단 바(시계 `HeaderClock`·즐겨찾기 탭·전체 목록·집 버튼), 주야간 판단(`DayNight`·`DayPhase`), 신호 목록(`Tiles`·`TilePicker`), 소유자용 설치기(`installer/`)는 [sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard)(이 저장소의 i30 PD 포크, MIT)에서 가져와 벨로스터 N JSN에 맞게 고쳤습니다. `LICENSE`의 두 저작권 표시는 MIT 조건이므로 지우지 마세요.
+G70 계기판의 플로팅 창(`FloatPanel`·`FloatSkin`·`FloatLayouts`·`FloatMusic`·`FloatService`), 설정 백업(`SettingsBackup`), 기록실(`Records`·`RecordsDialog`·`DriveStats`), 레이스·람다·타코 화면(`RaceRenderer`·`LambdaCluster`·`TachoCluster`·`ClusterKit`·`RevMatch`·`ShiftCoach`·`GearRatios`·`MilLamp`), 환영 화면, 주행 모드 화면 전환(`DriveModes`), 소리(`EngineSound`·`EngineSynth`·`SoundYield`·`ShiftBeep`·`SpeedChime`), 도형 재사용(`KeyPath`), 테마(`Theme`·`ThemeShapes`), 화면 목록 개념, 상단 바(시계 `HeaderClock`·즐겨찾기 탭·전체 목록·집 버튼), 주야간 판단(`DayNight`·`DayPhase`), 신호 목록(`Tiles`·`TilePicker`), 소유자용 설치기(`installer/`)는 [sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard)(이 저장소의 i30 PD 포크, MIT)에서 가져와 벨로스터 N JSN에 맞게 고쳤습니다. `LICENSE`의 두 저작권 표시는 MIT 조건이므로 지우지 마세요.
 
 안드로이드 휴대폰 설치 앱(`installer/android/`: `Adb`·`Flow`·`MainActivity`·`DiagProvider`, 가짜 adbd 시험)도 같은 포크의 `i30pd_port/installer/android/`(MIT)에서 가져와 벨로스터 N(`jsn_kr`·검증 빌드·이 저장소 릴리스)에 맞게 고쳤습니다. 주행 기록과 ☆ 버튼 변경은 넣지 않았습니다.
 
-'내 앱'의 화면 모양(`Look`, `HubActivity` 2단 카드 배치), 가장자리 버튼 얼굴(`DashBadge`), 아이콘(`ic_launcher.png`), USB 업데이트 화면(`UsbUpdateActivity`)과 진행 표시·1회 표시·사본 정리(`UsbInstaller`·`UsbUpdateDone`)도 같은 포크(MIT, 2026-11-29 `0cfc806`)에서 가져와 `vn-update`·versionCode 비교에 맞게 고쳤습니다.
+'내 앱'의 화면 모양(`Look`, `HubActivity` 2단 카드 배치), 가장자리 버튼 얼굴(`DashBadge`), 아이콘(`ic_launcher.png`), USB 업데이트 화면(`UsbUpdateActivity`)과 진행 표시·1회 표시·사본 정리(`UsbInstaller`·`UsbUpdateDone`)도 같은 포크(MIT, 2026-11-29 `0cfc806`)에서 가져와 `g70-update`·versionCode 비교에 맞게 고쳤습니다.
 
 나이트·VFD·HUD·G 원·워프·드래그·카세트·쇼·서킷 화면(`NightCluster`·`VfdCluster`·`HudCluster`·`GCircleCluster`·`WarpCluster`·`DragCluster`·`CassetteCluster`·`ShowRenderer`·`CircuitCluster`·`Circuits`·`CircuitLap`·`LapTimer`·`TrackPath`, `scripts/circuits.py`)도 같은 포크 v1.17.7(MIT)에서 그대로 가져왔습니다.
 
-서킷 화면의 국내 서킷 6곳(인제 스피디움, 코리아 인터내셔널 서킷 풀코스·상설, 태백 스피드웨이, AMG 스피드웨이, 포천 레이스웨이) 트랙 선은 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 기여자 자료이며 ODbL 1.0을 따릅니다. 이 자료로 만든 `shared/src/com/veloster/vehicle/CircuitData.java`(`scripts/circuits.py`로 생성, i30 PD 포크에서 가져옴)는 이 저장소의 다른 파일과 달리 ODbL로 배포합니다. 출발선 위치는 포크의 기록대로 인제·태백·AMG는 공식 서킷맵, KIC 풀코스는 OSM 결승선, 나머지는 피트 옆 직선 가운데로 추정한 것입니다. GPS 위치는 화면의 지도와 랩 계산에만 쓰고 앱 밖으로 보내지 않습니다.
+서킷 화면의 국내 서킷 6곳(인제 스피디움, 코리아 인터내셔널 서킷 풀코스·상설, 태백 스피드웨이, AMG 스피드웨이, 포천 레이스웨이) 트랙 선은 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 기여자 자료이며 ODbL 1.0을 따릅니다. 이 자료로 만든 `shared/src/com/github/shariest/g70/vehicle/CircuitData.java`(`scripts/circuits.py`로 생성, i30 PD 포크에서 가져옴)는 이 저장소의 다른 파일과 달리 ODbL로 배포합니다. 출발선 위치는 포크의 기록대로 인제·태백·AMG는 공식 서킷맵, KIC 풀코스는 OSM 결승선, 나머지는 피트 옆 직선 가운데로 추정한 것입니다. GPS 위치는 화면의 지도와 랩 계산에만 쓰고 앱 밖으로 보내지 않습니다.
 
 택시 미터기의 시·도별 중형 요금(`TaxiTariff`)은 i30 PD 포팅에서 가져왔고, 그 숫자는 전국개인택시운송사업조합연합회 [시, 도별 개인택시 요금현황](https://gntx.kr/information/information_02_1.php)(2026-11-04에 읽음)에서 옮긴 것입니다. 사업구역 경계(`TaxiZoneData`, `scripts/taxi_zones.py`로 생성)는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)가 공공누리 제1유형으로 개방한 행정구역 경계를 [vuski/admdongkor](https://github.com/vuski/admdongkor)가 가공한 것(CC BY 4.0, `sgg_20261001`)을 시·군 단위로 합치고 200 m로 단순화한 것입니다. GPS 위치는 요금 지역 판정에만 쓰고 앱 밖으로 보내거나 기록하지 않습니다(로그에는 1분마다 수신 개수·정확도·요금표 이름만 남김). 참고용 표시이며 검정받은 미터기가 아닙니다.
 

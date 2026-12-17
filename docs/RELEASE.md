@@ -8,7 +8,7 @@
 
 ## v2026.10.26-i18n — prerelease (release-time record)
 
-My Apps **v10 / 1.9-i18n** and N Dashboard **v6 / 1.5-i18n** add Korean/English display text, system-language defaults, per-app saved selection, localized launcher labels, and live language refresh for the edge shortcut/notification. [Language guide](LANGUAGES.md).
+My Apps **v10 / 1.9-i18n** and G70 Dashboard **v6 / 1.5-i18n** add Korean/English display text, system-language defaults, per-app saved selection, localized launcher labels, and live language refresh for the edge shortcut/notification. [Language guide](LANGUAGES.md).
 
 ADB entry and the single installation command are unchanged. The complete archive is `veloster-n-dashboard-v2026.10.26-i18n.zip`. Current source corresponds to v6/v10; the prior v5/v9 source is retained at `e02bc1f`. Older APKs and release archives remain unchanged.
 
@@ -20,16 +20,16 @@ Both new APKs are API17/DEX035 with verified V1 signatures and payload preservat
 
 # Release provenance — 2026-10-26 prerelease
 
-**v9 has not been tested on a vehicle or emulator.** The new shortcut and installation tooling passed host checks; actual HOME-screen visibility and restoration after a normal full reboot remain required. N Dashboard v5 is unchanged.
+**v9 has not been tested on a vehicle or emulator.** The new shortcut and installation tooling passed host checks; actual HOME-screen visibility and restoration after a normal full reboot remain required. G70 Dashboard v5 is unchanged.
 
 ## Historical v2026.10.26 files
 
 | App | Package | versionCode | Evidence |
 | --- | --- | --- | --- |
-| My Apps v9 | `com.veloster.carplayhub` | 9 | New opt-in standard Android floating/notification shortcut; API16 compilation, DEX035, API17-compatible V1 signature and host lifecycle checks |
-| N Dashboard v5 | `com.veloster.dashboard` | 5 | Unchanged release; installed and initial telemetry observed on 2026-10-22 |
-| My Apps v8 | `com.veloster.carplayhub` | 8 | Historical vehicle-installed APK without Quick entry; not the current hub source |
-| N Dashboard v3 | `com.veloster.dashboard` | 3 | Historical dashboard APK; not the current dashboard source |
+| My Apps v9 | `com.github.shariest.g70.carplayhub` | 9 | New opt-in standard Android floating/notification shortcut; API16 compilation, DEX035, API17-compatible V1 signature and host lifecycle checks |
+| G70 Dashboard v5 | `com.github.shariest.g70.dashboard` | 5 | Unchanged release; installed and initial telemetry observed on 2026-10-22 |
+| My Apps v8 | `com.github.shariest.g70.carplayhub` | 8 | Historical vehicle-installed APK without Quick entry; not the current hub source |
+| G70 Dashboard v3 | `com.github.shariest.g70.dashboard` | 3 | Historical dashboard APK; not the current dashboard source |
 
 Hashes, sizes and version names are in [release.json](../release.json) and [SHA256SUMS](../SHA256SUMS). At that release, source corresponded to dashboard v5 and hub v9. The v8 source remains in repository history at commit `c00c650`; its original APK bytes have not changed. Restoring an older APK may be blocked by version checks and can require data loss; historical files are not an automatic rollback mechanism.
 
@@ -45,7 +45,7 @@ The [optional OEM-menu kit](MENU_ENTRY.md) rebuilds the known factory-menu addit
 
 - 10 Java host test programs, including telemetry and quick-entry state/position checks.
 - 40 Python unittest cases: 28 guarded installer cases, 10 guided-install cases, and 2 quick-entry integration checks. The latter execute 14 scenarios against the actual service/receiver with small Android stubs and inspect manifest isolation.
-- My Apps v9 unsigned build payload matches its signed APK, V1 signature is cryptographically checked, and defined classes remain project-authored `com.veloster` classes.
+- My Apps v9 unsigned build payload matches its signed APK, V1 signature is cryptographically checked, and defined classes remain project-authored `com.github.shariest.g70` classes.
 - Native menu output: original resources/instructions preserved except the reviewed hooks; DEX roundtrips, API17 signatures and payload identities checked. The new tools have not been installed on a vehicle.
 - [Installation audit](INSTALL_AUDIT.md) records remaining gaps, including a static PGS startup-retry issue in unchanged dashboard v5.
 

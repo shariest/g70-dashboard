@@ -36,7 +36,7 @@ func runWindow(url, title string, ok func() bool) error {
 	dir, _ := os.UserCacheDir()
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
 		AutoFocus:     true,
-		DataPath:      filepath.Join(dir, "vn-usb-tool", "webview2"),
+		DataPath:      filepath.Join(dir, "g70-usb-tool", "webview2"),
 		WindowOptions: webview2.WindowOptions{Title: title, Width: 820, Height: 760, Center: true},
 	})
 	if w == nil {

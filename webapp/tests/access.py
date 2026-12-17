@@ -22,7 +22,7 @@ def request(status,route='/live',**changes):
     c.close()
     return data
 
-fixed='veloster.local:'+str(endpoint.port)
+fixed='g70.local:'+str(endpoint.port)
 named='http://'+fixed
 assert named.encode() in request(200,'/')
 assert named.encode() not in request(200,'/',Host=fixed,Origin=named)
@@ -36,9 +36,9 @@ request(200,'/odometer',Host=fixed,Origin=named,**{'X-N-Code':code})
 request(403,'/',Host=fixed,Origin=url)
 request(403,'/',Origin=named)
 request(403,'/live',Host=fixed,Origin=url)
-for bad in ('veloster.local.attacker.invalid:'+str(endpoint.port),fixed+'@localhost','veloster.local:80','another.local:'+str(endpoint.port)):
+for bad in ('g70.local.attacker.invalid:'+str(endpoint.port),fixed+'@localhost','g70.local:80','another.local:'+str(endpoint.port)):
     request(403,'/',Host=bad,Origin='http://'+bad)
-print('OK: numeric and veloster.local hosts, same origin only, fixed-port validation')
+print('OK: numeric and g70.local hosts, same origin only, fixed-port validation')
 def send(payload,headers=None,expected=200,origin=True,route='/destination'):
     c=HTTPConnection('127.0.0.1',endpoint.port,timeout=3)
     h={'X-N-Code':code,'Content-Type':'text/plain;charset=UTF-8'}

@@ -1,5 +1,5 @@
-import com.veloster.vehicle.NaviLanes;
-import com.veloster.vehicle.NaviSafety;
+import com.github.shariest.g70.vehicle.NaviLanes;
+import com.github.shariest.g70.vehicle.NaviSafety;
 
 /** Lane guidance (sendClusterData 6127) and cameras / limits (types 1, 4, 40) as the turn card reads them. */
 public final class NaviGuidanceTest {

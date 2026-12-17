@@ -1,4 +1,4 @@
-import com.veloster.carplayhub.QuickEntryPolicy;
+import com.github.shariest.g70.carplayhub.QuickEntryPolicy;
 
 public final class QuickEntryPolicyTest {
     private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}

@@ -17,16 +17,16 @@ RESOURCES = {
 
 def circuits(app):
     """Forward the dashboard's ODbL track geometry, in metres from the start."""
-    raw = (app / 'shared/src/com/veloster/vehicle/CircuitData.java').read_bytes()
+    raw = (app / 'shared/src/com/github/shariest/g70/vehicle/CircuitData.java').read_bytes()
     if sha256(raw).hexdigest() != 'a5e575a370780638d9c49846a7df9d1a3437c1ebb6046b7eb53df20ae7b2e94c':
         raise ValueError('Check CircuitData format and attribution')
     # The head unit computes splits. Map markers must use those exact fractions.
-    session = (app / 'shared/src/com/veloster/vehicle/CircuitSession.java').read_text()
+    session = (app / 'shared/src/com/github/shariest/g70/vehicle/CircuitSession.java').read_text()
     gates = {k: [int(a), int(b)] for k, a, b in
              re.findall(r'(KIC|VIRTUAL)_GATES=\{(\d+),(\d+)\}', session)}
     if set(gates) != {'KIC', 'VIRTUAL'} or not all(0 < a < b < 100000 for a, b in gates.values()):
         raise ValueError('Check circuit timing gates')
-    source = (app / 'shared/src/com/veloster/vehicle/CornerPeaks.java').read_text()
+    source = (app / 'shared/src/com/github/shariest/g70/vehicle/CornerPeaks.java').read_text()
     windows = {name: list(map(int, bounds.split(','))) for name, bounds in
                re.findall(r'if\("([a-z_]+)"\.equals\(id\)\)return new int\[\]\{([0-9,]+)\}', source)}
     tracks = []

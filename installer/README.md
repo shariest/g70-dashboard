@@ -1,6 +1,6 @@
 # 벨로스터 N 계기판 설치기 (Windows · macOS · 리눅스 · 안드로이드)
 
-차주가 더블클릭으로 실행하는 설치기입니다. **N 계기판**과 **‘내 앱’** 두 앱을 설치·삭제하고, 문제를 알릴 때 쓸 진단 기록을 만듭니다. 두 앱은 **설치기 안에 들어 있어** 따로 받지 않고, 인터넷이 없어도 됩니다. i30 PD 포팅([sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard), MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 것입니다.
+차주가 더블클릭으로 실행하는 설치기입니다. **G70 계기판**과 **‘내 앱’** 두 앱을 설치·삭제하고, 문제를 알릴 때 쓸 진단 기록을 만듭니다. 두 앱은 **설치기 안에 들어 있어** 따로 받지 않고, 인터넷이 없어도 됩니다. i30 PD 포팅([sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard), MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 것입니다.
 
 > 현대자동차 공식 앱이 아닙니다. 정차·시동 켠 상태에서 하세요. 설치는 **product `jsn_kr` · API 17** 내비에서만 진행합니다. 빌드 번호가 검증한 `eng.vmadmin.20250902.081552`와 다르면 경고만 띄우고 설치합니다. 삭제와 진단 기록은 빌드와 상관없이 됩니다.
 
@@ -10,11 +10,11 @@
 
 | 파일 | 기기 | 여는 것 |
 | --- | --- | --- |
-| `vn-installer-windows.zip` | Windows | `N계기판설치.cmd` (창 설치기), 콘솔은 `설치.cmd` |
-| `vn-installer-mac.zip` | 맥 | `N 계기판 설치.app` (창 설치기), 콘솔은 `설치.command` |
-| `vn-installer-linux.zip` | 리눅스·라즈베리파이 | `bash install.sh` (콘솔) |
-| `vn-installer-android.apk` | 안드로이드 폰 8.0+ | 앱 **N 계기판 설치** |
-| `vn-usb-tool-windows.zip` / `vn-usb-tool-mac.zip` | Windows / 맥 | [USB 도구](usb-tool/README.md): USB 업데이트용 메모리 준비 |
+| `g70-installer-windows.zip` | Windows | `G70계기판설치.cmd` (창 설치기), 콘솔은 `설치.cmd` |
+| `g70-installer-mac.zip` | 맥 | `G70 계기판 설치.app` (창 설치기), 콘솔은 `설치.command` |
+| `g70-installer-linux.zip` | 리눅스·라즈베리파이 | `bash install.sh` (콘솔) |
+| `g70-installer-android.apk` | 안드로이드 폰 8.0+ | 앱 **G70 계기판 설치** |
+| `g70-usb-tool-windows.zip` / `g70-usb-tool-mac.zip` | Windows / 맥 | [USB 도구](usb-tool/README.md): USB 업데이트용 메모리 준비 |
 | `SHA256SUMS.txt` | | 위 파일들의 SHA-256 |
 
 테스트 버전(실차 검증 전)은 `test` 사전 배포에 있는 다른 설치기입니다. 설치기는 안에 든 버전만 설치합니다.
@@ -22,13 +22,13 @@
 ## 쓰는 법 (창 설치기: Windows · 맥)
 
 1. ZIP을 풉니다(ZIP 안에서 바로 실행하지 마세요).
-2. Windows는 `N계기판설치.cmd`(노란 보안 경고가 뜨면 [실행]), 맥은 `N 계기판 설치.app`을 엽니다. 맥은 처음 한 번 “Apple에서 확인할 수 없습니다” 창이 뜹니다(임시 서명). 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기].
-3. 창 위쪽에 `이 설치기에 든 버전: N 계기판 … · '내 앱' …`이 나옵니다. 창의 안내대로 차에서 엔지니어링 모드 → Diagnosis → Factory Test에서 `0A 01` → `65 01` → `0A 02`를 한 줄씩 보내고([ADB 연결 안내](../docs/ADB.md); 세 줄은 [복사]로 옮길 수 있음) USB를 연결합니다. ‘내 앱’이 이미 있으면 ‘내 앱’ → USB 디버깅 → ON으로 대신할 수 있습니다.
+2. Windows는 `G70계기판설치.cmd`(노란 보안 경고가 뜨면 [실행]), 맥은 `G70 계기판 설치.app`을 엽니다. 맥은 처음 한 번 “Apple에서 확인할 수 없습니다” 창이 뜹니다(임시 서명). 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기].
+3. 창 위쪽에 `이 설치기에 든 버전: G70 계기판 … · '내 앱' …`이 나옵니다. 창의 안내대로 차에서 엔지니어링 모드 → Diagnosis → Factory Test에서 `0A 01` → `65 01` → `0A 02`를 한 줄씩 보내고([ADB 연결 안내](../docs/ADB.md); 세 줄은 [복사]로 옮길 수 있음) USB를 연결합니다. ‘내 앱’이 이미 있으면 ‘내 앱’ → USB 디버깅 → ON으로 대신할 수 있습니다.
 4. [설치] / [삭제] / [진단 기록] 중 하나를 누릅니다. 차를 5분까지 기다리며 경과 초를 보여 주고, 기록 칸에 진행이 나옵니다. 설치기가 차(`product:jsn_kr`, 상태 `device`)만 골라 두 앱을 설치하고 ‘내 앱’을 엽니다. 다른 기기(휴대폰 등)는 건드리지 않습니다.
 5. 끝나면 초록(완료)·빨강(중단) 띠에 결과와 USB 디버깅 끄는 법이 나옵니다. [취소]로 언제든 멈출 수 있습니다.
 
 - **삭제**: 두 앱만 지웁니다(순정 시스템은 설치 때도 건드리지 않음). ‘내 앱’에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 ‘내 앱’에서 ☆를 끄세요. 이미 지웠다면 ☆를 길게 눌러 나오는 순정 설정에서 원래 기능을 고르면 됩니다.
-- **진단 기록**: 차에는 아무것도 쓰지 않고 정해 둔 속성, 두 앱의 버전, 우리 앱 로그만 읽어 MAC·전화번호·메일·기기번호를 가린 뒤 바탕화면에 `vn_진단기록_<시각>.txt`로 저장합니다([파일 보기]).
+- **진단 기록**: 차에는 아무것도 쓰지 않고 정해 둔 속성, 두 앱의 버전, 우리 앱 로그만 읽어 MAC·전화번호·메일·기기번호를 가린 뒤 바탕화면에 `g70_진단기록_<시각>.txt`로 저장합니다([파일 보기]).
 - **USB 디버깅 끄기**: 시동을 껐다 켜면 꺼집니다. 바로 끄려면 Factory Test에서 `0A 01` → `65 00` → `0A 02`, 또는 ‘내 앱’ → USB 디버깅 → OFF.
 
 ## 콘솔 설치기 (대체 방법, 리눅스는 이것만)
@@ -42,25 +42,25 @@
 
 - 준비물: OTG 어댑터(USB-C 수 → USB-A 암) + USB A–A 케이블. 앱 설치에는 "출처를 알 수 없는 앱" 허용이 필요합니다.
 - [설치] / [삭제] / [진단 기록]. 폰의 USB 접근 허용 창은 [확인], 차의 "USB 디버깅 허용" 창은 [항상 허용].
-- [삭제]는 두 앱만 지웁니다. 진단 기록은 `vn_진단기록_<시각>.txt`로 같은 항목을 가린 뒤 공유 화면을 띄웁니다.
-- 새 휴대폰 설치 앱이 나오면(레포 `main`의 `Flow.java` `VERSION`이 더 새것) 위쪽 주황 띠의 [업데이트]가 최신 릴리스의 `vn-installer-android.apk`를 받아 폰의 설치 화면을 띄웁니다. 받은 APK의 versionCode가 더 크지 않으면 설치하지 않습니다. 릴리스마다 `VERSION`을 올립니다.
+- [삭제]는 두 앱만 지웁니다. 진단 기록은 `g70_진단기록_<시각>.txt`로 같은 항목을 가린 뒤 공유 화면을 띄웁니다.
+- 새 휴대폰 설치 앱이 나오면(레포 `main`의 `Flow.java` `VERSION`이 더 새것) 위쪽 주황 띠의 [업데이트]가 최신 릴리스의 `g70-installer-android.apk`를 받아 폰의 설치 화면을 띄웁니다. 받은 APK의 versionCode가 더 크지 않으면 설치하지 않습니다. 릴리스마다 `VERSION`을 올립니다.
 
 ## 업데이트
 
 - **창 설치기(Windows·맥)**: 창이 열리면 최신 정식 릴리스(`releases/latest`)의 버전을 확인합니다. 이 설치기보다 새것이면 **[업데이트 x.y.z]** 단추가 나타나고, 누르면 새 설치기 ZIP과 `SHA256SUMS.txt`를 받아 해시를 확인한 뒤 풀어서 새 설치기를 열고 지금 창은 닫힙니다. 해시가 다르면 아무것도 바꾸지 않습니다. 차에는 아무것도 하지 않습니다.
 - **콘솔 설치기**: 새 버전이 있으면 알리고 받을지 묻습니다. `설치.command --update` / `install.ps1 -Update`로 바로 받을 수도 있습니다.
-- **받은 곳**: Windows `%LOCALAPPDATA%\vn-installer\update\<버전>`, 맥 `~/Library/Application Support/vn-installer/update/<버전>`, 리눅스 `~/vn-installer-<버전>`. 예전 설치기 폴더는 지워도 됩니다.
+- **받은 곳**: Windows `%LOCALAPPDATA%\g70-installer\update\<버전>`, 맥 `~/Library/Application Support/g70-installer/update/<버전>`, 리눅스 `~/g70-installer-<버전>`. 예전 설치기 폴더는 지워도 됩니다.
 - **휴대폰 설치 앱**: 새 버전이 있으면 위쪽 [업데이트] 띠로 새 APK를 받습니다.
 
 ## 동작
 
-- **동봉 APK**: 설치기 옆(맥 창 설치기는 앱 안 `Contents/Resources/kit/`, 폰은 `assets/bundle/`)의 `N-Dashboard-API17.apk` · `My-Apps-API17.apk`만 설치합니다. 함께 든 `bundle.txt`(파일·패키지·versionCode·versionName·SHA-256, `scripts/apk_info.py`가 만듦)와 패키지나 SHA-256이 다르면 차에 아무것도 하지 않고 멈춥니다.
+- **동봉 APK**: 설치기 옆(맥 창 설치기는 앱 안 `Contents/Resources/kit/`, 폰은 `assets/bundle/`)의 `G70-Dashboard-API17.apk` · `My-Apps-API17.apk`만 설치합니다. 함께 든 `bundle.txt`(파일·패키지·versionCode·versionName·SHA-256, `scripts/apk_info.py`가 만듦)와 패키지나 SHA-256이 다르면 차에 아무것도 하지 않고 멈춥니다.
 - **adb**: 옆의 `platform-tools`, `PATH` 순서로 찾고, 없으면 묻고 나서 Google 공식 platform-tools를 받습니다(ARM 리눅스는 `apt`). 인터넷은 이때만 필요합니다.
 - **같은 버전 건너뛰기**: 차의 APK를 받아 비교해 같으면 설치하지 않습니다.
-- **서명 충돌**(`INCONSISTENT_CERTIFICATES`): 묻고 나서 지우고 다시 설치합니다(창 설치기는 예/아니오 창). 이때 앱 설정이 지워지지만 N 계기판의 [설정 백업](../docs/INSTALL.md)이 내비 저장소에 남아 있으면 새로 설치한 뒤 되돌릴지 묻습니다.
+- **서명 충돌**(`INCONSISTENT_CERTIFICATES`): 묻고 나서 지우고 다시 설치합니다(창 설치기는 예/아니오 창). 이때 앱 설정이 지워지지만 G70 계기판의 [설정 백업](../docs/INSTALL.md)이 내비 저장소에 남아 있으면 새로 설치한 뒤 되돌릴지 묻습니다.
 - 설치는 ① 전송(`adb push`) ② 설치(`pm install -r`)로 나눠 멈춘 단계를 보여 줍니다.
 - **새 설치기 알림**: 인터넷이 되면 레포 `main`의 설치기 버전과 비교해 더 새것이면 릴리스 주소만 알립니다(자동으로 받지 않음).
-- 기록: Windows `%LOCALAPPDATA%\vn-installer\`, macOS `~/Library/Logs/vn-installer/`, 리눅스 `~/.local/state/vn-installer/`.
+- 기록: Windows `%LOCALAPPDATA%\g70-installer\`, macOS `~/Library/Logs/g70-installer/`, 리눅스 `~/.local/state/g70-installer/`.
 
 ### 창 설치기의 구조
 
@@ -79,12 +79,12 @@
 ## 배포 (관리자)
 
 ```sh
-python3 scripts/package_installer.py --apks DIR --out DIR/assets [--android-apk build/vn-installer-android.apk]
+python3 scripts/package_installer.py --apks DIR --out DIR/assets [--android-apk build/g70-installer-android.apk]
 ```
 
-- `--apks`(필수): `N-Dashboard-API17.apk` · `My-Apps-API17.apk`가 있는 폴더. 없거나 패키지가 다르면 아무것도 만들지 않습니다. 세 ZIP에 두 APK와 `bundle.txt`가 들어가고, 맥 ZIP에는 `N 계기판 설치.app`(맥에서만 만들 수 있음: `osacompile`, `codesign -s -`)이 들어갑니다.
-- 휴대폰 설치 앱은 먼저 따로 빌드합니다: `ANDROID_HOME`(build-tools 34.0.0 · platforms android-34), `JAVA_HOME`(JDK 17), `APKS`(위 폴더), `KS`(저장소 밖 릴리스 키, PKCS12)와 `KS_PASS` 또는 `KS_PASS_FILE`을 주고 `bash installer/android/build.sh` → `build/vn-installer-android.apk`. 모든 버전을 같은 키로 서명해야 폰이 업데이트를 받습니다.
-- 결과: `vn-installer-windows.zip`, `vn-installer-mac.zip`, `vn-installer-linux.zip`, (`vn-installer-android.apk`), `SHA256SUMS.txt`. 이것만 릴리스에 올립니다.
+- `--apks`(필수): `G70-Dashboard-API17.apk` · `My-Apps-API17.apk`가 있는 폴더. 없거나 패키지가 다르면 아무것도 만들지 않습니다. 세 ZIP에 두 APK와 `bundle.txt`가 들어가고, 맥 ZIP에는 `G70 계기판 설치.app`(맥에서만 만들 수 있음: `osacompile`, `codesign -s -`)이 들어갑니다.
+- 휴대폰 설치 앱은 먼저 따로 빌드합니다: `ANDROID_HOME`(build-tools 34.0.0 · platforms android-34), `JAVA_HOME`(JDK 17), `APKS`(위 폴더), `KS`(저장소 밖 릴리스 키, PKCS12)와 `KS_PASS` 또는 `KS_PASS_FILE`을 주고 `bash installer/android/build.sh` → `build/g70-installer-android.apk`. 모든 버전을 같은 키로 서명해야 폰이 업데이트를 받습니다.
+- 결과: `g70-installer-windows.zip`, `g70-installer-mac.zip`, `g70-installer-linux.zip`, (`g70-installer-android.apk`), `SHA256SUMS.txt`. 이것만 릴리스에 올립니다.
 - `install.ps1`·`gui.ps1`은 UTF-8 BOM + CRLF로 유지합니다(Windows PowerShell 5.1).
 
 ## 시험 (차 없이)

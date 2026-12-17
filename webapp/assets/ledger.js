@@ -45,7 +45,7 @@ const Ledger=(()=>{
   book.replaceChildren(node('p','bookNote','차계부를 열고 있어요…'));
   try{
    db=await new Promise((resolve,reject)=>{
-    const req=indexedDB.open('vn.ledger.v1',1);
+    const req=indexedDB.open('g70.ledger.v1',1);
     req.onupgradeneeded=()=>{req.result.createObjectStore('entries',{keyPath:'id'});req.result.createObjectStore('photos')};
     req.onerror=()=>reject(req.error);
     req.onsuccess=()=>resolve(req.result);

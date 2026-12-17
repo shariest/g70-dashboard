@@ -156,7 +156,7 @@ class DeployTests(unittest.TestCase):
         self.assertFalse(any(c[0] in ("push", "rm") or c[:2] == ("pm", "install") for c in self.adb.calls))
 
     def test_hub_bootstrap_preserves_unknown_dashboard(self):
-        hub='com.veloster.carplayhub';dashboard='com.veloster.dashboard'
+        hub='com.github.shariest.g70.carplayhub';dashboard='com.github.shariest.g70.dashboard'
         remote=self.adb.packages[dashboard];self.adb.files[remote]=b'private dashboard trial'
         # Different, recognized old Hub forces the selected package through install/readback.
         old=b'old hub';self.adb.files[self.adb.packages[hub]]=old;self.apps[hub]['accepted'].add(digest(old))
@@ -168,11 +168,11 @@ class DeployTests(unittest.TestCase):
         self.assertFalse(any(dashboard in str(c) for c in self.adb.calls))
 
     def test_companion_subset_invalid_selections_never_contact_adb(self):
-        for selection in [(),('unknown',),('com.veloster.carplayhub',)*2]:
+        for selection in [(),('unknown',),('com.github.shariest.g70.carplayhub',)*2]:
             with self.assertRaises(m.Stopped):
                 m.change(self.adb,self.profile,'install-apps',self.backup,apps=self.apps,companions=selection)
         with self.assertRaises(m.Stopped):
-            m.change(self.adb,self.profile,'install',self.backup,apps=self.apps,companions=('com.veloster.carplayhub',))
+            m.change(self.adb,self.profile,'install',self.backup,apps=self.apps,companions=('com.github.shariest.g70.carplayhub',))
         self.assertEqual(self.adb.calls,[])
 
     def test_journal_sync_failure_stops_before_install(self):
@@ -279,7 +279,7 @@ class DeployTests(unittest.TestCase):
             self.deploy()
         self.assertEqual(self.adb.install_count, 0)
         remote = next(c[2] for c in self.adb.calls if c[0] == "push")
-        self.assertRegex(remote, r"^/data/local/tmp/vn-menu-[0-9a-f]{32}\.apk$")
+        self.assertRegex(remote, r"^/data/local/tmp/g70-menu-[0-9a-f]{32}\.apk$")
 
     def test_readback_mismatch_stops_remaining_install(self):
         self.adb.readback_bad = True
@@ -399,7 +399,7 @@ class DeployTests(unittest.TestCase):
         m.success("\r\nSuccess\r\n")
 
     def test_real_api17_pm_prefix_is_accepted_only_for_uploaded_path(self):
-        remote = "/data/local/tmp/vn-menu-123.apk"
+        remote = "/data/local/tmp/g70-menu-123.apk"
         m.success("\tpkg: " + remote + "\nSuccess\n", remote)
         with self.assertRaises(m.Stopped):
             m.success("pkg: /data/local/tmp/different.apk\nSuccess\n", remote)

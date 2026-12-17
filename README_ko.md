@@ -1,4 +1,4 @@
-# Veloster N Dashboard — 독립 N 계기판
+# Veloster N Dashboard — 독립 G70 계기판
 
 [English](README.md) | **한국어**
 
@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/reikop/veloster-n-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/reikop/veloster-n-dashboard/actions/workflows/ci.yml) [![CodeQL](https://github.com/reikop/veloster-n-dashboard/actions/workflows/codeql.yml/badge.svg)](https://github.com/reikop/veloster-n-dashboard/actions/workflows/codeql.yml)
 
-N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한을 사용합니다. 내 앱에는 인터넷 권한이 없습니다. [권한과 릴리스 검증](SECURITY_ko.md)
+G70 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한을 사용합니다. 내 앱에는 인터넷 권한이 없습니다. [권한과 릴리스 검증](SECURITY_ko.md)
 
 ## v1.19.1 · 휴대폰 연결과 앱 업데이트, N Web 서킷
 
@@ -18,7 +18,7 @@ N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한�
 
 **휴대폰 아이콘 → 연결 설정**에서 페어링한 기기를 고르면 시동 시 블루투스 인터넷 연결과 복구를 시도합니다. 자동 연결을 끄거나 이번 연결의 계기판 인터넷 사용량 추정치를 볼 수 있습니다. 내비에 Bluetooth PAN 기능이 필요합니다. 통화·음악 페어링만 지원하는 내비용 Bluetooth 교체 패치는 포함하지 않습니다. [연결과 업데이트 안내](pan/README.md)
 
-테더링을 제공하는 휴대폰이나 태블릿에서 계기판의 **QR 코드**를 스캔하거나 `http://veloster.local:8787`을 여세요. **네비 · 게이지 · 서킷 · 차계부 · 설정** 다섯 탭에서 목적지를 전송하고, 계기판 8종을 보고, 주유 영수증을 기기 안에서 읽고, 계기판 설정을 백업할 수 있습니다.
+테더링을 제공하는 휴대폰이나 태블릿에서 계기판의 **QR 코드**를 스캔하거나 `http://g70.local:8787`을 여세요. **네비 · 게이지 · 서킷 · 차계부 · 설정** 다섯 탭에서 목적지를 전송하고, 계기판 8종을 보고, 주유 영수증을 기기 안에서 읽고, 계기판 설정을 백업할 수 있습니다.
 
 ![태블릿의 인제 스피디움 현재 위치, 랩 기록과 N CUSTOM 모의 화면](docs/images/nweb-laps.png)
 
@@ -28,7 +28,7 @@ N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한�
 | --- | --- | --- |
 | ![전방 코스](docs/images/nweb-approach.png) | ![코너별 횡G 비교](docs/images/nweb-corner.png) | ![웹 계기판](docs/images/nweb-gauges.png) |
 
-[N CUSTOM 화면](docs/images/nweb-custom.png)에서 사양별 9개 항목을 확인하고 조합을 편집·저장할 수 있습니다. 차량에 직접 적용하는 기능은 제공하지 않습니다. [웹앱 사용법](webapp/README.md) · [브라우저 미리보기 다운로드](https://github.com/reikop/veloster-n-dashboard/releases/download/v1.19.1/vn-web-preview.html)
+[N CUSTOM 화면](docs/images/nweb-custom.png)에서 사양별 9개 항목을 확인하고 조합을 편집·저장할 수 있습니다. 차량에 직접 적용하는 기능은 제공하지 않습니다. [웹앱 사용법](webapp/README.md) · [브라우저 미리보기 다운로드](https://github.com/reikop/veloster-n-dashboard/releases/download/v1.19.1/g70-web-preview.html)
 
 한국형 택시 미터의 외관과 조작부, 레트로 VFD의 기어 표시도 다듬었습니다.
 
@@ -50,7 +50,7 @@ N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한�
 <details>
 <summary>이전 버전 실차 사진 보기</summary>
 
-<img src="docs/images/dashboard-overview-in-car.jpg" alt="국내 벨로스터 N 순정 내비에서 실행한 N 계기판 전체조망" width="480">
+<img src="docs/images/dashboard-overview-in-car.jpg" alt="국내 벨로스터 N 순정 내비에서 실행한 G70 계기판 전체조망" width="480">
 
 차주가 촬영한 실차 화면입니다. 수신하지 못한 값은 `-`로 표시합니다. 위치·촬영기기 메타데이터를 제거했으며 사진 픽셀은 변경하지 않았습니다.
 
@@ -58,7 +58,7 @@ N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한�
 
 ## 기능
 
-| N 계기판 | 내 앱 |
+| G70 계기판 | 내 앱 |
 | --- | --- |
 | 22개 화면과 전환 애니메이션, N 에이펙스, F1 핸들 12종, 레트로 9종 | 계기판 카드, 한 페이지에 앱 4개, 목록 편집 |
 | 내 차 3D, 한국 번호판 5종, 주행 연동 자동 카메라, 국내 서킷 6곳 랩 타이머 | 기본 앱과 도구, Bluetooth 페어링과 연결 점검 |
@@ -166,10 +166,10 @@ N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한�
 
    | 기기 | 파일 | 실행 |
    | --- | --- | --- |
-   | Windows | `vn-installer-windows.zip` | 압축을 풀고 `N계기판설치.cmd` 더블클릭 → 창에서 **[설치]** |
-   | 맥 | `vn-installer-mac.zip` | 압축을 풀고 `N 계기판 설치.app` 실행(처음 한 번: 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기]) |
-   | 안드로이드 폰·태블릿 | `vn-installer-android.apk` | 설치 후 OTG 어댑터(USB-C → USB-A 암) + A-A 케이블로 차에 연결(차 – A to C 젠더 – C to A 케이블 – A to C 젠더 – 폰 구성으로도 연결된 사례가 있음), **[설치]** |
-   | 리눅스·라즈베리파이 | `vn-installer-linux.zip` | `unzip vn-installer-linux.zip -d vn && cd vn && bash install.sh` |
+   | Windows | `g70-installer-windows.zip` | 압축을 풀고 `G70계기판설치.cmd` 더블클릭 → 창에서 **[설치]** |
+   | 맥 | `g70-installer-mac.zip` | 압축을 풀고 `G70 계기판 설치.app` 실행(처음 한 번: 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기]) |
+   | 안드로이드 폰·태블릿 | `g70-installer-android.apk` | 설치 후 OTG 어댑터(USB-C → USB-A 암) + A-A 케이블로 차에 연결(차 – A to C 젠더 – C to A 케이블 – A to C 젠더 – 폰 구성으로도 연결된 사례가 있음), **[설치]** |
+   | 리눅스·라즈베리파이 | `g70-installer-linux.zip` | `unzip g70-installer-linux.zip -d vn && cd vn && bash install.sh` |
 
 2. 차에서 **엔지니어링 모드**: 설정 → **SW 정보/업데이트**에서 업데이트 버튼 줄의 왼쪽 숨은 영역을 **5번**, 오른쪽 숨은 영역을 **1번**, 10초 안에 누릅니다. 암호는 2026년 `0567`, 2027년 `1278`입니다.
 3. **USB 디버깅 켜기**: 엔지니어링 모드 → **Diagnosis → Factory Test**에서 아래 세 줄을 한 줄씩 입력하고 매번 [SEND]를 누릅니다.
@@ -180,7 +180,7 @@ N 계기판은 Bluetooth PAN 웹 공유와 앱 업데이트에 인터넷 권한�
    0A 02
    ```
 
-   '내 앱'이나 N 계기판 1.11.0 이상이 이미 있으면 **'내 앱' → USB 디버깅 → ON** 또는 **N 계기판 설정 → 정보 → USB 디버깅 ON**으로 대신할 수 있습니다.
+   '내 앱'이나 G70 계기판 1.11.0 이상이 이미 있으면 **'내 앱' → USB 디버깅 → ON** 또는 **G70 계기판 설정 → 정보 → USB 디버깅 ON**으로 대신할 수 있습니다.
 4. 차 USB 포트와 컴퓨터를 **연결**하고(충전 전용이 아닌 데이터 케이블) 설치를 시작합니다. 설치기가 `jsn_kr`·API 17인지 확인한 뒤(빌드 번호가 다르면 경고만 함) 두 앱을 설치하고 차 화면에 '내 앱'을 엽니다.
 5. **USB 디버깅은 시동을 껐다 켜면 저절로 꺼집니다.**
 

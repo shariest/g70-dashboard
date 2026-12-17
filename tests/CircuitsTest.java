@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Circuits;
+import com.github.shariest.g70.vehicle.Circuits;
 
 /** Which circuit the car is at: each track's own start line, nothing in town, and KIC's two layouts told apart. */
 public final class CircuitsTest {
@@ -37,7 +37,7 @@ public final class CircuitsTest {
         double[] q=Circuits.point(kic,Circuits.points(kic)/2);
         check(Circuits.pick(q[0],q[1],kic)==kic,"the full course keeps it where it is the one driven");
         // TrackPath: a 100 x 50 m rectangle, 300 m round.
-        com.veloster.vehicle.TrackPath tp=new com.veloster.vehicle.TrackPath(new float[]{0,0,100,0,100,50,0,50});
+        com.github.shariest.g70.vehicle.TrackPath tp=new com.github.shariest.g70.vehicle.TrackPath(new float[]{0,0,100,0,100,50,0,50});
         check(Math.abs(tp.length-300)<1e-6,"track length");
         check(Math.abs(tp.along(40,-3)-40)<1e-6&&Math.abs(tp.along(103,20)-120)<1e-6,"distance along for a point beside the track");
         double[] r=tp.at(130);check(Math.abs(r[0]-100)<1e-6&&Math.abs(r[1]-30)<1e-6,"the point 130 m on is round the corner, 30 m up the far side");

@@ -1,4 +1,4 @@
-# N 계기판 USB 도구
+# G70 계기판 USB 도구
 
 [USB 업데이트](../../docs/USB_UPDATE.md)용 USB 메모리를 준비하는 Windows·맥 프로그램입니다.
 
@@ -12,18 +12,18 @@
 
 ## 실행
 [릴리스](https://github.com/reikop/veloster-n-dashboard/releases/latest)에서 받습니다.
-- **Windows**: `vn-usb-tool-windows.zip` → `N계기판USB.exe`. 관리자 권한을 묻습니다. SmartScreen 경고가 뜨면 **추가 정보 → 실행**을 누르세요.
-- **맥**: `vn-usb-tool-mac.zip` → `N 계기판 USB.app`. 처음에는 **우클릭 → 열기**로 엽니다.
+- **Windows**: `g70-usb-tool-windows.zip` → `G70 계기판USB.exe`. 관리자 권한을 묻습니다. SmartScreen 경고가 뜨면 **추가 정보 → 실행**을 누르세요.
+- **맥**: `g70-usb-tool-mac.zip` → `G70 계기판 USB.app`. 처음에는 **우클릭 → 열기**로 엽니다.
 
 포맷이나 쓰기 중에는 창이 닫히지 않습니다.
 
 ## 명령줄
 ```
-vn-usb-tool list                      USB 목록
-vn-usb-tool check ID                  검사
-vn-usb-tool write ID [--zip FILE]     최신 버전 넣기
-vn-usb-tool format ID --size N --yes  FAT32 포맷 (N: list의 size=)
-vn-usb-tool eject ID                  꺼내기
+g70-usb-tool list                      USB 목록
+g70-usb-tool check ID                  검사
+g70-usb-tool write ID [--zip FILE]     최신 버전 넣기
+g70-usb-tool format ID --size N --yes  FAT32 포맷 (N: list의 size=)
+g70-usb-tool eject ID                  꺼내기
 ```
 
 ## 개발

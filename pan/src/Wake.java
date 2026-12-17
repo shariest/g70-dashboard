@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
@@ -30,7 +30,7 @@ public final class Wake extends BroadcastReceiver {
     private static void start(Context c,boolean once){
         if(!BluetoothAdapter.checkBluetoothAddress(phone(c)))return;
         try{c.startService(new Intent(c,AutoPan.class).putExtra("once",once));}
-        catch(RuntimeException unavailable){android.util.Log.w("N-PAN","Phone connection unavailable");}
+        catch(RuntimeException unavailable){android.util.Log.w("G70-PAN","Phone connection unavailable");}
     }
     static boolean enable(Context c,BluetoothDevice d){
         if(d==null||d.getBondState()!=BluetoothDevice.BOND_BONDED)return false;

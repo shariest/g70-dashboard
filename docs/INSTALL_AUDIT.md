@@ -8,7 +8,7 @@ This audit responds to reports that installers could not find **My Apps** on the
 
 ## Primary finding
 
-The initial N Dashboard v5 and My Apps v8 APKs were the intended independent apps. The dashboard remains v5; My Apps v9 adds the new quick-entry service. Both declare launchable activities. My Apps explicitly launches `com.veloster.dashboard/.DashboardActivity`; it does not depend on the old button inside factory N Mode.
+The initial G70 Dashboard v5 and My Apps v8 APKs were the intended independent apps. The dashboard remains v5; My Apps v9 adds the new quick-entry service. Both declare launchable activities. My Apps explicitly launches `com.github.shariest.g70.dashboard/.DashboardActivity`; it does not depend on the old button inside factory N Mode.
 
 The research vehicle also had separately modified **AllMenu** and **DownloadMenu** apps. Those modifications supplied **HOME → All menus → Information → My Apps**. They were omitted from the initial public installation path. Installing the two independent APKs therefore did not reproduce the research vehicle's visible launch path. A missing icon alone does not establish that app installation failed.
 

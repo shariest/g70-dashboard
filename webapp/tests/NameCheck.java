@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.net.*;
 import java.util.Arrays;
@@ -45,6 +45,6 @@ final class NameCheck {
             dns.inspect(mutation,mutation.length);
         }
         assert LocalQr.encode("http://172.20.10.2:8787").length==625;
-        System.out.println("OK: veloster.local, A/AAAA/ANY, compressed questions, QU, known answers, conflicts, lease change, goodbye, IP QR");
+        System.out.println("OK: g70.local, A/AAAA/ANY, compressed questions, QU, known answers, conflicts, lease change, goodbye, IP QR");
     }
 }

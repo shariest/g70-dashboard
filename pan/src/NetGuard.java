@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.os.Build;
 import android.os.SystemClock;
@@ -80,7 +80,7 @@ final class NetGuard {
                     while(reader.ready()){
                         String line=reader.readLine();
                         if(line==null)break;
-                        if("NWEB_ACTIVE".equals(line)){active=true;Log.i("N-PAN",log+"RULES_ON");}
+                        if("NWEB_ACTIVE".equals(line)){active=true;Log.i("G70-PAN",log+"RULES_ON");}
                         if("NWEB_CLEAN".equals(line))cleaned=true;
                     }
                     try{proc.exitValue();break;}catch(IllegalThreadStateException running){}
@@ -96,7 +96,7 @@ final class NetGuard {
             }catch(IOException|InterruptedException|SecurityException ignored){}
             finally{
                 if(proc!=null)try{proc.getOutputStream().close();}catch(IOException ignored){}
-                Log.i("N-PAN",log+(!active?"RULES_ERROR":cleaned?"RULES_CLEAN":"CLEAN_UNCONFIRMED"));
+                Log.i("G70-PAN",log+(!active?"RULES_ERROR":cleaned?"RULES_CLEAN":"CLEAN_UNCONFIRMED"));
                 active=false;done=true;
             }
         }

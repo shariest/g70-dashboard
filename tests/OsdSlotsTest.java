@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 /** The OEM's separate image and text OSDs: replace, coexist, expire, hide. */
 public class OsdSlotsTest {

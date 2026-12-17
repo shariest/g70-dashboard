@@ -1,16 +1,16 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.app.*;
 import android.content.*;
 import android.content.pm.*;
 import android.os.*;
 import android.util.Log;
-import com.veloster.carplayhub.usb.*;
+import com.github.shariest.g70.carplayhub.usb.*;
 import java.io.*;
 import java.net.NetworkInterface;
 import java.util.*;
 import java.util.concurrent.*;
-import static com.veloster.dashboard.ReleaseFile.*;
+import static com.github.shariest.g70.dashboard.ReleaseFile.*;
 
 /** Owned by the dashboard process, never started from incoming web or Bluetooth payloads.
  * Only a signed index is fetched automatically. Download and installation each need a local tap. */
@@ -59,7 +59,7 @@ final class Ota {
                 boolean dual="BOTH_OFFLINE".equals(error);
                 recovery.observed(dual);
                 netError=dual?"NETWORK":error;
-                Log.i("N-PAN","net="+(dual?"DUAL_TIMEOUT":error.isEmpty()?"PROBE_OK":"PROBE_ERROR"));
+                Log.i("G70-PAN","net="+(dual?"DUAL_TIMEOUT":error.isEmpty()?"PROBE_OK":"PROBE_ERROR"));
                 if(error.isEmpty()){
                     probeAfter=0;probeFailures=0;
                     if(state==State.ERROR)next=0;
@@ -74,7 +74,7 @@ final class Ota {
     private static File root(){return new File(context.getFilesDir(),"ota");}
     private static NotificationManager notifications(){return (NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);}
     private static void report(State s,String text){
-        state=s;message=text;Log.i("N-PAN","ota="+s);
+        state=s;message=text;Log.i("G70-PAN","ota="+s);
         if(context==null)return;
         try{
             if(s==State.OFFER||s==State.READY){
@@ -127,7 +127,7 @@ final class Ota {
         }});
     }
     static boolean parked(){
-        return AutoPan.ignitionOn()&&"READY".equals(new Readings(com.veloster.vehicle.VehicleDash.webTelemetry())
+        return AutoPan.ignitionOn()&&"READY".equals(new Readings(com.github.shariest.g70.vehicle.VehicleDash.webTelemetry())
             .navState(SystemClock.elapsedRealtime()));
     }
     private static UsbInstaller.Offer ordered(UsbInstaller installer,File folder)throws Exception{
@@ -367,7 +367,7 @@ final class Ota {
                 if(code!=null||fallback==null)pending(context).edit().clear().apply();
             }
             if(code!=null){
-                Log.i("N-PAN","ota="+code);
+                Log.i("G70-PAN","ota="+code);
                 if(action==State.CHECK||action==State.FETCH){
                     netError=code;verifiedUntil=0;
                 }
@@ -397,6 +397,6 @@ final class Ota {
         }
     }
     private static String prompted;
-    static String label(UsbBundle.App a){return UsbBundle.DASHBOARD.equals(a.packageName)?"N 계기판":"내 앱";}
+    static String label(UsbBundle.App a){return UsbBundle.DASHBOARD.equals(a.packageName)?"G70 계기판":"내 앱";}
     static String mb(long bytes){return String.format(Locale.US,"%.1f MB",bytes/1000000.0);}
 }

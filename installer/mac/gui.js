@@ -1,14 +1,14 @@
 // 벨로스터 N 계기판 창 설치기 — macOS. scripts/build_mac_app.py가 이 파일을 osacompile(JavaScript, stay-open)로
-// "N 계기판 설치.app"으로 만들고, 설치.command · 두 APK · bundle.txt를 Contents/Resources/kit/에 넣는다.
-// 창 하나(터미널·Enter 없음)에서 [설치] / [삭제] / [진단 기록]을 누르면 kit를 ~/Library/Application Support/vn-installer/kit에
+// "G70 계기판 설치.app"으로 만들고, 설치.command · 두 APK · bundle.txt를 Contents/Resources/kit/에 넣는다.
+// 창 하나(터미널·Enter 없음)에서 [설치] / [삭제] / [진단 기록]을 누르면 kit를 ~/Library/Application Support/g70-installer/kit에
 // 복사해(앱 번들은 읽기 전용일 수 있다: Gatekeeper 격리 실행) 그곳의 설치.command를 --gui로 돌리고 출력을 줄 단위로 보여 준다.
 // 설치 규칙은 모두 설치.command에 있고 이 파일은 화면만 맡는다.
 // 설치.command --gui 상태 줄: @@STEP <제목>  @@WAIT <초> <안내>  @@ASK <질문>(NSAlert → y/n을 표준 입력으로)  @@FILE <경로>  @@DONE ok|fail <내용>
 // 업데이트: 창이 뜨면 설치.command --check-update를 뒤에서 돌려 '@@UPDATE <버전>'이 오면 [업데이트] 단추를 보인다. 누르면 --gui --update가
 // 새 설치기를 받아 확인하고 '@@OPEN <새 .app>'을 알리며, 이 앱은 그것을 열고 끝난다.
-// 시험용 환경 변수: VN_GUI_SMOKE=<파일>  창을 띄운 뒤 그 파일에 창 제목·버전 줄을 쓰고 끝낸다.
-//                  VN_GUI_AUTORUN=install|uninstall|diag  창이 뜨면 바로 그 단추를 누른다(대답은 VN_GUI_ANSWER=y|n, 없으면 n).
-//                  VN_GUI_ADB=<adb 경로>  설치.command --adb 로 넘긴다(가짜 adb).  끝나면 VN_GUI_SMOKE 파일에 기록 칸 전체를 쓰고 끝낸다.
+// 시험용 환경 변수: G70_GUI_SMOKE=<파일>  창을 띄운 뒤 그 파일에 창 제목·버전 줄을 쓰고 끝낸다.
+//                  G70_GUI_AUTORUN=install|uninstall|diag  창이 뜨면 바로 그 단추를 누른다(대답은 G70_GUI_ANSWER=y|n, 없으면 n).
+//                  G70_GUI_ADB=<adb 경로>  설치.command --adb 로 넘긴다(가짜 adb).  끝나면 G70_GUI_SMOKE 파일에 기록 칸 전체를 쓰고 끝낸다.
 ObjC.import('Cocoa');
 
 var USB_OFF = "USB 디버깅 끄기: 시동을 껐다 켜면 저절로 꺼집니다. 바로 끄려면 Factory Test에서 0A 01 → 65 00 → 0A 02 (또는 '내 앱' → USB 디버깅 → OFF)";
@@ -16,7 +16,7 @@ var env = $.NSProcessInfo.processInfo.environment;
 function getenv(k) { var v = env.objectForKey(k); return v.isNil() ? '' : ObjC.unwrap(v); }
 var fm = $.NSFileManager.defaultManager;
 var KIT_SRC = ObjC.unwrap($.NSBundle.mainBundle.resourcePath) + '/kit';
-var WORK = getenv('VN_GUI_WORK') || (ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/vn-installer/kit');   // VN_GUI_WORK: 시험용
+var WORK = getenv('G70_GUI_WORK') || (ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/g70-installer/kit');   // G70_GUI_WORK: 시험용
 
 var win, logView, statusLabel, bannerLabel, versionLabel, buttons = {}, fileBtn, copyBtn, updateBtn, target, timer;
 var checkTask = null, checkOut = '', newVersion = '', openPath = '';
@@ -28,7 +28,7 @@ function readBundle(dir) {
   if (s.isNil()) return '앱 목록(bundle.txt)이 없습니다. 설치기 ZIP을 다시 받아 주세요.';
   var v = {};
   ObjC.unwrap(s).split('\n').forEach(function (l) { if (l && l[0] !== '#') { var f = l.split('\t'); if (f.length >= 5) v[f[0]] = f[3]; } });
-  return "N 계기판 " + (v['N-Dashboard-API17.apk'] || '?') + " · '내 앱' " + (v['My-Apps-API17.apk'] || '?');
+  return "G70 계기판 " + (v['G70-Dashboard-API17.apk'] || '?') + " · '내 앱' " + (v['My-Apps-API17.apk'] || '?');
 }
 
 function label(text, x, y, w, h, size, bold, color) {
@@ -63,12 +63,12 @@ function finish(ok, msg) {
   bannerLabel.stringValue = (ok ? '완료했습니다. ' + msg : '중단했습니다: ' + msg + '\n기록 칸 내용과 기록 파일을 함께 보내 주시면 원인을 볼 수 있습니다.') + '\n' + USB_OFF;
   idle(true);
   // 업데이트를 받았으면 새 설치기를 열고 이 앱은 끝낸다.
-  if (ok && mode === 'update' && openPath && !getenv('VN_GUI_AUTORUN')) {
+  if (ok && mode === 'update' && openPath && !getenv('G70_GUI_AUTORUN')) {
     $.NSWorkspace.sharedWorkspace.openURL($.NSURL.fileURLWithPath(openPath));
     $.NSApp.terminate(null);
   }
-  var smoke = getenv('VN_GUI_SMOKE');
-  if (smoke && getenv('VN_GUI_AUTORUN')) {
+  var smoke = getenv('G70_GUI_SMOKE');
+  if (smoke && getenv('G70_GUI_AUTORUN')) {
     $(logText + '\nBANNER ' + (ok ? 'ok' : 'fail') + ' ' + msg + '\n').writeToFileAtomicallyEncodingError(smoke, true, $.NSUTF8StringEncoding, null);
     $.NSApp.terminate(null);
   }
@@ -80,7 +80,7 @@ function line(l) {
   if ((m = /^@@WAIT (\d+) (.*)$/.exec(l))) { waitBase = +m[1]; waitMsg = m[2]; waitAt = Date.now(); return; }
   if ((m = /^@@ASK (.*)$/.exec(l))) {
     var yes;
-    if (getenv('VN_GUI_AUTORUN')) yes = getenv('VN_GUI_ANSWER') === 'y';
+    if (getenv('G70_GUI_AUTORUN')) yes = getenv('G70_GUI_ANSWER') === 'y';
     else {
       var alert = $.NSAlert.alloc.init;
       alert.messageText = m[1];
@@ -144,7 +144,7 @@ function start(m) {
   if (m === 'uninstall') args.push('--uninstall');
   if (m === 'diag') args.push('--diag');
   if (m === 'update') args.push('--update');
-  if (getenv('VN_GUI_ADB')) args.push('--adb', getenv('VN_GUI_ADB'));
+  if (getenv('G70_GUI_ADB')) args.push('--adb', getenv('G70_GUI_ADB'));
   var e = env.mutableCopy;
   e.setObjectForKey('/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:' + getenv('PATH'), 'PATH');   // Finder로 연 앱은 PATH가 짧다
   task = $.NSTask.alloc.init;
@@ -213,10 +213,10 @@ ObjC.registerSubclass({
     'doUninstall:': { types: ['void', ['id']], implementation: function () {
       var a = $.NSAlert.alloc.init;
       a.messageText = '두 앱을 지울까요?';
-      a.informativeText = "차에서 N 계기판과 '내 앱', 그 설정을 지웁니다.\n\n'내 앱'에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 '내 앱'에서 ☆를 끄세요. " +
+      a.informativeText = "차에서 G70 계기판과 '내 앱', 그 설정을 지웁니다.\n\n'내 앱'에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 '내 앱'에서 ☆를 끄세요. " +
         '이미 지웠다면 ☆를 길게 눌러 나오는 순정 설정에서 원래 기능을 고르면 됩니다.';
       a.addButtonWithTitle('삭제'); a.addButtonWithTitle('취소');
-      if (getenv('VN_GUI_AUTORUN') || a.runModal === $.NSAlertFirstButtonReturn) start('uninstall');
+      if (getenv('G70_GUI_AUTORUN') || a.runModal === $.NSAlertFirstButtonReturn) start('uninstall');
     } },
     'doCancel:': { types: ['void', ['id']], implementation: function () { cancel(); } },
     'doUpdate:': { types: ['void', ['id']], implementation: function () {
@@ -235,8 +235,8 @@ ObjC.registerSubclass({
     } },
     'tick:': { types: ['void', ['id']], implementation: function () { tick(); } },
     'autorun:': { types: ['void', ['id']], implementation: function () {
-      var a = getenv('VN_GUI_AUTORUN'), s = getenv('VN_GUI_SMOKE');
-      if (a) { if (a === 'uninstall') start('uninstall'); else start(a); return; }   // update: VN_GUI_AUTORUN=update
+      var a = getenv('G70_GUI_AUTORUN'), s = getenv('G70_GUI_SMOKE');
+      if (a) { if (a === 'uninstall') start('uninstall'); else start(a); return; }   // update: G70_GUI_AUTORUN=update
       if (s) {
         $(ObjC.unwrap(win.title) + '\n' + ObjC.unwrap(versionLabel.stringValue) + '\n').writeToFileAtomicallyEncodingError(s, true, $.NSUTF8StringEncoding, null);
         $.NSApp.terminate(null);
@@ -294,8 +294,8 @@ function build() {
   win.makeKeyAndOrderFront(null);
   $.NSApp.activateIgnoringOtherApps(true);
   timer = $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(0.2, target, 'tick:', null, true);
-  if (!getenv('VN_GUI_AUTORUN')) startCheck();
-  if (getenv('VN_GUI_SMOKE') || getenv('VN_GUI_AUTORUN'))
+  if (!getenv('G70_GUI_AUTORUN')) startCheck();
+  if (getenv('G70_GUI_SMOKE') || getenv('G70_GUI_AUTORUN'))
     $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(1.0, target, 'autorun:', null, false);
 }
 

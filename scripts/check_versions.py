@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     "apps/dashboard/AndroidManifest.xml": r'android:versionName="([^"]+)"',
     "apps/hub/AndroidManifest.xml": r'android:versionName="([^"]+)"',
-    "installer/android/src/com/veloster/installer/Flow.java": r'static final String VERSION = "([^"]+)"',
+    "installer/android/src/com/github/shariest/g70/installer/Flow.java": r'static final String VERSION = "([^"]+)"',
     "installer/install.ps1": r"\$InstallerVersion = '([^']+)'",
     "installer/설치.command": r"^INSTALLER_VERSION='([^']+)'",
 }

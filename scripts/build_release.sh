@@ -25,20 +25,20 @@ for app in dashboard hub; do
   python3 scripts/build.py "$app" --android-jar "$TOOLS/android.jar" --r8-jar "$TOOLS/r8.jar" --aapt2 "$AAPT2" --java "$JAVA" --out "$OUT/build-$app" \
     --platform-key "$TOOLS/platform.pk8" --platform-cert "$TOOLS/platform.x509.pem"
 done
-python3 scripts/sign_apk_v1_legacy.py --key "$TOOLS/platform.pk8" --cert "$TOOLS/platform.x509.pem" "$OUT/build-dashboard/dashboard-UNSIGNED.apk" "$OUT/apks/N-Dashboard-API17.apk"
+python3 scripts/sign_apk_v1_legacy.py --key "$TOOLS/platform.pk8" --cert "$TOOLS/platform.x509.pem" "$OUT/build-dashboard/dashboard-UNSIGNED.apk" "$OUT/apks/G70-Dashboard-API17.apk"
 python3 scripts/sign_apk_v1_legacy.py --key "$TOOLS/platform.pk8" --cert "$TOOLS/platform.x509.pem" "$OUT/build-hub/hub-UNSIGNED.apk" "$OUT/apks/My-Apps-API17.apk"
-APKS="$OUT/apks" OUT="$OUT/vn-installer-android.apk" bash installer/android/build.sh
-python3 scripts/package_installer.py --out "$OUT/assets" --apks "$OUT/apks" --android-apk "$OUT/vn-installer-android.apk"
+APKS="$OUT/apks" OUT="$OUT/g70-installer-android.apk" bash installer/android/build.sh
+python3 scripts/package_installer.py --out "$OUT/assets" --apks "$OUT/apks" --android-apk "$OUT/g70-installer-android.apk"
 python3 webapp/build.py --out "$OUT/assets"
-(cd "$OUT/assets" && shasum -a 256 vn-web-preview.html >> SHA256SUMS.txt)
+(cd "$OUT/assets" && shasum -a 256 g70-web-preview.html >> SHA256SUMS.txt)
 # USB 업데이트 bundle, when the update key is given (UPDATE_KEY: its private half, PEM): listed in SHA256SUMS.txt too.
 if [ -n "${UPDATE_KEY:-}" ]; then
-  python3 scripts/usb_update.py --dashboard "$OUT/apks/N-Dashboard-API17.apk" --hub "$OUT/apks/My-Apps-API17.apk" \
-    --key "$UPDATE_KEY" --cert "$TOOLS/platform.x509.pem" --out "$OUT/assets/vn-usb-update.zip"
+  python3 scripts/usb_update.py --dashboard "$OUT/apks/G70-Dashboard-API17.apk" --hub "$OUT/apks/My-Apps-API17.apk" \
+    --key "$UPDATE_KEY" --cert "$TOOLS/platform.x509.pem" --out "$OUT/assets/g70-usb-update.zip"
   mkdir -p "$OUT/check-ota"
   "${JAVA_HOME:+$JAVA_HOME/bin/}javac" -cp "$OUT/build-dashboard/classes" -d "$OUT/check-ota" pan/tests/BundleCheck.java
-  "$JAVA" -cp "$OUT/build-dashboard/classes:$OUT/check-ota" com.veloster.dashboard.BundleCheck \
-    "$OUT/assets/vn-usb-update.zip" "$VERSION" "$OUT/apks/N-Dashboard-API17.apk" "$OUT/apks/My-Apps-API17.apk"
-  (cd "$OUT/assets" && shasum -a 256 vn-usb-update.zip >> SHA256SUMS.txt)
+  "$JAVA" -cp "$OUT/build-dashboard/classes:$OUT/check-ota" com.github.shariest.g70.dashboard.BundleCheck \
+    "$OUT/assets/g70-usb-update.zip" "$VERSION" "$OUT/apks/G70-Dashboard-API17.apk" "$OUT/apks/My-Apps-API17.apk"
+  (cd "$OUT/assets" && shasum -a 256 g70-usb-update.zip >> SHA256SUMS.txt)
 fi
 echo "release $VERSION:"; cat "$OUT/assets/SHA256SUMS.txt"

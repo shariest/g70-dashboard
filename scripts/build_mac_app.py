@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the macOS window installer "N 계기판 설치.app" from installer/mac/gui.js (JXA, osacompile, stay-open applet).
+"""Build the macOS window installer "G70 계기판 설치.app" from installer/mac/gui.js (JXA, osacompile, stay-open applet).
 
-The app carries its own kit in Contents/Resources/kit/: 설치.command, N-Dashboard-API17.apk, My-Apps-API17.apk and
+The app carries its own kit in Contents/Resources/kit/: 설치.command, G70-Dashboard-API17.apk, My-Apps-API17.apk and
 bundle.txt (scripts/apk_info.py). It is ad-hoc signed (codesign -s -); Gatekeeper asks once ("그래도 열기").
 macOS only (osacompile, plutil, codesign). Never connects to a vehicle.
 
@@ -19,7 +19,7 @@ import apk_info  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 I = ROOT / "installer"
-APP_NAME = "N 계기판 설치.app"
+APP_NAME = "G70 계기판 설치.app"
 
 
 def build(apks, out):
@@ -38,8 +38,8 @@ def build(apks, out):
         shutil.copy2(apks / name, kit / name)
     (kit / "bundle.txt").write_bytes(bundle.encode("utf-8"))
     plist = app / "Contents" / "Info.plist"
-    for key, kind, value in (("CFBundleName", "string", "N 계기판 설치"), ("CFBundleDisplayName", "string", "N 계기판 설치"),
-                             ("CFBundleIdentifier", "string", "com.veloster.installer.mac"),
+    for key, kind, value in (("CFBundleName", "string", "G70 계기판 설치"), ("CFBundleDisplayName", "string", "G70 계기판 설치"),
+                             ("CFBundleIdentifier", "string", "com.github.shariest.g70.installer.mac"),
                              ("CFBundleShortVersionString", "string", version), ("LSMinimumSystemVersion", "string", "11.0")):
         subprocess.run(["plutil", "-replace", key, "-" + kind, value, str(plist)], check=True)
     subprocess.run(["plutil", "-lint", str(plist)], check=True, stdout=subprocess.DEVNULL)
@@ -53,7 +53,7 @@ def build(apks, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--apks", type=Path, required=True, help="folder with N-Dashboard-API17.apk and My-Apps-API17.apk")
+    p.add_argument("--apks", type=Path, required=True, help="folder with G70-Dashboard-API17.apk and My-Apps-API17.apk")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     print(build(a.apks, a.out))

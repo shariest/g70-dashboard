@@ -1,7 +1,7 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
-import com.veloster.vehicle.Telemetry;
-import com.veloster.vehicle.ShiftGuide;
+import com.github.shariest.g70.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.ShiftGuide;
 
 /** Narrow allow-list. No identity, GPS, phone/media info, storage or commands. */
 final class Readings {

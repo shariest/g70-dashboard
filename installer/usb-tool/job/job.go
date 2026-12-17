@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/bundle"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/bundle"
 )
 
 // Key is the update key bundles must be signed with (tests swap it).
 var Key = bundle.PublicKey()
 
-// OnStick describes the vn-update folder on a mounted stick.
+// OnStick describes the g70-update folder on a mounted stick.
 type OnStick struct {
 	State    string           `json:"state"` // none, ok, bad
 	Release  string           `json:"release,omitempty"`
@@ -42,7 +42,7 @@ func ReadStick(mount string) OnStick {
 // Write puts the bundle from the release ZIP zipPath onto the stick at mount and reads it back.
 //
 // The ZIP is checked first (signature, APK hashes) so a bad download never touches the stick. The files go into
-// vn-update.part/ (APKs first, manifest last), the old vn-update/ is removed, the new folder renamed in, and the
+// g70-update.part/ (APKs first, manifest last), the old g70-update/ is removed, the new folder renamed in, and the
 // result checked again from the stick itself. log gets one Korean line per step, progress (may be nil) the fraction of
 // bytes copied.
 func Write(zipPath, mount string, log func(string), progress func(float64)) (*bundle.Manifest, error) {
@@ -82,7 +82,7 @@ func Write(zipPath, mount string, log func(string), progress func(float64)) (*bu
 		log(name + " 씀")
 	}
 	if err := os.RemoveAll(final); err != nil {
-		return nil, fmt.Errorf("USB의 이전 vn-update를 지우지 못했습니다: %w", err)
+		return nil, fmt.Errorf("USB의 이전 g70-update를 지우지 못했습니다: %w", err)
 	}
 	if err := os.Rename(part, final); err != nil {
 		return nil, fmt.Errorf("USB 폴더 이름을 바꾸지 못했습니다: %w", err)

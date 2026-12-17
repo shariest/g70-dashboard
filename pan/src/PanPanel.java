@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.app.*;
 import android.bluetooth.*;
@@ -13,7 +13,7 @@ import java.util.*;
 
 /** Local opt-in only. Neither a broadcast nor a web request can nominate a phone. */
 public final class PanPanel extends Activity implements Runnable {
-    private static final String LEGACY="com.veloster.pan";
+    private static final String LEGACY="com.github.shariest.g70.pan";
     private final Handler ui=new Handler();
     private LinearLayout body;
     private TextView stage,info,detail,retry,forget,toggle,usage;

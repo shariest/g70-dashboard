@@ -1,4 +1,4 @@
-import com.veloster.carplayhub.BluetoothSession;
+import com.github.shariest.g70.carplayhub.BluetoothSession;
 
 public class BluetoothSessionTest {
     static class Radio implements BluetoothSession.Radio {

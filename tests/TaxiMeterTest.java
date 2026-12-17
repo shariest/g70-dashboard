@@ -1,4 +1,4 @@
-import com.veloster.vehicle.TaxiMeter;
+import com.github.shariest.g70.vehicle.TaxiMeter;
 
 public final class TaxiMeterTest {
     private static void check(boolean value, String message) { if (!value) throw new AssertionError(message); }

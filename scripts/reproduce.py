@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild the two car APKs from this checkout and compare them byte for byte with a published release.
 
-The car APKs (N-Dashboard-API17.apk, My-Apps-API17.apk) are built from these sources with pinned tools
+The car APKs (G70-Dashboard-API17.apk, My-Apps-API17.apk) are built from these sources with pinned tools
 (scripts/ci_tools.sh checks every download's SHA-256) and V1-signed with the *public* AOSP platform test key, whose
 RSA signature is deterministic. So anyone can make the identical files, and a matching SHA-256 shows the released APK
 holds exactly this source code and nothing else. Background and limits: SECURITY.md.
@@ -9,7 +9,7 @@ holds exactly this source code and nothing else. Background and limits: SECURITY
 usage:
   reproduce.py --aapt2 PATH [--release vX.Y.Z | --bundle bundle.txt] [--tools DIR] [--out DIR] [--java JAVA]
 
-  --release vX.Y.Z  download that release's vn-installer-linux.zip and SHA256SUMS.txt from GitHub, check the ZIP
+  --release vX.Y.Z  download that release's g70-installer-linux.zip and SHA256SUMS.txt from GitHub, check the ZIP
                     against SHA256SUMS.txt, read the APK hashes from its bundle.txt and compare
   --bundle FILE     compare with a bundle.txt you already have (e.g. unpacked from any installer ZIP)
   neither           only build and print the hashes
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "reikop/veloster-n-dashboard"
-APPS = (("dashboard", "N-Dashboard-API17.apk"), ("hub", "My-Apps-API17.apk"))
+APPS = (("dashboard", "G70-Dashboard-API17.apk"), ("hub", "My-Apps-API17.apk"))
 
 
 def sha256(data):
@@ -57,11 +57,11 @@ def fetch(url):
 
 def release_bundle(tag):
     base = "https://github.com/%s/releases/download/%s/" % (REPO, tag)
-    archive = fetch(base + "vn-installer-linux.zip")
+    archive = fetch(base + "g70-installer-linux.zip")
     sums = fetch(base + "SHA256SUMS.txt").decode("utf-8")
     listed = {name.strip(): digest.lower() for digest, name in (l.split(None, 1) for l in sums.splitlines() if l.strip())}
-    if listed.get("vn-installer-linux.zip") != sha256(archive):
-        raise SystemExit("vn-installer-linux.zip does not match the release's SHA256SUMS.txt")
+    if listed.get("g70-installer-linux.zip") != sha256(archive):
+        raise SystemExit("g70-installer-linux.zip does not match the release's SHA256SUMS.txt")
     with zipfile.ZipFile(io.BytesIO(archive)) as z:
         bundle = read_bundle(z.read("bundle.txt").decode("utf-8"))
         for name in bundle:   # bundle.txt describes the APKs right beside it
@@ -101,7 +101,7 @@ def main():
     a = p.parse_args()
 
     expected = release_bundle(a.release) if a.release else read_bundle(a.bundle.read_text("utf-8")) if a.bundle else None
-    with tempfile.TemporaryDirectory(prefix="vn-reproduce-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="g70-reproduce-") as tmp:
         out = a.out.resolve() if a.out else Path(tmp)
         out.mkdir(parents=True, exist_ok=True)
         rebuilt = build(a, out)

@@ -1,4 +1,4 @@
-import com.veloster.vehicle.DayPhase;
+import com.github.shariest.g70.vehicle.DayPhase;
 
 /** Sky of the 8-bit views: day, twilight or night from Seoul's sunrise and sunset by month. */
 public final class DayPhaseTest {

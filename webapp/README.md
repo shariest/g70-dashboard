@@ -5,7 +5,7 @@
 계기판을 설치하고 한 번 실행하세요. 이후 부팅·업데이트·실행 시 내장 서비스가 자동 시작합니다. 브라우저를 닫아도 서버는 대기합니다. Android가 앱을 강제 종료한 경우 계기판을 다시 여세요.
 
 1. 테더링 기기를 내비와 Bluetooth **PAN**으로 연결합니다. 통화와 음악 페어링만 지원하는 순정 장치에서는 별도의 PAN 환경이 필요합니다. 자동 연결과 앱 업데이트는 [PAN 연결 설정](../pan/README.md)을 참고하세요.
-2. 계기판 상단 휴대폰 아이콘을 누릅니다. 해당 테더링 기기로 QR을 스캔하거나 `http://veloster.local:8787`을 엽니다. QR은 숫자 주소를 사용합니다. 이름 해석이 안 되면 QR을 사용하세요. 기존에 같은 포트로 다른 웹 공유가 실행 중이면 해당 공유를 종료합니다.
+2. 계기판 상단 휴대폰 아이콘을 누릅니다. 해당 테더링 기기로 QR을 스캔하거나 `http://g70.local:8787`을 엽니다. QR은 숫자 주소를 사용합니다. 이름 해석이 안 되면 QR을 사용하세요. 기존에 같은 포트로 다른 웹 공유가 실행 중이면 해당 공유를 종료합니다.
 3. 태블릿에서 보려면 태블릿이 테더링을 제공해야 합니다. 같은 Wi-Fi에 연결된 다른 기기는 접속할 수 없습니다. 테더링 제공 기기에서 별도 비밀번호 없이 열리므로 신뢰하는 기기만 사용하세요.
 
 <img src="../docs/images/nweb-phone.png" width="260" alt="휴대폰 내비 미리보기">
@@ -54,7 +54,7 @@ v1.19.1에서는 휴대폰과 태블릿의 하단 메뉴가 **네비 · 게이�
 
 ## English
 
-N Web is embedded in N Dashboard and starts at boot, package replacement and launch. It requires an existing Bluetooth PAN. See [PAN setup and temporary routes](../pan/README.md#english) for automatic connection and app updates. Open the dashboard once after installation. On the device providing tethering, scan the QR from the phone icon or open `http://veloster.local:8787`. The server remains available while the browser is closed. It follows the PAN address and accepts the gateway device only. See [security and data handling](../SECURITY.md).
+N Web is embedded in G70 Dashboard and starts at boot, package replacement and launch. It requires an existing Bluetooth PAN. See [PAN setup and temporary routes](../pan/README.md#english) for automatic connection and app updates. Open the dashboard once after installation. On the device providing tethering, scan the QR from the phone icon or open `http://g70.local:8787`. The server remains available while the browser is closed. It follows the PAN address and accepts the gateway device only. See [security and data handling](../SECURITY.md).
 
 The Korean UI has five tabs for navigation, gauges, circuit, expenses and settings. **게이지** offers eight instrument layouts. On phones and tablets, **서킷** shows the course map, current position and lap times on one fixed screen. Tap the map for a forward view of up to 200 m. Tap again for the whole course. Tap 최대 횡G to compare absolute peak lateral G for each bend against the previous completed lap. 지난 랩 compares the last two completed laps in this session. The app numbers bends from the shape of the bundled centreline. Official turn numbers may differ. Without a fix, the forward view previews the start line and hides the vehicle arrow.
 
@@ -73,4 +73,4 @@ node webapp/tests/gauges.cjs
 node webapp/tests/circuit.cjs
 ```
 
-The generated preview is `build/webapp/vn-web-preview.html`. The dashboard build embeds a separate live HTML bundle in `assets/nweb/index.html`. See [build instructions](../docs/BUILD.md).
+The generated preview is `build/webapp/g70-web-preview.html`. The dashboard build embeds a separate live HTML bundle in `assets/nweb/index.html`. See [build instructions](../docs/BUILD.md).

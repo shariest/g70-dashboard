@@ -62,7 +62,7 @@ func TestCheck(t *testing.T) {
 	if status(unmounted, "연결") != Fail {
 		t.Errorf("%+v", unmounted)
 	}
-	ro := Check(Drive{FS: "FAT32", Scheme: "MBR", Partitions: 1, Mount: "/nonexistent-vn-test", Free: 1 << 30})
+	ro := Check(Drive{FS: "FAT32", Scheme: "MBR", Partitions: 1, Mount: "/nonexistent-g70-test", Free: 1 << 30})
 	if status(ro, "쓰기·읽기") != Fail {
 		t.Errorf("%+v", ro)
 	}
@@ -71,8 +71,8 @@ func TestCheck(t *testing.T) {
 func TestFormatSteps(t *testing.T) {
 	// diskutil eraseDisk output (macOS 26) and the Windows script's markers
 	out := []string{"Started erase on disk5", "Unmounting disk", "Creating the partition map", "Waiting for partitions to activate",
-		"Formatting disk5s1 as MS-DOS (FAT32) with name VNUPDATE", "512 bytes per physical sector", "Mounting disk", "Finished erase on disk5",
-		"VNSTEP clear", "VNSTEP init", "VNSTEP partition", "VNSTEP format", "VNSTEP letter", "VNSTEP done"}
+		"Formatting disk5s1 as MS-DOS (FAT32) with name G70UPDATE", "512 bytes per physical sector", "Mounting disk", "Finished erase on disk5",
+		"G70STEP clear", "G70STEP init", "G70STEP partition", "G70STEP format", "G70STEP letter", "G70STEP done"}
 	var got []float64
 	var steps []string
 	for _, l := range out {

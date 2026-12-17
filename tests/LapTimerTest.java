@@ -1,4 +1,4 @@
-import com.veloster.vehicle.LapTimer;
+import com.github.shariest.g70.vehicle.LapTimer;
 
 /** Lap timer: tap starts and closes laps, hold stops then clears, quick double taps never make a lap. */
 public final class LapTimerTest {

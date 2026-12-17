@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
@@ -8,7 +8,7 @@ import java.util.Arrays;
 
 /** A single IPv4 host on a two-endpoint PAN. No service list, traffic forwarding or external resolver. */
 final class Mdns {
-    static final String HOST="veloster.local", GROUP="224.0.0.251";
+    static final String HOST="g70.local", GROUP="224.0.0.251";
     static final int PORT=5353, TTL=30, MAX=4096;
     static final int IGNORE=0, MULTICAST=1, UNICAST=2, CONFLICT=3;
     private static final byte[] NAME={8,'v','e','l','o','s','t','e','r',5,'l','o','c','a','l',0};

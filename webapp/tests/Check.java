@@ -1,7 +1,7 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.net.*;
-import com.veloster.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.Telemetry;
 import java.io.*;
 import java.nio.file.*;
 
@@ -32,7 +32,7 @@ public final class Check {
             "bt-pan 00000000 012CA8C0 0003 0 0 0 00000000\n";
         assert PanAddress.route("bt-pan",new BufferedReader(new StringReader(routes))).equals("192.168.44.1");
         assert PanAddress.route("bnep0",new BufferedReader(new StringReader(routes))).equals("");
-        Readings r=new Readings(new com.veloster.vehicle.Telemetry());
+        Readings r=new Readings(new com.github.shariest.g70.vehicle.Telemetry());
         assert r.line(0).equals(EMPTY);
         r.data.units(new byte[]{0,0,0},100);
         r.data.speed(81,100);

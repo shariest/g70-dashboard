@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/release"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/release"
 )
 
 func TestReplaceKeepsOldOnFailureAndCleansUp(t *testing.T) {

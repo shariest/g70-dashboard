@@ -1,4 +1,4 @@
-import com.veloster.carplayhub.usb.UsbBundle;
+import com.github.shariest.g70.carplayhub.usb.UsbBundle;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -13,7 +13,7 @@ public class UsbBundleTest {
     static byte[] sign(PrivateKey k, byte[] data) throws Exception { Signature s = Signature.getInstance("SHA256withRSA"); s.initSign(k); s.update(data); return s.sign(); }
     static byte[] text(String... lines) { return (String.join("\n", lines) + "\n").getBytes(StandardCharsets.US_ASCII); }
     static byte[] good(String... apps) {
-        String[] head = {"VNUSB1", "release=1.15.0", "product=jsn_kr", "sdk=17", "signer=" + SIGNER};
+        String[] head = {"G70USB1", "release=1.15.0", "product=jsn_kr", "sdk=17", "signer=" + SIGNER};
         String[] all = new String[head.length + apps.length]; System.arraycopy(head, 0, all, 0, head.length); System.arraycopy(apps, 0, all, head.length, apps.length);
         return text(all);
     }
@@ -24,7 +24,7 @@ public class UsbBundleTest {
     public static void main(String[] args) throws Exception {
         KeyPairGenerator g = KeyPairGenerator.getInstance("RSA"); g.initialize(2048);
         KeyPair kp = g.generateKeyPair(), other = g.generateKeyPair();
-        String dash = "app=com.veloster.dashboard,35,20000000," + D + ",dashboard.apk", hub = "app=com.veloster.carplayhub,21,90000," + H + ",hub.apk";
+        String dash = "app=com.github.shariest.g70.dashboard,35,20000000," + D + ",dashboard.apk", hub = "app=com.github.shariest.g70.carplayhub,21,90000," + H + ",hub.apk";
         byte[] m = good(hub, dash);
         UsbBundle b = UsbBundle.verify(m, sign(kp.getPrivate(), m), kp.getPublic());
         check(b.release.equals("1.15.0") && b.signer.equals(SIGNER) && b.apps.size() == 2, "a good manifest reads");
@@ -44,11 +44,11 @@ public class UsbBundleTest {
         check(rejected(kp, good()) != null, "no app refused");
         check(rejected(kp, good(dash, dash)) != null, "the same app twice refused");
         check(rejected(kp, good("app=com.evil.app,1,10," + D + ",x.apk")) != null, "another package refused");
-        check(rejected(kp, good("app=com.veloster.dashboard,35,10," + D + ",../x.apk")) != null, "a path in the file name refused");
-        check(rejected(kp, good("app=com.veloster.dashboard,35,99999999," + D + ",d.apk")) != null, "an oversized APK refused");
-        check(rejected(kp, good("app=com.veloster.dashboard,035,10," + D + ",d.apk")) != null, "a padded number refused");
+        check(rejected(kp, good("app=com.github.shariest.g70.dashboard,35,10," + D + ",../x.apk")) != null, "a path in the file name refused");
+        check(rejected(kp, good("app=com.github.shariest.g70.dashboard,35,99999999," + D + ",d.apk")) != null, "an oversized APK refused");
+        check(rejected(kp, good("app=com.github.shariest.g70.dashboard,035,10," + D + ",d.apk")) != null, "a padded number refused");
         check(rejected(kp, text("VNUSB2", "release=1.15.0", "product=jsn_kr", "sdk=17", "signer=" + SIGNER, dash)) != null, "another format version refused");
-        check(rejected(kp, text("VNUSB1", "product=jsn_kr", "release=1.15.0", "sdk=17", "signer=" + SIGNER, dash)) != null, "fields out of order refused");
+        check(rejected(kp, text("G70USB1", "product=jsn_kr", "release=1.15.0", "sdk=17", "signer=" + SIGNER, dash)) != null, "fields out of order refused");
         byte[] crlf = new String(good(dash), StandardCharsets.US_ASCII).replace("\n", "\r\n").getBytes(StandardCharsets.US_ASCII);
         check(rejected(kp, crlf) != null, "CR LF refused");
         System.out.println("PASS: USB update manifest - signature, format, order, device and version checks");

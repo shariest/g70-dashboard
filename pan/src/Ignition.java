@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.content.Context;
 import com.hkmc.bcm.BCMManager;

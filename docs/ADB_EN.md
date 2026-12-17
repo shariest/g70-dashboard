@@ -40,7 +40,7 @@ Each entry is **two hexadecimal bytes separated by one space**. Do not enter `65
 
 To request normal USB mode through the same path, use `0A 01` SEND → `65 00` SEND → `0A 02` SEND. This guide does not suggest probing other command numbers.
 
-If My Apps or N Dashboard 1.11.0+ is already installed **and you can open it**, **My Apps → USB 디버깅 → ON** or **N Dashboard settings → 정보 (Info) → USB 디버깅 ON** offers the existing OEM request. A displayed ON state still does not prove physical connectivity. This button cannot supply initial access before the app is installed.
+If My Apps or G70 Dashboard 1.11.0+ is already installed **and you can open it**, **My Apps → USB 디버깅 → ON** or **G70 Dashboard settings → 정보 (Info) → USB 디버깅 ON** offers the existing OEM request. A displayed ON state still does not prove physical connectivity. This button cannot supply initial access before the app is installed.
 
 ## 3. Check USB enumeration separately from ADB
 
@@ -62,13 +62,13 @@ The successful case reported **Telechips / DiPO**, VID `0x18d1`, PID `0xd00d`. U
 | `unauthorized` | Accept an authorization dialog if the head unit actually shows one. Do not assume an old OEM build always displays it. |
 | `device` | Read the target properties below before installation. |
 
-These examples use bash/zsh syntax. On Windows PowerShell, substitute the serial directly for `"$VN_SERIAL"` instead of using this POSIX assignment.
+These examples use bash/zsh syntax. On Windows PowerShell, substitute the serial directly for `"$G70_SERIAL"` instead of using this POSIX assignment.
 
 ```sh
-VN_SERIAL='YOUR_DEVICE_SERIAL'
-adb -s "$VN_SERIAL" shell getprop ro.product.name
-adb -s "$VN_SERIAL" shell getprop ro.build.version.sdk
-adb -s "$VN_SERIAL" shell getprop ro.build.version.incremental
+G70_SERIAL='YOUR_DEVICE_SERIAL'
+adb -s "$G70_SERIAL" shell getprop ro.product.name
+adb -s "$G70_SERIAL" shell getprop ro.build.version.sdk
+adb -s "$G70_SERIAL" shell getprop ro.build.version.incremental
 ```
 
 The supported target returns `jsn_kr`, `17`, and `eng.vmadmin.20250902.081552`, respectively. Use ordinary `adb shell`: `adb shell -T` failed with this old adbd. Continue with [installation and first launch](INSTALL_EN.md), then configure [Quick entry](QUICK_ENTRY.md) so you can reopen My Apps without ADB.

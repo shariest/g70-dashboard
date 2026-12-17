@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 /** Count distinct failed network probes, not the UI/connection loop ticks.
  * The budget survives a PAN service reconnect. A verified HTTPS reply clears it. */

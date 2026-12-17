@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 /** The navigation's next turn from both cluster paths (NaviTurn). */
 public class NaviTurnTest {

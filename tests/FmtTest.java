@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Fmt;
+import com.github.shariest.g70.vehicle.Fmt;
 import java.util.Locale;
 import java.util.Random;
 

@@ -1,12 +1,12 @@
-// Command vn-usb-tool prepares a USB stick for the N Dashboard's USB update (My Apps → USB 업데이트).
+// Command g70-usb-tool prepares a USB stick for the G70 Dashboard's USB update (My Apps → USB 업데이트).
 //
 // Run without arguments it opens its own window (macOS WKWebView, Windows WebView2): it lists USB sticks, reads the update files on them and
 // compares their version with the latest GitHub release, checks the stick for the head unit (FAT32, MBR, room,
 // write/read), formats it FAT32 and writes the latest bundle after checking its signature and hashes. At start it
 // updates itself from the latest release (--no-update skips that).
 //
-//	vn-usb-tool [--no-update] [--browser | --no-browser]
-//	vn-usb-tool list | check ID | write ID [--zip FILE] | format ID --size BYTES --yes | eject ID | version
+//	g70-usb-tool [--no-update] [--browser | --no-browser]
+//	g70-usb-tool list | check ID | write ID [--zip FILE] | format ID --size BYTES --yes | eject ID | version
 package main
 
 import (
@@ -20,11 +20,11 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/drives"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/job"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/release"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/selfupdate"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/ui"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/drives"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/job"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/release"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/selfupdate"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/ui"
 )
 
 // version is set at release build time (-ldflags "-X main.version=1.16.0"); "dev" never self-updates.
@@ -39,11 +39,11 @@ func main() {
 }
 
 func run(args []string) error {
-	fs := flag.NewFlagSet("vn-usb-tool", flag.ContinueOnError)
+	fs := flag.NewFlagSet("g70-usb-tool", flag.ContinueOnError)
 	noUpdate := fs.Bool("no-update", false, "시작할 때 자기 업데이트를 하지 않음")
 	browser := fs.Bool("browser", false, "자체 창 대신 기본 브라우저에서 열기")
 	noBrowser := fs.Bool("no-browser", false, "창도 브라우저도 열지 않고 주소만 출력")
-	zipFile := fs.String("zip", "", "write: 받아 둔 vn-usb-update.zip을 사용")
+	zipFile := fs.String("zip", "", "write: 받아 둔 g70-usb-update.zip을 사용")
 	yes := fs.Bool("yes", false, "format: 확인 없이 포맷")
 	size := fs.Int64("size", 0, "format: list가 보여 준 그 디스크의 바이트 크기 (디스크 번호는 다시 꽂으면 다른 USB에 붙을 수 있음)")
 	cmd := ""
@@ -103,7 +103,7 @@ func run(args []string) error {
 			if err != nil {
 				return err
 			}
-			if z, err = rel.Fetch(ctx, "vn-usb-update.zip", filepath.Join(os.TempDir(), "vn-usb-tool", rel.Version), nil); err != nil {
+			if z, err = rel.Fetch(ctx, "g70-usb-update.zip", filepath.Join(os.TempDir(), "g70-usb-tool", rel.Version), nil); err != nil {
 				return err
 			}
 		}
@@ -162,7 +162,7 @@ func run(args []string) error {
 		return err
 	}
 	go func() { <-srv.Quit(); closeWindow() }()
-	if err := runWindow(url, "N 계기판 USB 업데이트", func() bool { return !srv.Busy() }); err == errNoWindow {
+	if err := runWindow(url, "G70 계기판 USB 업데이트", func() bool { return !srv.Busy() }); err == errNoWindow {
 		return srv.Browse(url) // Windows without the WebView2 runtime
 	} else if err != nil {
 		return err

@@ -36,7 +36,7 @@ dns=10.0.0.7
 '''
 class NetTests(unittest.TestCase):
     def check_plan(self,route='0',routes='',fail=0,swap=0):
-        s=subprocess.check_output(['java','-cp',str(HOST),'com.veloster.dashboard.AutoCheck',route],text=True)
+        s=subprocess.check_output(['java','-cp',str(HOST),'com.github.shariest.g70.dashboard.AutoCheck',route],text=True)
         self.assertTrue(s.startswith('PATH=/system/bin:/system/xbin\n'))
         commands=DOUBLES+s.replace('PATH=/system/bin:/system/xbin','PATH=/nonexistent',1)
         r=subprocess.run(['/bin/bash','--noprofile','--norc','-c',commands],input='hold\n',text=True,

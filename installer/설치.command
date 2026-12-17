@@ -6,21 +6,21 @@
 # i30 PD 포팅(sung9155/i30-pd-dashboard, MIT)의 설치기를 벨로스터 N JSN에 맞게 고친 것이다.
 # 기본 macOS bash 3.2 에서 돌아가야 하므로 bash 4 기능(연관 배열 등)은 쓰지 않는다.
 #
-# 앱 파일: 설치기 ZIP에 든 N-Dashboard-API17.apk · My-Apps-API17.apk 만 설치한다. 옆의 bundle.txt(scripts/apk_info.py가 만듦)에
+# 앱 파일: 설치기 ZIP에 든 G70-Dashboard-API17.apk · My-Apps-API17.apk 만 설치한다. 옆의 bundle.txt(scripts/apk_info.py가 만듦)에
 # 적힌 패키지·SHA-256과 다르면 설치하지 않는다. 인터넷에서 앱을 받지 않으므로 인터넷이 없어도 된다(adb가 없을 때만 받음).
 # 테스트 버전은 'test' 사전 배포의 다른 설치기 ZIP이다.
 # 테스트 인자: --adb <adb 경로>  --yes(확인 모두 예, 대기/프롬프트 생략)  --uninstall(두 앱 삭제)
 #              --diag(설치하지 않고 진단 기록 파일만 만든다)
-# 창 설치기(N 계기판 설치.app)용: --gui  묻지 않고(Enter 대기 없음) 차를 스스로 기다리며, 줄 단위로 찍고 아래 상태 줄을 낸다.
+# 창 설치기(G70 계기판 설치.app)용: --gui  묻지 않고(Enter 대기 없음) 차를 스스로 기다리며, 줄 단위로 찍고 아래 상태 줄을 낸다.
 #              @@STEP <제목>  @@WAIT <초> <안내>  @@ASK <질문>(표준 입력에서 y/n 한 줄을 읽음)  @@FILE <경로>  @@DONE ok|fail <내용>
 # 업데이트: --check-update  최신 릴리스가 이 설치기보다 새것이면 '@@UPDATE <버전>' 한 줄만 찍는다(인터넷이 없으면 아무것도 안 찍음).
-#           --update  최신 릴리스의 설치기 ZIP(맥 vn-installer-mac.zip, 리눅스 vn-installer-linux.zip)을 받아 SHA256SUMS.txt로 확인하고
-#                     맥은 ~/Library/Application Support/vn-installer/update/<버전>, 리눅스는 ~/vn-installer-<버전>에 푼다.
-#                     --gui면 '@@OPEN <새 설치기>'를 찍는다. 시험용: VN_RELEASES(릴리스 주소)
+#           --update  최신 릴리스의 설치기 ZIP(맥 g70-installer-mac.zip, 리눅스 g70-installer-linux.zip)을 받아 SHA256SUMS.txt로 확인하고
+#                     맥은 ~/Library/Application Support/g70-installer/update/<버전>, 리눅스는 ~/g70-installer-<버전>에 푼다.
+#                     --gui면 '@@OPEN <새 설치기>'를 찍는다. 시험용: G70_RELEASES(릴리스 주소)
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"; ME="$(basename "$0")"
-# OS: Darwin(맥) / Linux. VN_OS로 바꿀 수 있다(시험 도구가 Windows Git Bash에서 리눅스 경로를 돌릴 때).
-OS="${VN_OS:-$(uname -s)}"; [ "$OS" = Darwin ] || OS=Linux
+# OS: Darwin(맥) / Linux. G70_OS로 바꿀 수 있다(시험 도구가 Windows Git Bash에서 리눅스 경로를 돌릴 때).
+OS="${G70_OS:-$(uname -s)}"; [ "$OS" = Darwin ] || OS=Linux
 INSTALLER_VERSION='1.19.1'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
 PRODUCT='jsn_kr'                               # 벨로스터 N 국내 사양 내비
 VERIFIED_BUILD='eng.vmadmin.20250902.081552'   # 공개 앱 설치·실행을 확인한 빌드(docs/INSTALL.md). 다르면 경고만 하고 설치한다.
@@ -28,8 +28,8 @@ VERIFIED_BUILD='eng.vmadmin.20250902.081552'   # 공개 앱 설치·실행을 �
 PT_URL=''
 if [ "$OS" = Darwin ]; then PT_URL='https://dl.google.com/android/repository/platform-tools-latest-darwin.zip'
 else case "$(uname -m)" in x86_64|amd64) PT_URL='https://dl.google.com/android/repository/platform-tools-latest-linux.zip' ;; esac; fi
-RELEASES="${VN_RELEASES:-https://github.com/reikop/veloster-n-dashboard/releases}"; RELEASES="${RELEASES%/}"   # VN_RELEASES: 시험용 가짜 릴리스 서버
-APKS='N-Dashboard-API17.apk My-Apps-API17.apk'   # 동봉 APK 이름(installer/README.md)
+RELEASES="${G70_RELEASES:-https://github.com/reikop/veloster-n-dashboard/releases}"; RELEASES="${RELEASES%/}"   # G70_RELEASES: 시험용 가짜 릴리스 서버
+APKS='G70-Dashboard-API17.apk My-Apps-API17.apk'   # 동봉 APK 이름(installer/README.md)
 BUNDLE="$ROOT/bundle.txt"
 ADB=''; YES=''; UNINSTALL=''; DIAG=''; GUI=''; CHECK_UPDATE=''; UPDATE=''
 while [ $# -gt 0 ]; do
@@ -45,10 +45,10 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-pkg_of()  { case "$1" in N-Dashboard-*) echo com.veloster.dashboard ;; *) echo com.veloster.carplayhub ;; esac; }
-name_of() { case "$1" in N-Dashboard-*) echo 'N 계기판' ;; *) echo "'내 앱'" ;; esac; }
+pkg_of()  { case "$1" in G70-Dashboard-*) echo com.github.shariest.g70.dashboard ;; *) echo com.github.shariest.g70.carplayhub ;; esac; }
+name_of() { case "$1" in G70-Dashboard-*) echo 'G70 계기판' ;; *) echo "'내 앱'" ;; esac; }
 
-if [ "$OS" = Darwin ]; then LOGDIR="$HOME/Library/Logs/vn-installer"; else LOGDIR="${XDG_STATE_HOME:-$HOME/.local/state}/vn-installer"; fi
+if [ "$OS" = Darwin ]; then LOGDIR="$HOME/Library/Logs/g70-installer"; else LOGDIR="${XDG_STATE_HOME:-$HOME/.local/state}/g70-installer"; fi
 mkdir -p "$LOGDIR"
 LOG="$LOGDIR/install_$(date +%Y%m%d_%H%M%S).log"
 
@@ -118,8 +118,8 @@ newer() { [ "$(vnum "$1")" -gt "$(vnum "$INSTALLER_VERSION")" ]; }
 do_update() {
   local v="$1" asset dir z s want got target
   head_ "새 설치기 $v 받기"
-  if [ "$OS" = Darwin ]; then asset=vn-installer-mac.zip; dir="$HOME/Library/Application Support/vn-installer/update/$v"
-  else asset=vn-installer-linux.zip; dir="$HOME/vn-installer-$v"; fi
+  if [ "$OS" = Darwin ]; then asset=g70-installer-mac.zip; dir="$HOME/Library/Application Support/g70-installer/update/$v"
+  else asset=g70-installer-linux.zip; dir="$HOME/g70-installer-$v"; fi
   z="$LOGDIR/update-$v.zip"; s="$LOGDIR/SHA256SUMS-$v.txt"
   note "받는 중: $RELEASES/download/v$v/$asset"
   curl -fsSL --max-time 300 -o "$z" "$RELEASES/download/v$v/$asset" 2>>"$LOG" && curl -fsSL --max-time 30 -o "$s" "$RELEASES/download/v$v/SHA256SUMS.txt" 2>>"$LOG" \
@@ -131,7 +131,7 @@ do_update() {
   if [ "$OS" = Darwin ]; then ditto -x -k "$z" "$dir" 2>>"$LOG"
   elif command -v unzip >/dev/null; then unzip -q -o "$z" -d "$dir" 2>>"$LOG"
   else python3 -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$z" "$dir" 2>>"$LOG"; fi || die "압축 해제 실패: $z" 2
-  if [ "$OS" = Darwin ]; then target="$dir/N 계기판 설치.app"; else target="$dir/install.sh"; chmod +x "$dir"/*.sh 2>/dev/null; fi
+  if [ "$OS" = Darwin ]; then target="$dir/G70 계기판 설치.app"; else target="$dir/install.sh"; chmod +x "$dir"/*.sh 2>/dev/null; fi
   [ -e "$target" ] || die "받은 설치기에서 $(basename "$target")을 찾지 못했습니다: $dir" 2
   ok "새 설치기: $target"
   note '예전 설치기는 지워도 됩니다.'
@@ -209,7 +209,7 @@ if [ -z "$UNINSTALL$DIAG" ]; then
     [ "$got" = "$(field_ $apk 5)" ] || die "$apk 이(가) 이 설치기에 든 파일과 다릅니다(SHA-256 불일치). 설치하지 않습니다.
 설치기 ZIP을 다시 받아 압축을 푼 뒤 실행하세요." 2
   done
-  BUNDLED="N 계기판 $(field_ N-Dashboard-API17.apk 4) · '내 앱' $(field_ My-Apps-API17.apk 4)"
+  BUNDLED="G70 계기판 $(field_ G70-Dashboard-API17.apk 4) · '내 앱' $(field_ My-Apps-API17.apk 4)"
   ok "이 설치기에 든 버전: $BUNDLED"
 fi
 
@@ -234,9 +234,9 @@ wait_() { if [ -n "$GUI" ]; then [ "$1" != "$WAIT_MSG" ] && { log "$1"; WAIT_MSG
 wait_end() { [ -n "$WAIT_MSG" ] && [ -z "$GUI" ] && echo; WAIT_MSG=''; }
 udev_fix() {
   warn '이 PC가 USB 장치(차)를 읽을 권한이 없습니다(리눅스 udev 규칙 없음).'
-  note '  /etc/udev/rules.d/51-vndashboard.rules 에 차(VID 18d1, PID d00d) 한 줄만 넣으면 됩니다. 다른 기기는 건드리지 않습니다.'
+  note '  /etc/udev/rules.d/51-g70dashboard.rules 에 차(VID 18d1, PID d00d) 한 줄만 넣으면 됩니다. 다른 기기는 건드리지 않습니다.'
   if ask '규칙을 넣을까요? (sudo 관리자 암호를 물을 수 있습니다)'; then
-    if printf '%s\n' 'SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="d00d", MODE="0666"' | sudo tee /etc/udev/rules.d/51-vndashboard.rules >>"$LOG" 2>&1 \
+    if printf '%s\n' 'SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="d00d", MODE="0666"' | sudo tee /etc/udev/rules.d/51-g70dashboard.rules >>"$LOG" 2>&1 \
        && sudo udevadm control --reload-rules >>"$LOG" 2>&1 && sudo udevadm trigger >>"$LOG" 2>&1; then
       "$ADB" kill-server >/dev/null 2>&1; ok '규칙을 넣었습니다. USB 케이블을 뺐다가 다시 꽂으세요.'
     else warn '규칙을 넣지 못했습니다.  sudo adb kill-server; sudo adb devices  로 차가 보이는지 확인하세요.'; fi
@@ -299,10 +299,10 @@ note "차에 깔린 버전: $cur"
 # 정해 둔 속성, 두 앱의 버전, 우리 앱 태그·충돌·설치 기록만. 차 기록 전체에는 블루투스로 붙은 폰 이름·번호·연락처가 섞인다.
 if [ -n "$DIAG" ]; then
   head_ '진단 기록 모으기 (차에는 아무것도 바꾸지 않습니다)'
-  TAGS='VehicleDash:V VNCarPlayHub:V VNQuickEntry:V NDashboard:V AndroidRuntime:E PackageManager:I'
+  TAGS='VehicleDash:V G70CarPlayHub:V VNQuickEntry:V NDashboard:V AndroidRuntime:E PackageManager:I'
   desk="$HOME/Desktop"; [ "$OS" = Linux ] && desk="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
   [ -d "$desk" ] || desk="$HOME"; [ -d "$desk" ] || desk="$LOGDIR"
-  out="$desk/vn_진단기록_$(date +%Y%m%d_%H%M%S).txt"
+  out="$desk/g70_진단기록_$(date +%Y%m%d_%H%M%S).txt"
   {
     echo "벨로스터 N 계기판 진단 기록 — $(date '+%Y-%m-%d %H:%M') / PC 설치기 $INSTALLER_VERSION ($(os_name))"
     echo; echo '[내비]'
@@ -390,7 +390,7 @@ ok "지금 차에 깔린 버전: $(versions)"
 
 # --- '내 앱' 실행 -----------------------------------------------------------
 head_ "5) '내 앱' 실행"
-adb_ -s "$SERIAL" shell am start -n com.veloster.carplayhub/.HubActivity >/dev/null
+adb_ -s "$SERIAL" shell am start -n com.github.shariest.g70.carplayhub/.HubActivity >/dev/null
 echo
 ok "완료! 차 화면 '내 앱'에서 실행 바로가기를 켜면(docs/QUICK_ENTRY_ko.md)"
 ok "노트북 없이 HOME 가장자리 버튼으로 다시 열 수 있습니다."

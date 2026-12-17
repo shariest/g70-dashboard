@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.app.*;
 import android.bluetooth.*;
@@ -86,7 +86,7 @@ public final class AutoPan extends Service implements Runnable {
         return "외부 응답 없음 · 인터넷 자동 복구 중";
     }
     private void stage(String id,String text){
-        if(!step.equals(id))Log.i("N-PAN","auto="+id);
+        if(!step.equals(id))Log.i("G70-PAN","auto="+id);
         step=id;message=text;
     }
     public IBinder onBind(Intent i){return null;}
@@ -165,7 +165,7 @@ public final class AutoPan extends Service implements Runnable {
         // Only the selected PAN profile, never HFP, A2DP, the adapter or the pairing.
         // Some OEM stacks keep reporting CONNECTED after bt-pan disappeared.
         if((stale||manual)&&profile!=null&&target!=null)loop.owned=true;
-        if(loop.owned){settleUntil=now+1800;Log.i("N-PAN","auto=PAN_RECOVER");}
+        if(loop.owned){settleUntil=now+1800;Log.i("G70-PAN","auto=PAN_RECOVER");}
         manual=false;
         again(why,now);
     }
@@ -196,7 +196,7 @@ public final class AutoPan extends Service implements Runnable {
                 Ota.offline();result="";nextCheck=now+1000;
             }
             prevRoute=route;
-            Log.i("N-PAN","net="+(route==2?"PAN_MODEM":route==1?"PAN_ROUTE":route==0?"NO_ROUTE":route==-1?"OTHER_ROUTE":"ROUTE_UNKNOWN"));
+            Log.i("G70-PAN","net="+(route==2?"PAN_MODEM":route==1?"PAN_ROUTE":route==0?"NO_ROUTE":route==-1?"OTHER_ROUTE":"ROUTE_UNKNOWN"));
         }
         guard.configure(p.name,p,route,now);
         stage("PAN_IP","휴대폰에 연결됨");
@@ -212,7 +212,7 @@ public final class AutoPan extends Service implements Runnable {
             Ota.verified()?"GITHUB_OK":Ota.netError.isEmpty()?"CHECKING":"OTA_"+Ota.netError;
         if(!lastInternet.equals(result)){
             lastInternet=result;
-            Log.i("N-PAN","net="+result);
+            Log.i("G70-PAN","net="+result);
         }
         int quiet=Ota.recovery.quietSeconds(now,ready&&"OTA_NETWORK".equals(result),
             WebSession.inUse(),Ota.keepLink());
@@ -235,7 +235,7 @@ public final class AutoPan extends Service implements Runnable {
             stage("RESUME","절전 복귀 · 시동과 인터넷 다시 확인 중");
         }
         int ignition=power(now);
-        if(ignition!=ign){ign=ignition;Log.i("N-PAN","ign="+(ign==1?"ON":ign==0?"OFF":"UNKNOWN"));}
+        if(ignition!=ign){ign=ignition;Log.i("G70-PAN","ign="+(ign==1?"ON":ign==0?"OFF":"UNKNOWN"));}
         if(ign<0){hold("NO_IGN","차량 전원 신호 확인 중 · 자동 연결 대기");return;}
         if(ign==0){
             hold("OFF","시동 꺼짐 · 다음 시동 대기");
@@ -316,7 +316,7 @@ public final class AutoPan extends Service implements Runnable {
         if(power!=null)power.close();
         if(active==this)active=null;
         stopForeground(true);
-        Log.i("N-PAN","auto=END");
+        Log.i("G70-PAN","auto=END");
         super.onDestroy();
     }
 }

@@ -1,8 +1,8 @@
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import com.veloster.neondrive.DriveModel;
-import com.veloster.neondrive.DriveSignals;
-import com.veloster.neondrive.NeonRenderer;
+import com.github.shariest.g70.neondrive.DriveModel;
+import com.github.shariest.g70.neondrive.DriveSignals;
+import com.github.shariest.g70.neondrive.NeonRenderer;
 import java.io.File;
 
 /**
@@ -100,7 +100,7 @@ public final class NeonDrivePreview {
         String[] idle = {"light-night", "park-night", "light-day", "park-day"};
         for (int i = 0; i < idle.length; i++) {
             NeonRenderer ir = new NeonRenderer(); ir.setCarSprites(SPRITES);
-            ir.setTheme(i < 2 ? com.veloster.neondrive.Theme.NIGHT : com.veloster.neondrive.Theme.DAY);
+            ir.setTheme(i < 2 ? com.github.shariest.g70.neondrive.Theme.NIGHT : com.github.shariest.g70.neondrive.Theme.DAY);
             DriveSignals is = new DriveSignals(); DriveModel im = new DriveModel(); Car ic = new Car();
             long t0 = base + 9_000_000L + i * 100_000L;
             ic.kmh = 64; ic.pedal = 20; ic.gear = 3;
@@ -122,7 +122,7 @@ public final class NeonDrivePreview {
             ap.setColor(0xff1a0836); ac.drawRect(0, 200, 300, 300, ap);
         }
         for (int i = 0; i < 2; i++) {
-            NeonRenderer mr = new NeonRenderer(); mr.setCarSprites(SPRITES); mr.setTheme(i == 0 ? com.veloster.neondrive.Theme.NIGHT : com.veloster.neondrive.Theme.DAY);
+            NeonRenderer mr = new NeonRenderer(); mr.setCarSprites(SPRITES); mr.setTheme(i == 0 ? com.github.shariest.g70.neondrive.Theme.NIGHT : com.github.shariest.g70.neondrive.Theme.DAY);
             mr.setMedia(i == 0 ? "이토록 아름다운 밤에 우리가 함께라면" : "Plastic Love", i == 0 ? "에스지 워너비" : "Mariya Takeuchi", 0.42f, i == 0 ? art : null);
             DriveSignals ms = new DriveSignals(); DriveModel mm = new DriveModel(); Car mc = new Car();
             mc.kmh = 76; mc.pedal = 25; mc.gear = 4;
@@ -138,7 +138,7 @@ public final class NeonDrivePreview {
         }
         // Tail lamps: on (dim, no high-mount stop lamp), off, and braking with them on, at night and by day.
         String[] lampCases = {"tail-on", "tail-off", "tail-brake"};
-        for (int th : new int[] {com.veloster.neondrive.Theme.NIGHT, com.veloster.neondrive.Theme.DAY}) {
+        for (int th : new int[] {com.github.shariest.g70.neondrive.Theme.NIGHT, com.github.shariest.g70.neondrive.Theme.DAY}) {
             for (int i = 0; i < lampCases.length; i++) {
                 NeonRenderer lr = new NeonRenderer(); lr.setCarSprites(SPRITES); lr.setTheme(th);
                 DriveSignals ls = new DriveSignals(); DriveModel lmodel = new DriveModel(); Car lc = new Car();
@@ -148,12 +148,12 @@ public final class NeonDrivePreview {
             }
         }
         // Settings panel and every factory colour on the cruise scene.
-        for (int i = 0; i < com.veloster.neondrive.CarPaint.COUNT; i++) {
+        for (int i = 0; i < com.github.shariest.g70.neondrive.CarPaint.COUNT; i++) {
             Bitmap painted = SPRITES.copy(Bitmap.Config.ARGB_8888, true);
             int w = painted.getWidth(), rowH = painted.getHeight() / 9;
             int[] px = new int[w * rowH];
             painted.getPixels(px, 0, w, 0, 0, w, rowH);
-            com.veloster.neondrive.CarPaint.repaint(px, i);
+            com.github.shariest.g70.neondrive.CarPaint.repaint(px, i);
             painted.setPixels(px, 0, w, 0, 0, w, rowH);
             NeonRenderer renderer = new NeonRenderer();
             renderer.setCarSprites(painted);
@@ -162,17 +162,17 @@ public final class NeonDrivePreview {
             Car car = new Car(); car.kmh = 74; car.pedal = 14;
             DriveModel.State st = settle(model, signals, car, 9_000_000L + i * 100_000L);
             renderer.setUi(0f, i == 1, i, false, 0);
-            render(renderer, st, new File(dir, "paint-" + i + "-" + com.veloster.neondrive.CarPaint.CODE[i] + (i == 1 ? "-settings" : "") + ".png"), 800, 480);
+            render(renderer, st, new File(dir, "paint-" + i + "-" + com.github.shariest.g70.neondrive.CarPaint.CODE[i] + (i == 1 ? "-settings" : "") + ".png"), 800, 480);
             if (i == 0) { renderer.setUi(1f, false, 0, false, 0); render(renderer, st, new File(dir, "gear-button.png"), 800, 480); }
             if (i == 0) {   // every time of day, plus the settings panel at sunset
                 String[] timeNames = {"night", "morning", "day", "sunset"};
-                for (int th = 0; th < com.veloster.neondrive.Theme.COUNT; th++) {
+                for (int th = 0; th < com.github.shariest.g70.neondrive.Theme.COUNT; th++) {
                     NeonRenderer tr = new NeonRenderer(); tr.setCarSprites(painted); tr.setTheme(th);
                     tr.setClock(true, "22:51", "", "11월 23일 (월)");
                     tr.setUi(0f, false, i, false, 0);
                     render(tr, st, new File(dir, "time-" + th + "-" + timeNames[th] + ".png"), 800, 480);
                 }
-                NeonRenderer sr = new NeonRenderer(); sr.setCarSprites(painted); sr.setTheme(com.veloster.neondrive.Theme.SUNSET);
+                NeonRenderer sr = new NeonRenderer(); sr.setCarSprites(painted); sr.setTheme(com.github.shariest.g70.neondrive.Theme.SUNSET);
                 sr.setUi(0f, true, i, false, 0);
                 sr.setClock(true, "17:52", "", "11월 23일 (월)");
                 sr.setSunInfo("07:09", "17:08", 3.0, 2, 35.18, 129.08);

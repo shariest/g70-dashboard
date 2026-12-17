@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;

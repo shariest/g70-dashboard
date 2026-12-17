@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Pack the owner installers (installer/) into the release assets. Every installer carries both app APKs.
 
-Release assets (written to --out): vn-installer-windows.zip, vn-installer-mac.zip (with "N 계기판 설치.app"),
-vn-installer-linux.zip, optionally vn-installer-android.apk (--android-apk, built by installer/android/build.sh), and
+Release assets (written to --out): g70-installer-windows.zip, g70-installer-mac.zip (with "G70 계기판 설치.app"),
+g70-installer-linux.zip, optionally g70-installer-android.apk (--android-apk, built by installer/android/build.sh), and
 SHA256SUMS.txt over all of them. The raw app APKs are not release assets.
 
---apks DIR is required: N-Dashboard-API17.apk and My-Apps-API17.apk are checked (an APK, the expected package) and go
+--apks DIR is required: G70-Dashboard-API17.apk and My-Apps-API17.apk are checked (an APK, the expected package) and go
 into every ZIP with bundle.txt (scripts/apk_info.py: file, package, versionCode, versionName, sha256); the installers
 install only those bytes. The mac .app needs macOS (osacompile, codesign).
 
@@ -28,7 +28,7 @@ import apk_info  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 I = ROOT / "installer"
 SETS = {
-    "windows": [("N계기판설치.cmd", "N계기판설치.cmd", 0o644), ("gui.ps1", "gui.ps1", 0o644),
+    "windows": [("G70계기판설치.cmd", "G70계기판설치.cmd", 0o644), ("gui.ps1", "gui.ps1", 0o644),
                 ("설치.cmd", "설치.cmd", 0o644), ("삭제.cmd", "삭제.cmd", 0o644), ("진단기록.cmd", "진단기록.cmd", 0o644),
                 ("install.ps1", "install.ps1", 0o644), ("icon/installer.ico", "installer.ico", 0o644)],
     "mac": [("설치.command", "설치.command", 0o755), ("삭제.command", "삭제.command", 0o755), ("진단기록.command", "진단기록.command", 0o755)],
@@ -67,15 +67,15 @@ def package(apks, out, android_apk=None):
     bundle = apk_info.bundle(apks).encode("utf-8")   # refuses before anything is written
     if android_apk is not None:
         info = apk_info.manifest(android_apk)
-        if info.get("package") != "com.veloster.installer":
+        if info.get("package") != "com.github.shariest.g70.installer":
             raise ValueError("not the phone installer: %s is %s" % (android_apk, info.get("package")))
     out.mkdir(parents=True, exist_ok=True)
     assets = []
-    with tempfile.TemporaryDirectory(prefix="vn-mac-app-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="g70-mac-app-") as tmp:
         import build_mac_app
         app = build_mac_app.build(apks, tmp)
         for os_name, files in SETS.items():
-            target = out / ("vn-installer-" + os_name + ".zip")
+            target = out / ("g70-installer-" + os_name + ".zip")
             with zipfile.ZipFile(target, "w") as z:
                 for src, name, mode in files:
                     add(z, (I / src).read_bytes(), name, mode)
@@ -87,7 +87,7 @@ def package(apks, out, android_apk=None):
                     add_tree(z, app, app.name)
             assets.append(target)
     if android_apk is not None:
-        target = out / "vn-installer-android.apk"
+        target = out / "g70-installer-android.apk"
         if Path(android_apk).resolve() != target.resolve():
             shutil.copyfile(android_apk, target)
         assets.append(target)
@@ -99,8 +99,8 @@ def package(apks, out, android_apk=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--apks", type=Path, required=True, help="folder with N-Dashboard-API17.apk and My-Apps-API17.apk (always bundled)")
-    p.add_argument("--android-apk", type=Path, help="the signed vn-installer-android.apk to list as a release asset")
+    p.add_argument("--apks", type=Path, required=True, help="folder with G70-Dashboard-API17.apk and My-Apps-API17.apk (always bundled)")
+    p.add_argument("--android-apk", type=Path, help="the signed g70-installer-android.apk to list as a release asset")
     a = p.parse_args()
     for path in package(a.apks, a.out, a.android_apk):
         print(path)

@@ -15,7 +15,7 @@ Version 1.18.1 offers three edge button sizes. Restoration after a full power cy
 1. Follow [Installation](INSTALL_EN.md). The guided installer opens My Apps after checking the installed APKs. If needed, open it explicitly:
 
    ```sh
-   adb -s YOUR_DEVICE_SERIAL shell am start -n com.veloster.carplayhub/.HubActivity
+   adb -s YOUR_DEVICE_SERIAL shell am start -n com.github.shariest.g70.carplayhub/.HubActivity
    ```
 
 2. Tap **바로가기 버튼 / Shortcut button** below the dashboard card in My Apps.
@@ -28,7 +28,7 @@ My Apps hides the edge button while you use its menus or USB update screen. The 
 
 ## Floating readings
 
-Open **Settings → Floating** in N Dashboard. Selecting a preset turns the window on. Choose **Default** for four readings in a square, **Wide** for four in a row or **Mini** for a single compact capsule. The preview shows sample readings and the actual window dimensions in pixels.
+Open **Settings → Floating** in G70 Dashboard. Selecting a preset turns the window on. Choose **Default** for four readings in a square, **Wide** for four in a row or **Mini** for a single compact capsule. The preview shows sample readings and the actual window dimensions in pixels.
 
 Choose **Look → N style** for an N badge and blue instruments on Default, Wide and Mini. New setups start with this look. Existing saved looks are preserved. Round gauges keep their own appearance.
 
@@ -80,9 +80,9 @@ After explicitly enabling a mode, boot or app replacement requests restoration o
 Diagnostic commands, while connected:
 
 ```sh
-adb -s YOUR_DEVICE_SERIAL shell pm path com.veloster.carplayhub
-adb -s YOUR_DEVICE_SERIAL shell dumpsys activity services com.veloster.carplayhub
-adb -s YOUR_DEVICE_SERIAL shell am start -n com.veloster.carplayhub/.HubActivity
+adb -s YOUR_DEVICE_SERIAL shell pm path com.github.shariest.g70.carplayhub
+adb -s YOUR_DEVICE_SERIAL shell dumpsys activity services com.github.shariest.g70.carplayhub
+adb -s YOUR_DEVICE_SERIAL shell am start -n com.github.shariest.g70.carplayhub/.HubActivity
 ```
 
 Share only relevant error text, model/software version and app version after removing device identifiers. Do not post full private captures. To disable, use the visible Quick entry OFF choice; do not clear app data, as it also removes app-list settings.

@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 final class DestinationCheck {
     static final class Mock implements Destination.Sink {
@@ -27,7 +27,7 @@ final class DestinationCheck {
         assert gate.submit(m,p,400).equals("DUPLICATE")&&m.calls==1;
         assert gate.submit(m,q,500).equals("SLOW")&&m.calls==1;
         assert gate.submit(m,q,3000).equals("SENT")&&m.calls==2;
-        Readings r=new Readings(new com.veloster.vehicle.Telemetry());
+        Readings r=new Readings(new com.github.shariest.g70.vehicle.Telemetry());
         assert r.navState(0).equals("WAIT");
         r.data.units(new byte[]{0,0,0},100);r.data.speed(0,100);
         assert r.navState(110).equals("READY");

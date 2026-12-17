@@ -1,6 +1,6 @@
-import com.veloster.vehicle.TaxiMeter;
-import com.veloster.vehicle.TaxiTariff;
-import com.veloster.vehicle.TaxiZones;
+import com.github.shariest.g70.vehicle.TaxiMeter;
+import com.github.shariest.g70.vehicle.TaxiTariff;
+import com.github.shariest.g70.vehicle.TaxiZones;
 
 /** Taxi fare areas from GPS and each area's table: city halls land in their own area, the sea in none. */
 public final class TaxiZonesTest {

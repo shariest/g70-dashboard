@@ -1,5 +1,5 @@
-import com.veloster.vehicle.HeaderClock;
-import com.veloster.vehicle.DashboardPage;
+import com.github.shariest.g70.vehicle.HeaderClock;
+import com.github.shariest.g70.vehicle.DashboardPage;
 
 /** The header clock: its two forms, its cell at the bar's left end for each, and the fit of a wide text. */
 public final class HeaderClockTest {

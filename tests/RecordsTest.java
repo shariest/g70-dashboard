@@ -1,5 +1,5 @@
-import com.veloster.vehicle.DriveStats;
-import com.veloster.vehicle.Records;
+import com.github.shariest.g70.vehicle.DriveStats;
+import com.github.shariest.g70.vehicle.Records;
 import java.util.HashMap;
 
 public final class RecordsTest {

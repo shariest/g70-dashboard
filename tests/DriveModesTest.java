@@ -1,6 +1,6 @@
-import com.veloster.vehicle.DashboardPage;
-import com.veloster.vehicle.DriveModes;
-import com.veloster.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.DashboardPage;
+import com.github.shariest.g70.vehicle.DriveModes;
+import com.github.shariest.g70.vehicle.Telemetry;
 
 /** Veloster N drive modes from the stock N-mode service, and the mode-screen jumps. */
 public class DriveModesTest {

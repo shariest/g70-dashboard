@@ -1,10 +1,10 @@
 ﻿<#
-  벨로스터 N 계기판 창 설치기 — Windows. 사용자는 "N계기판설치.cmd"를 더블클릭한다.
+  벨로스터 N 계기판 창 설치기 — Windows. 사용자는 "G70계기판설치.cmd"를 더블클릭한다.
   창 하나(콘솔·Enter 없음)에서 [설치] / [삭제] / [진단 기록]을 누르면, 같은 폴더의 install.ps1을 -Gui로 숨은 창에서 돌리고
   그 출력을 줄 단위로 읽어 기록 칸에 보여 준다. 설치 규칙은 모두 install.ps1에 있고 이 파일은 화면만 맡는다.
   install.ps1 -Gui 상태 줄: @@STEP <제목>  @@WAIT <초> <안내>  @@ASK <질문>(예/아니오 창 → y/n을 표준 입력으로)  @@FILE <경로>  @@DONE ok|fail <내용>
   업데이트: 창이 뜨면 install.ps1 -CheckUpdate를 숨은 창에서 돌려 '@@UPDATE <버전>'이 오면 [업데이트] 단추를 보인다. 누르면 -Gui -Update가
-  새 설치기를 받아 확인하고 '@@OPEN <새 N계기판설치.cmd>'를 알리며, 이 창은 그것을 열고 닫힌다.
+  새 설치기를 받아 확인하고 '@@OPEN <새 G70계기판설치.cmd>'를 알리며, 이 창은 그것을 열고 닫힌다.
   Windows 기본 powershell.exe(5.1) + WinForms만 쓴다. 이 파일은 UTF-8 BOM + CRLF로 둔다(5.1이 한글을 읽도록).
 #>
 Add-Type -AssemblyName System.Windows.Forms
@@ -21,7 +21,7 @@ $bf = Join-Path $ROOT 'bundle.txt'
 if(Test-Path -LiteralPath $bf){
   $v = @{}
   foreach($l in (Get-Content -LiteralPath $bf -Encoding UTF8)){ if($l -and -not $l.StartsWith('#')){ $f = $l -split "`t"; if($f.Count -ge 5){ $v[$f[0]] = $f[3] } } }
-  $bundled = "N 계기판 $($v['N-Dashboard-API17.apk']) · '내 앱' $($v['My-Apps-API17.apk'])"
+  $bundled = "G70 계기판 $($v['G70-Dashboard-API17.apk']) · '내 앱' $($v['My-Apps-API17.apk'])"
 }
 
 $font = New-Object System.Drawing.Font('Malgun Gothic', 10)
@@ -209,7 +209,7 @@ $form.Add_Shown({
 })
 $diagBtn.Add_Click({ Start-Run 'diag' })
 $removeBtn.Add_Click({
-  $q = "차에서 N 계기판과 '내 앱', 그 설정을 지웁니다.`n`n'내 앱'에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 '내 앱'에서 ☆를 끄세요. " +
+  $q = "차에서 G70 계기판과 '내 앱', 그 설정을 지웁니다.`n`n'내 앱'에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 '내 앱'에서 ☆를 끄세요. " +
        "이미 지웠다면 ☆를 길게 눌러 나오는 순정 설정에서 원래 기능을 고르면 됩니다.`n`n지울까요?"
   if([System.Windows.Forms.MessageBox]::Show($form, $q, '삭제', 'YesNo', 'Warning') -eq 'Yes'){ Start-Run 'uninstall' }
 })
@@ -218,5 +218,5 @@ $cancelBtn.Add_Click({ Stop-Child; Say '취소했습니다. 설치 중이었다�
 $fileBtn.Add_Click({ if($script:file){ Start-Process explorer.exe "/select,`"$($script:file)`"" } })
 $form.Add_FormClosing({ Stop-Child })
 
-if($env:VN_GUI_SMOKE){ $form.Add_Shown({ $t = New-Object System.Windows.Forms.Timer; $t.Interval = 1500; $t.Add_Tick({ $form.Close() }); $t.Start() }) }   # 시험: 창이 뜨면 닫는다
+if($env:G70_GUI_SMOKE){ $form.Add_Shown({ $t = New-Object System.Windows.Forms.Timer; $t.Interval = 1500; $t.Add_Tick({ $form.Close() }); $t.Start() }) }   # 시험: 창이 뜨면 닫는다
 [void]$form.ShowDialog()

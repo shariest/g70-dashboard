@@ -1,6 +1,6 @@
-import com.veloster.vehicle.BundledFonts;
-import com.veloster.vehicle.FontFile;
-import com.veloster.vehicle.SystemFonts;
+import com.github.shariest.g70.vehicle.BundledFonts;
+import com.github.shariest.g70.vehicle.FontFile;
+import com.github.shariest.g70.vehicle.SystemFonts;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -100,11 +100,11 @@ public class SystemFontsTest {
         SystemFonts.Family nanum=fam.get(0);
         check(nanum.regular.path.endsWith("Nanum-Regular.ttf")&&nanum.bold.path.endsWith("Nanum-Bold.ttf")&&nanum.light.path.endsWith("Nanum-Light.ttf"),"R/B/L picked");
         check(nanum.files().size()==3&&nanum.weights().equals("R·B·L"),"three files");
-        check(nanum.installedName(nanum.regular).equals("VN-Nanum-Regular.ttf")&&nanum.installedName(nanum.bold).equals("VN-Nanum-Bold.ttf")&&nanum.installedName(nanum.light).equals("VN-Nanum-Light.ttf"),"installed names");
+        check(nanum.installedName(nanum.regular).equals("G70-Nanum-Regular.ttf")&&nanum.installedName(nanum.bold).equals("G70-Nanum-Bold.ttf")&&nanum.installedName(nanum.light).equals("G70-Nanum-Light.ttf"),"installed names");
         SystemFonts.Family solo=fam.get(1);
         check(solo.regular.weight==500&&solo.bold==null&&solo.light==solo.regular&&solo.files().size()==1&&solo.weights().equals("R"),"one medium file");
         SystemFonts.Family korean=SystemFonts.group(Collections.singletonList(FontFile.read(font(0x00010000,name("나눔","Regular",null,null),os2(400,false),cmap4(true),false),"/u/n.ttf")),SystemFonts.STORAGE).get(0);
-        check(korean.installedName(korean.regular).matches("VN-Font[0-9a-f]+-Regular\\.ttf"),"non-ASCII family gets a stable ASCII name: "+korean.installedName(korean.regular));
+        check(korean.installedName(korean.regular).matches("G70-Font[0-9a-f]+-Regular\\.ttf"),"non-ASCII family gets a stable ASCII name: "+korean.installedName(korean.regular));
         List<SystemFonts.Family> sys=SystemFonts.group(Arrays.asList(f("/system/fonts/AstaSans-Regular.ttf","Asta Sans","Regular",400,false),f("/system/fonts/bad name.ttf","Bad","Regular",400,false)),SystemFonts.SYSTEM);
         check(sys.size()==1&&sys.get(0).installedName(sys.get(0).regular).equals("AstaSans-Regular.ttf"),"system files keep their names; unsafe names are not offered");
 
@@ -113,43 +113,43 @@ public class SystemFontsTest {
         check(stock.get("devicedefault").equals(Arrays.asList("Mobis-Regular.ttf","Mobis-Bold.ttf")),"stock default");
         check(stock.get("sans-serif").size()==4&&stock.get("serif").get(0).equals("DroidSerif-Regular.ttf")&&stock.get("monospace").equals(Collections.singletonList("DroidSansMono.ttf")),"stock families");
         check(new ArrayList<String>(stock.keySet()).equals(Arrays.asList("devicedefault","sans-serif","serif","Droid Sans","monospace","sans-serif-light","sans-serif-thin","sans-serif-condensed")),"stock family order");
-        String xml=SystemFonts.xml("VN-Nanum-Regular.ttf","VN-Nanum-Bold.ttf","VN-Nanum-Light.ttf");
+        String xml=SystemFonts.xml("G70-Nanum-Regular.ttf","G70-Nanum-Bold.ttf","G70-Nanum-Light.ttf");
         Map<String,List<String>> m=SystemFonts.families(xml);
-        for(String k:new String[]{"devicedefault","sans-serif","Droid Sans","sans-serif-condensed"})check(m.get(k).equals(Arrays.asList("VN-Nanum-Regular.ttf","VN-Nanum-Bold.ttf")),k);
-        for(String k:new String[]{"sans-serif-light","sans-serif-thin"})check(m.get(k).equals(Arrays.asList("VN-Nanum-Light.ttf","VN-Nanum-Bold.ttf")),k);
+        for(String k:new String[]{"devicedefault","sans-serif","Droid Sans","sans-serif-condensed"})check(m.get(k).equals(Arrays.asList("G70-Nanum-Regular.ttf","G70-Nanum-Bold.ttf")),k);
+        for(String k:new String[]{"sans-serif-light","sans-serif-thin"})check(m.get(k).equals(Arrays.asList("G70-Nanum-Light.ttf","G70-Nanum-Bold.ttf")),k);
         check(m.get("serif").equals(stock.get("serif"))&&m.get("monospace").equals(stock.get("monospace")),"serif and monospace untouched");
         check(SystemFonts.families(SystemFonts.xml("Solo.ttf",null,null)).get("devicedefault").equals(Collections.singletonList("Solo.ttf")),"regular only");
-        check(SystemFonts.defaultRegular(xml).equals("VN-Nanum-Regular.ttf")&&SystemFonts.defaultRegular(SystemFonts.stockXml()).equals(SystemFonts.STOCK_REGULAR),"default regular");
+        check(SystemFonts.defaultRegular(xml).equals("G70-Nanum-Regular.ttf")&&SystemFonts.defaultRegular(SystemFonts.stockXml()).equals(SystemFonts.STOCK_REGULAR),"default regular");
         String asta="<?xml version='1.0'?>\n<!-- <family><nameset><name>x</name></nameset></family> -->\n<familyset>\n<family>\n<nameset>\n<name>devicedefault</name>\n</nameset>\n<fileset>\n<file>AstaSans-Regular.ttf</file>\n<file>AstaSans-Bold.ttf</file>\n</fileset>\n</family>\n</familyset>";
         check(SystemFonts.defaultRegular(asta).equals("AstaSans-Regular.ttf")&&SystemFonts.referenced(asta).size()==2,"the 10/28 Asta XML read, comments ignored");
         check(SystemFonts.defaultRegular(null)==null&&SystemFonts.referenced("garbage").isEmpty(),"unreadable XML");
 
         // plan
-        List<String> ours=Arrays.asList("VN-Old-Regular.ttf","VN-Running-Regular.ttf","VN-Nanum-Regular.ttf","AstaSans-Regular.ttf");
-        SystemFonts.Plan p=SystemFonts.plan(nanum,new HashSet<String>(Arrays.asList("VN-Running-Regular.ttf","AstaSans-Regular.ttf")),ours);
-        check(p.copies.size()==3&&p.copies.get(0)[0].equals("/usb/Fonts/Nanum-Regular.ttf")&&p.copies.get(0)[1].equals("VN-Nanum-Regular.ttf"),"copies");
+        List<String> ours=Arrays.asList("G70-Old-Regular.ttf","G70-Running-Regular.ttf","G70-Nanum-Regular.ttf","AstaSans-Regular.ttf");
+        SystemFonts.Plan p=SystemFonts.plan(nanum,new HashSet<String>(Arrays.asList("G70-Running-Regular.ttf","AstaSans-Regular.ttf")),ours);
+        check(p.copies.size()==3&&p.copies.get(0)[0].equals("/usb/Fonts/Nanum-Regular.ttf")&&p.copies.get(0)[1].equals("G70-Nanum-Regular.ttf"),"copies");
         check(p.required.size()==3&&p.copyBytes==nanum.bytes()&&p.xml.equals(xml),"required and xml");
-        check(p.remove.equals(Collections.singletonList("VN-Old-Regular.ttf")),"only unused VN-* files go; the running one and others stay: "+p.remove);
+        check(p.remove.equals(Collections.singletonList("G70-Old-Regular.ttf")),"only unused G70-* files go; the running one and others stay: "+p.remove);
         SystemFonts.Plan s=SystemFonts.plan(SystemFonts.stock(null),Collections.<String>emptySet(),ours);
         check(s.copies.isEmpty()&&s.required.equals(SystemFonts.stockFiles())&&s.xml.equals(SystemFonts.stockXml())&&s.remove.size()==3&&!s.remove.contains("AstaSans-Regular.ttf"),"stock plan");
         SystemFonts.Plan inst=SystemFonts.plan(sys.get(0),Collections.<String>emptySet(),Collections.<String>emptyList());
         check(inst.copies.isEmpty()&&inst.required.contains("AstaSans-Regular.ttf"),"installed family copies nothing");
 
         // the script, run by the host shell on a temporary /system
-        File root=Files.createTempDirectory("vn-fonts-").toFile();
+        File root=Files.createTempDirectory("g70-fonts-").toFile();
         try{
             File fonts=new File(root,"system/fonts"),etc=new File(root,"system/etc"),usb=new File(root,"usb/My 'Fonts'");
             fonts.mkdirs();etc.mkdirs();usb.mkdirs();new File(root,"data/local/tmp").mkdirs();
-            write(new File(etc,"system_fonts.xml"),asta);write(new File(fonts,"VN-Old-Regular.ttf"),"old");write(new File(fonts,"AstaSans-Regular.ttf"),"asta");
+            write(new File(etc,"system_fonts.xml"),asta);write(new File(fonts,"G70-Old-Regular.ttf"),"old");write(new File(fonts,"AstaSans-Regular.ttf"),"asta");
             List<FontFile> src=new ArrayList<FontFile>();
             for(String w:new String[]{"Regular","Bold"}){File x=new File(usb,"Q-"+w+".ttf");byte[] d=font(0x00010000,name("Q",w,null,null),os2(w.equals("Bold")?700:400,false),cmap4(true),false);
                 try(FileOutputStream o=new FileOutputStream(x)){o.write(d);}src.add(FontFile.read(x));}
             SystemFonts.Family q=SystemFonts.group(src,SystemFonts.STORAGE).get(0);
-            SystemFonts.Plan plan=SystemFonts.plan(q,Collections.singleton("AstaSans-Regular.ttf"),Arrays.asList("VN-Old-Regular.ttf"));
+            SystemFonts.Plan plan=SystemFonts.plan(q,Collections.singleton("AstaSans-Regular.ttf"),Arrays.asList("G70-Old-Regular.ttf"));
             File stagedXml=new File(root,"staged.xml"),stagedRestore=new File(root,"restore.sh");write(stagedXml,plan.xml);write(stagedRestore,SystemFonts.restoreScript());
             String script=SystemFonts.script(plan,stagedXml.getPath(),stagedRestore.getPath());
-            check(script.indexOf("previous-system_fonts.xml")<script.indexOf("remount,rw")&&script.indexOf("trap ")<script.indexOf(".vn-new'"),"backups before the remount, trap before copying");
-            check(script.lastIndexOf("test -s")<script.indexOf("mv /system/etc/system_fonts.xml.vn-new")&&script.indexOf("rm -f '/system/fonts/VN-Old")>script.indexOf("mv /system/etc/system_fonts.xml.vn-new"),"XML swapped after the files are checked; old files removed last");
+            check(script.indexOf("previous-system_fonts.xml")<script.indexOf("remount,rw")&&script.indexOf("trap ")<script.indexOf(".g70-new'"),"backups before the remount, trap before copying");
+            check(script.lastIndexOf("test -s")<script.indexOf("mv /system/etc/system_fonts.xml.g70-new")&&script.indexOf("rm -f '/system/fonts/G70-Old")>script.indexOf("mv /system/etc/system_fonts.xml.g70-new"),"XML swapped after the files are checked; old files removed last");
             File run=new File(root,"run.sh");
             String stubs="mount(){ echo \"mount $*\" >> \""+root+"/mounts\"; }\nchown(){ :; }\n";
             write(run,stubs+script.replace("/system/",root+"/system/").replace("/data/local/tmp/",root+"/data/local/tmp/"));
@@ -157,14 +157,14 @@ public class SystemFontsTest {
             String out=new String(pr.getInputStream().readAllBytes(),StandardCharsets.UTF_8);int code=pr.waitFor();
             check(code==0&&out.contains(SystemFonts.OK),"script ran: "+code+" "+out);
             check(read(new File(etc,"system_fonts.xml")).equals(plan.xml),"XML swapped");
-            check(Arrays.equals(Files.readAllBytes(new File(fonts,"VN-Q-Bold.ttf").toPath()),Files.readAllBytes(new File(usb,"Q-Bold.ttf").toPath())),"bold copied from a path with a quote and a space");
-            check(new File(fonts,"VN-Q-Regular.ttf").isFile()&&!new File(fonts,"VN-Old-Regular.ttf").exists()&&new File(fonts,"AstaSans-Regular.ttf").isFile(),"old VN file removed, others kept");
-            File work=new File(root,"data/local/tmp/vn-fonts");
+            check(Arrays.equals(Files.readAllBytes(new File(fonts,"G70-Q-Bold.ttf").toPath()),Files.readAllBytes(new File(usb,"Q-Bold.ttf").toPath())),"bold copied from a path with a quote and a space");
+            check(new File(fonts,"G70-Q-Regular.ttf").isFile()&&!new File(fonts,"G70-Old-Regular.ttf").exists()&&new File(fonts,"AstaSans-Regular.ttf").isFile(),"old VN file removed, others kept");
+            File work=new File(root,"data/local/tmp/g70-fonts");
             check(read(new File(work,"original-system_fonts.xml")).equals(asta)&&read(new File(work,"previous-system_fonts.xml")).equals(asta)&&new File(work,"restore.sh").isFile(),"backups and restore script");
             check(read(new File(root,"mounts")).equals("mount -o remount,rw /system\nmount -o remount,ro /system\n"),"/system back to read-only: "+read(new File(root,"mounts")));
-            check(new File(etc,"system_fonts.xml.vn-new").exists()==false&&!new File(fonts,"VN-Q-Bold.ttf.vn-new").exists(),"no temporary files left");
+            check(new File(etc,"system_fonts.xml.g70-new").exists()==false&&!new File(fonts,"G70-Q-Bold.ttf.g70-new").exists(),"no temporary files left");
             // a second run keeps the first original; a missing source stops before the XML is touched
-            String second=SystemFonts.xml("VN-Q-Regular.ttf",null,null);write(stagedXml,second);
+            String second=SystemFonts.xml("G70-Q-Regular.ttf",null,null);write(stagedXml,second);
             SystemFonts.Plan broken=SystemFonts.plan(q,Collections.<String>emptySet(),Collections.<String>emptyList());
             new File(usb,"Q-Bold.ttf").delete();
             write(run,stubs+SystemFonts.script(broken,stagedXml.getPath(),stagedRestore.getPath()).replace("/system/",root+"/system/").replace("/data/local/tmp/",root+"/data/local/tmp/"));
@@ -176,10 +176,10 @@ public class SystemFontsTest {
             // restore.sh puts the first XML back
             write(run,stubs+SystemFonts.restoreScript().replace("/system/",root+"/system/").replace("/data/local/tmp/",root+"/data/local/tmp/"));
             pr=new ProcessBuilder("sh",run.getPath()).redirectErrorStream(true).start();out=new String(pr.getInputStream().readAllBytes(),StandardCharsets.UTF_8);code=pr.waitFor();
-            check(code==0&&out.contains("VN_FONT_RESTORED")&&read(new File(etc,"system_fonts.xml")).equals(asta),"restore script: "+out);
+            check(code==0&&out.contains("G70_FONT_RESTORED")&&read(new File(etc,"system_fonts.xml")).equals(asta),"restore script: "+out);
         }finally{delete(root);}
         // the fonts inside the app: present, unchanged, full Hangul, the family and weights the catalog says
-        File assets=new File(System.getProperty("vn.root","."),"apps/dashboard/assets/fonts");
+        File assets=new File(System.getProperty("g70.root","."),"apps/dashboard/assets/fonts");
         Set<String> listed=new HashSet<String>();long total=0;
         for(BundledFonts.Font b:BundledFonts.FONTS){
             List<FontFile> got=new ArrayList<FontFile>();long bytes=0;

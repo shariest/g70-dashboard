@@ -1,6 +1,6 @@
-import com.veloster.neondrive.DriveModel;
-import com.veloster.neondrive.DriveSignals;
-import com.veloster.neondrive.HscanFrames;
+import com.github.shariest.g70.neondrive.DriveModel;
+import com.github.shariest.g70.neondrive.DriveSignals;
+import com.github.shariest.g70.neondrive.HscanFrames;
 
 /** Synthetic decoding/blinker/model checks for Neon Drive; no vehicle capture required. */
 public final class NeonDriveTest {
@@ -213,8 +213,8 @@ public final class NeonDriveTest {
         check(!lm.update(lsig, t, 0.033f).lamps, "model follows lamps off");
         check(lm.update(lsig, t + DriveSignals.FRESH_MS + 10, 0.033f).lamps, "unknown lamps count as on (night)");
         // HUD brake gauge follows the cylinder pressure, not the on/off lamp switch.
-        check(Math.abs(com.veloster.neondrive.DriveModel.brakeGauge(25f) - 0.25f) < 1e-6f, "25 bar: 25 % like the N dashboard");
-        check(com.veloster.neondrive.DriveModel.brakeGauge(-1f) == 0f && com.veloster.neondrive.DriveModel.brakeGauge(150f) == 1f, "gauge clamps 0..100 bar");
+        check(Math.abs(com.github.shariest.g70.neondrive.DriveModel.brakeGauge(25f) - 0.25f) < 1e-6f, "25 bar: 25 % like the G70 dashboard");
+        check(com.github.shariest.g70.neondrive.DriveModel.brakeGauge(-1f) == 0f && com.github.shariest.g70.neondrive.DriveModel.brakeGauge(150f) == 1f, "gauge clamps 0..100 bar");
         // Gear from the OEM N-mode packet (byte 4, byte 5 = 1 no gear) and reverse from the rear view.
         DriveSignals gs = new DriveSignals();
         check(gs.snapshot(5000).gear == DriveSignals.GEAR_UNKNOWN, "no gear packet: unknown");
@@ -256,55 +256,55 @@ public final class NeonDriveTest {
         check(Math.abs(pst.tripKm - 0.072) < 0.003 && Math.abs(pst.maxKmh - 72f) < 0.1f, "trip 72 km/h for 3.6 s = 0.072 km: " + pst.tripKm);
         check(Math.abs(pst.avgKmh() - 72f) < 1.5f, "average uses moving time: " + pst.avgKmh());
         // HUD pixel font: glyph shapes and widths.
-        check(com.veloster.neondrive.PixelFont.lit('1', 2, 0) && !com.veloster.neondrive.PixelFont.lit('1', 0, 0), "pixel font '1' top");
-        check(com.veloster.neondrive.PixelFont.lit('k', 0, 3) == com.veloster.neondrive.PixelFont.lit('K', 0, 3), "lower case maps to upper case");
-        check(com.veloster.neondrive.PixelFont.widthCells("KM/H") == 23 && com.veloster.neondrive.PixelFont.supports("22:51 R12°"), "pixel font width and coverage");
-        check(!com.veloster.neondrive.PixelFont.supports("11월"), "Korean falls back to the regular face");
+        check(com.github.shariest.g70.neondrive.PixelFont.lit('1', 2, 0) && !com.github.shariest.g70.neondrive.PixelFont.lit('1', 0, 0), "pixel font '1' top");
+        check(com.github.shariest.g70.neondrive.PixelFont.lit('k', 0, 3) == com.github.shariest.g70.neondrive.PixelFont.lit('K', 0, 3), "lower case maps to upper case");
+        check(com.github.shariest.g70.neondrive.PixelFont.widthCells("KM/H") == 23 && com.github.shariest.g70.neondrive.PixelFont.supports("22:51 R12°"), "pixel font width and coverage");
+        check(!com.github.shariest.g70.neondrive.PixelFont.supports("11월"), "Korean falls back to the regular face");
         // Time of day: fixed modes, and auto from the clock against sunrise/sunset (11/24: 07:17 / 17:16).
         double rise = 7 * 60 + 17, set = 17 * 60 + 16;
-        check(com.veloster.neondrive.Theme.resolve(4, 12 * 60, rise, set) == com.veloster.neondrive.Theme.NIGHT, "mode 4 forces night");
-        check(com.veloster.neondrive.Theme.resolve(1, 0, rise, set) == com.veloster.neondrive.Theme.MORNING, "mode 1 forces morning");
-        check(com.veloster.neondrive.Theme.resolve(0, 6 * 60 + 40, rise, set) == com.veloster.neondrive.Theme.NIGHT, "06:40 before dawn window: night");
-        check(com.veloster.neondrive.Theme.resolve(0, 6 * 60 + 50, rise, set) == com.veloster.neondrive.Theme.MORNING, "06:50: morning");
-        check(com.veloster.neondrive.Theme.resolve(0, 7 * 60 + 17, rise, set) == com.veloster.neondrive.Theme.MORNING, "sunrise: morning");
-        check(com.veloster.neondrive.Theme.resolve(0, 8 * 60 + 50, rise, set) == com.veloster.neondrive.Theme.DAY, "08:50: day");
-        check(com.veloster.neondrive.Theme.resolve(0, 12 * 60, rise, set) == com.veloster.neondrive.Theme.DAY, "noon: day");
-        check(com.veloster.neondrive.Theme.resolve(0, 16 * 60 + 20, rise, set) == com.veloster.neondrive.Theme.SUNSET, "16:20: sunset");
-        check(com.veloster.neondrive.Theme.resolve(0, 17 * 60 + 40, rise, set) == com.veloster.neondrive.Theme.SUNSET, "17:40: sunset");
-        check(com.veloster.neondrive.Theme.resolve(0, 17 * 60 + 50, rise, set) == com.veloster.neondrive.Theme.NIGHT, "17:50: night");
-        check(com.veloster.neondrive.Theme.resolve(0, 23 * 60, rise, set) == com.veloster.neondrive.Theme.NIGHT, "23:00: night");
-        check(com.veloster.neondrive.Theme.resolve(0, 12 * 60, Double.NaN, Double.NaN) == com.veloster.neondrive.Theme.DAY, "unknown sunrise/sunset: fixed fallback");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(4, 12 * 60, rise, set) == com.github.shariest.g70.neondrive.Theme.NIGHT, "mode 4 forces night");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(1, 0, rise, set) == com.github.shariest.g70.neondrive.Theme.MORNING, "mode 1 forces morning");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 6 * 60 + 40, rise, set) == com.github.shariest.g70.neondrive.Theme.NIGHT, "06:40 before dawn window: night");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 6 * 60 + 50, rise, set) == com.github.shariest.g70.neondrive.Theme.MORNING, "06:50: morning");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 7 * 60 + 17, rise, set) == com.github.shariest.g70.neondrive.Theme.MORNING, "sunrise: morning");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 8 * 60 + 50, rise, set) == com.github.shariest.g70.neondrive.Theme.DAY, "08:50: day");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 12 * 60, rise, set) == com.github.shariest.g70.neondrive.Theme.DAY, "noon: day");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 16 * 60 + 20, rise, set) == com.github.shariest.g70.neondrive.Theme.SUNSET, "16:20: sunset");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 17 * 60 + 40, rise, set) == com.github.shariest.g70.neondrive.Theme.SUNSET, "17:40: sunset");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 17 * 60 + 50, rise, set) == com.github.shariest.g70.neondrive.Theme.NIGHT, "17:50: night");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 23 * 60, rise, set) == com.github.shariest.g70.neondrive.Theme.NIGHT, "23:00: night");
+        check(com.github.shariest.g70.neondrive.Theme.resolve(0, 12 * 60, Double.NaN, Double.NaN) == com.github.shariest.g70.neondrive.Theme.DAY, "unknown sunrise/sunset: fixed fallback");
         // Sun position (Seoul, KST): published sunrise/sunset times, +-4 minutes.
         java.util.TimeZone kst = java.util.TimeZone.getTimeZone("Asia/Seoul");
         java.util.Calendar cal = java.util.Calendar.getInstance(kst);
-        double S_LAT = com.veloster.neondrive.SolarClock.SEOUL_LAT, S_LON = com.veloster.neondrive.SolarClock.SEOUL_LON;
+        double S_LAT = com.github.shariest.g70.neondrive.SolarClock.SEOUL_LAT, S_LON = com.github.shariest.g70.neondrive.SolarClock.SEOUL_LON;
         int[][] known = {{2024, 6, 21, 5 * 60 + 11, 19 * 60 + 57}, {2024, 12, 21, 7 * 60 + 43, 17 * 60 + 17}, {2024, 3, 20, 6 * 60 + 35, 18 * 60 + 44}};
         for (int[] k : known) {
             cal.clear(); cal.set(k[0], k[1] - 1, k[2], 10, 0);
-            double[] rs = com.veloster.neondrive.SolarClock.sunriseSunset(cal.getTimeInMillis(), kst, S_LAT, S_LON);
+            double[] rs = com.github.shariest.g70.neondrive.SolarClock.sunriseSunset(cal.getTimeInMillis(), kst, S_LAT, S_LON);
             check(Math.abs(rs[0] - k[3]) <= 4 && Math.abs(rs[1] - k[4]) <= 4,
-                "Seoul " + k[0] + "-" + k[1] + "-" + k[2] + " sunrise " + com.veloster.neondrive.SolarClock.hhmm(rs[0]) + " sunset " + com.veloster.neondrive.SolarClock.hhmm(rs[1]));
+                "Seoul " + k[0] + "-" + k[1] + "-" + k[2] + " sunrise " + com.github.shariest.g70.neondrive.SolarClock.hhmm(rs[0]) + " sunset " + com.github.shariest.g70.neondrive.SolarClock.hhmm(rs[1]));
         }
         cal.clear(); cal.set(2024, 5, 21, 12, 30);   // around solar noon at the June solstice: about 76 deg
-        double[] noon = com.veloster.neondrive.SolarClock.position(cal.getTimeInMillis(), S_LAT, S_LON);
+        double[] noon = com.github.shariest.g70.neondrive.SolarClock.position(cal.getTimeInMillis(), S_LAT, S_LON);
         check(noon[0] > 74 && noon[0] < 77, "solstice noon altitude " + noon[0]);
         cal.clear(); cal.set(2024, 11, 21, 7, 0);      // before sunrise in December
-        double[] dawn = com.veloster.neondrive.SolarClock.position(cal.getTimeInMillis(), S_LAT, S_LON);
+        double[] dawn = com.github.shariest.g70.neondrive.SolarClock.position(cal.getTimeInMillis(), S_LAT, S_LON);
         check(dawn[0] < 0 && dawn[1] < 0, "december 07:00 sun below horizon, before noon");
         // Factory paint: body blue pixels change, glass/outline/lamps/transparent do not.
         int body = 0xff8ab8f0, shade = 0xff4f78c0, glass = 0xff1c2238, lamp = 0xffd02030, clear = 0;
         int[] px = {body, shade, glass, lamp, clear};
-        com.veloster.neondrive.CarPaint.repaint(px, 0);
+        com.github.shariest.g70.neondrive.CarPaint.repaint(px, 0);
         check(px[0] == body, "index 0 keeps the sprite colour");
-        for (int i = 1; i < com.veloster.neondrive.CarPaint.COUNT; i++) {
+        for (int i = 1; i < com.github.shariest.g70.neondrive.CarPaint.COUNT; i++) {
             px = new int[] {body, shade, glass, lamp, clear};
-            com.veloster.neondrive.CarPaint.repaint(px, i);
-            check(px[0] != body && px[1] != shade, "body repainted for " + com.veloster.neondrive.CarPaint.CODE[i]);
-            check(px[2] == glass && px[3] == lamp && px[4] == clear, "non-body untouched for " + com.veloster.neondrive.CarPaint.CODE[i]);
+            com.github.shariest.g70.neondrive.CarPaint.repaint(px, i);
+            check(px[0] != body && px[1] != shade, "body repainted for " + com.github.shariest.g70.neondrive.CarPaint.CODE[i]);
+            check(px[2] == glass && px[3] == lamp && px[4] == clear, "non-body untouched for " + com.github.shariest.g70.neondrive.CarPaint.CODE[i]);
             float lb = (((px[0] >> 16) & 255) + ((px[0] >> 8) & 255) + (px[0] & 255)), ls = (((px[1] >> 16) & 255) + ((px[1] >> 8) & 255) + (px[1] & 255));
-            check(lb > ls, "highlight stays brighter than shadow for " + com.veloster.neondrive.CarPaint.CODE[i]);
+            check(lb > ls, "highlight stays brighter than shadow for " + com.github.shariest.g70.neondrive.CarPaint.CODE[i]);
         }
-        check(com.veloster.neondrive.CarPaint.NAME_KO.length == 6 && com.veloster.neondrive.CarPaint.CODE[4].equals("MZH"), "six catalogue colours");
+        check(com.github.shariest.g70.neondrive.CarPaint.NAME_KO.length == 6 && com.github.shariest.g70.neondrive.CarPaint.CODE[4].equals("MZH"), "six catalogue colours");
         System.out.println("NeonDriveTest PASS " + checks);
     }
 }

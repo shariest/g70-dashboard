@@ -33,7 +33,7 @@ class InstallerTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.args = SimpleNamespace(serial="TEST-SERIAL", adb="adb", parked=True, check=False)
         self.journal = Journal(self.root / "private-backups/attempt")
-        self.output = "Starting: Intent { cmp=com.veloster.carplayhub/.HubActivity }\n"
+        self.output = "Starting: Intent { cmp=com.github.shariest.g70.carplayhub/.HubActivity }\n"
         self.adb = SimpleNamespace(shell=lambda *args: self.output)
         self.patches = [patch.object(i.menu_entry, "load_profile", return_value={"tested": True}),
                         patch.object(i.menu_entry, "load_apps", return_value={"verified": True}),
@@ -115,7 +115,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_existing_top_task_acknowledgement_is_accepted(self):
         i.launch_accepted(self.output + "Warning: Activity not started, its current task has been brought to the front\n")
-        i.launch_accepted("Starting: Intent { cmp=com.veloster.carplayhub/com.veloster.carplayhub.HubActivity }\n")
+        i.launch_accepted("Starting: Intent { cmp=com.github.shariest.g70.carplayhub/com.github.shariest.g70.carplayhub.HubActivity }\n")
 
     def test_wrong_component_and_failure_variants_rejected(self):
         for output in ("Starting: Intent { cmp=wrong/.Activity }", self.output + "java.lang.SecurityException: denied",

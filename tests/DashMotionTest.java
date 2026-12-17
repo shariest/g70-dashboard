@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 public final class DashMotionTest {
     public static void main(String[] args){

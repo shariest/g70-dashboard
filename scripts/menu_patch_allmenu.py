@@ -5,7 +5,7 @@ INSERTION = '''    invoke-static {v2, v3}, Lcom/hkmc/system/app/allmenu/utils/Va
 
     move-result v1
 
-    if-nez v1, :vn_download_ready
+    if-nez v1, :g70_download_ready
 
     const-wide/32 v5, 0x8000000
 
@@ -13,7 +13,7 @@ INSERTION = '''    invoke-static {v2, v3}, Lcom/hkmc/system/app/allmenu/utils/Va
 
     add-int/lit8 v4, v4, 0x1
 
-    :vn_download_ready
+    :g70_download_ready
 '''
 
 def patch_activity(text):
@@ -21,7 +21,7 @@ def patch_activity(text):
     end = text.index('.end method', start)
     body = text[start:end]
     assert body.count(ANCHOR) == 1
-    assert ':vn_download_ready' not in text
+    assert ':g70_download_ready' not in text
     # AFTER the common join label: every incoming branch executes the hook.
     return text[:start] + body.replace(ANCHOR, ANCHOR+INSERTION) + text[end:]
 

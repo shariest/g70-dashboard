@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/drives"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/internal/testbundle"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/job"
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/release"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/drives"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/internal/testbundle"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/job"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/release"
 )
 
 func init() { job.Key = &testbundle.Key().PublicKey }
@@ -36,12 +36,12 @@ func newFixture(t *testing.T) *fixture {
 	gh = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/latest":
-			fmt.Fprintf(w, `{"tag_name":"v1.16.0","assets":[{"name":"vn-usb-update.zip","browser_download_url":"%s/z"},{"name":"SHA256SUMS.txt","browser_download_url":"%s/s"}]}`, gh.URL, gh.URL)
+			fmt.Fprintf(w, `{"tag_name":"v1.16.0","assets":[{"name":"g70-usb-update.zip","browser_download_url":"%s/z"},{"name":"SHA256SUMS.txt","browser_download_url":"%s/s"}]}`, gh.URL, gh.URL)
 		case "/z":
 			w.Write(zip)
 		case "/s":
 			d := sha256.Sum256(zip)
-			fmt.Fprintf(w, "%s  vn-usb-update.zip\n", hex.EncodeToString(d[:]))
+			fmt.Fprintf(w, "%s  g70-usb-update.zip\n", hex.EncodeToString(d[:]))
 		}
 	}))
 	t.Cleanup(gh.Close)
@@ -116,7 +116,7 @@ func (f *fixture) wait() *Job {
 
 func TestGuards(t *testing.T) {
 	f := newFixture(t)
-	if w := f.do("GET", "/"+f.s.token+"/", "", nil); w.Code != 200 || !strings.Contains(w.Body.String(), "N 계기판 USB") {
+	if w := f.do("GET", "/"+f.s.token+"/", "", nil); w.Code != 200 || !strings.Contains(w.Body.String(), "G70 계기판 USB") {
 		t.Fatal("page", w.Code)
 	}
 	if w := f.do("GET", "/wrongtoken/", "", nil); w.Code != 404 {

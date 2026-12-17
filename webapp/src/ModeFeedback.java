@@ -1,6 +1,6 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
-import com.veloster.vehicle.DriveModes;
+import com.github.shariest.g70.vehicle.DriveModes;
 
 /** JSN feedback only. '-' covers absent, unsupported and ambiguous variants. Never encode commands. */
 final class ModeFeedback {

@@ -1,10 +1,10 @@
-# 순정 업데이트 다운로드부터 독립 N 계기판까지
+# 순정 업데이트 다운로드부터 독립 G70 계기판까지
 
 [Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
 
 [English](RESEARCH.md) | **한국어** | [프로젝트](../README_ko.md)
 
-이 프로젝트는 `Veloster_N_BlueLink` 순정 업데이트 패키지에서 시작했습니다. Android 앱·서비스를 분석하고, 실차 원본과 대조하고, 차량 값 수신을 확인한 뒤 독립 N 계기판을 만들었습니다. 아래는 **오픈소스 다운로더 `nudl`로 원본을 확보하는 방법**과 실제 연구 과정입니다.
+이 프로젝트는 `Veloster_N_BlueLink` 순정 업데이트 패키지에서 시작했습니다. Android 앱·서비스를 분석하고, 실차 원본과 대조하고, 차량 값 수신을 확인한 뒤 독립 G70 계기판을 만들었습니다. 아래는 **오픈소스 다운로더 `nudl`로 원본을 확보하는 방법**과 실제 연구 과정입니다.
 
 공개 앱의 빌드·설치에는 순정 펌웨어를 새로 다운로드하거나 차량을 업데이트할 필요가 없습니다. 앱만 사용하려면 [설치 안내](INSTALL.md)를 따르세요. 이 문서의 명령은 PC에서 파일을 받거나 확인하는 절차입니다.
 
@@ -19,15 +19,15 @@
 ```sh
 nudl list -b hyundai -r KR -m JSNAS.S5AMC.KR
 
-VN_FW_DIR='../veloster-n-firmware-research/raw/Veloster_N_BlueLink'
-mkdir -p "$VN_FW_DIR"
+G70_FW_DIR='../veloster-n-firmware-research/raw/Veloster_N_BlueLink'
+mkdir -p "$G70_FW_DIR"
 
 # 조회 결과에 아래 버전이 남아 있는 경우에만 동일 원본을 받습니다.
 nudl download -b hyundai -r KR -m JSNAS.S5AMC.KR \
   -v JSN.KOR.SOP.V141.260114.STD_H \
-  -o "$VN_FW_DIR"
+  -o "$G70_FW_DIR"
 
-nudl verify -d "$VN_FW_DIR"
+nudl verify -d "$G70_FW_DIR"
 ```
 
 옵션은 [nudl CLI 소스](https://github.com/chenxiaolong/nudl/blob/master/src/cli.rs)를 기준으로 확인했습니다. 위 줄바꿈·변수 문법은 macOS/Linux 셸용입니다. Windows에서는 `nudl.exe`와 해당 셸의 경로·변수 문법을 사용합니다.
@@ -116,7 +116,7 @@ ADB 연결 전에는 USB로 내보낸 로그를 확인했습니다. 디버그 �
 
 처음에는 에뮬레이터와 합성 값으로 화면을 검증하고, 순정 N 모드 진입 흐름에 자체 계기판을 붙이는 방법을 시험했습니다. 완전 재부팅 뒤 추가 버튼이 사라지는 현상이 반복돼 최종 배포 방향을 바꿨습니다.
 
-자체 UI를 `com.veloster.dashboard` 독립 패키지로 만들고 ‘내 앱’에서 실행하도록 구성했습니다. OEM API는 컴파일 선언만 사용하고 제조사 클래스 구현은 APK에 포함하지 않았습니다. 순정 홈에 새 앱이 자동으로 나타나는 문제까지 해결한 것은 아니므로 [설치 안내](INSTALL.md)의 진입점 한계는 남아 있습니다.
+자체 UI를 `com.github.shariest.g70.dashboard` 독립 패키지로 만들고 ‘내 앱’에서 실행하도록 구성했습니다. OEM API는 컴파일 선언만 사용하고 제조사 클래스 구현은 APK에 포함하지 않았습니다. 순정 홈에 새 앱이 자동으로 나타나는 문제까지 해결한 것은 아니므로 [설치 안내](INSTALL.md)의 진입점 한계는 남아 있습니다.
 
 API 17/DEX 035에 맞춰 빌드했습니다. 일반 로컬 서명의 ‘내 앱’은 실차에서 거절된 이력이 있어, 실제 설치된 배포본은 확인된 공개 AOSP 테스트 인증서와 V1 서명을 사용합니다. 이것이 OTA 키나 모든 기기에서의 설치 허가를 뜻하지는 않습니다.
 

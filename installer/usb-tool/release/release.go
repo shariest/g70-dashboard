@@ -40,7 +40,7 @@ func get(ctx context.Context, url string) (*http.Response, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "vn-usb-tool")
+	req.Header.Set("User-Agent", "g70-usb-tool")
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err

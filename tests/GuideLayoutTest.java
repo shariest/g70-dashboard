@@ -1,6 +1,6 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
-import static com.veloster.vehicle.GuideLayout.*;
+import static com.github.shariest.g70.vehicle.GuideLayout.*;
 
 public final class GuideLayoutTest {
     public static void main(String[] args) {

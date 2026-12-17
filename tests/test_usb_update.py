@@ -10,7 +10,7 @@ from pathlib import Path
 from test_quick_entry_runtime import java_tools
 
 ROOT = Path(__file__).resolve().parents[1]
-HARNESS = r'''import com.veloster.carplayhub.usb.UsbBundle;
+HARNESS = r'''import com.github.shariest.g70.carplayhub.usb.UsbBundle;
 import java.io.File;
 public class UsbHarness {
  public static void main(String[] a) throws Exception {
@@ -35,7 +35,7 @@ class UsbUpdateTests(unittest.TestCase):
             self.skipTest("openssl unavailable")
         spec = importlib.util.spec_from_file_location("usb_update", ROOT / "scripts/usb_update.py")
         usb = importlib.util.module_from_spec(spec); spec.loader.exec_module(usb)
-        with tempfile.TemporaryDirectory(prefix="vn-usb-test-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="g70-usb-test-") as tmp:
             t = Path(tmp)
             # a throwaway update key and APK signer
             self.assertEqual(run("openssl", "genrsa", "-out", t / "update.pem", "2048").returncode, 0)
@@ -58,21 +58,21 @@ class UsbUpdateTests(unittest.TestCase):
                 r = run(bin_dir / "jarsigner", "-keystore", ks, "-storepass", "pass123", "-digestalg", "SHA-256", "-sigalg", "SHA256withRSA", apk, "k")
                 self.assertEqual(r.returncode, 0, r.stderr)
                 apks.append(apk)
-            out = t / "vn-usb-update.zip"
+            out = t / "g70-usb-update.zip"
             release, text = usb.build(apks[0], apks[1], t / "update.pem", t / "cert.pem", out)
             with zipfile.ZipFile(out) as z:
-                self.assertEqual(sorted(z.namelist()), ["vn-update/dashboard.apk", "vn-update/hub.apk", "vn-update/manifest.sig", "vn-update/manifest.txt"])
+                self.assertEqual(sorted(z.namelist()), ["g70-update/dashboard.apk", "g70-update/hub.apk", "g70-update/manifest.sig", "g70-update/manifest.txt"])
                 z.extractall(t / "stick")
             self.assertIn(b"product=jsn_kr\nsdk=17\n", text)
             # My Apps' checks, compiled from the app source
             classes = t / "classes"
             (t / "UsbHarness.java").write_text(HARNESS)
-            r = run(javac, "-encoding", "UTF-8", "-d", classes, ROOT / "apps/hub/src/com/veloster/carplayhub/usb/UsbBundle.java", t / "UsbHarness.java")
+            r = run(javac, "-encoding", "UTF-8", "-d", classes, ROOT / "apps/hub/src/com/github/shariest/g70/carplayhub/usb/UsbBundle.java", t / "UsbHarness.java")
             self.assertEqual(r.returncode, 0, r.stderr)
-            stick = t / "stick/vn-update"
+            stick = t / "stick/g70-update"
             ok = run(java, "-cp", classes, "UsbHarness", stick, pub_hex)
             self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
-            self.assertIn("OK " + release + " com.veloster.dashboard com.veloster.carplayhub", ok.stdout)
+            self.assertIn("OK " + release + " com.github.shariest.g70.dashboard com.github.shariest.g70.carplayhub", ok.stdout)
             # a different APK under the same name is refused (size / SHA-256)
             data = bytearray((stick / "hub.apk").read_bytes()); data[-30] ^= 1; (stick / "hub.apk").write_bytes(bytes(data))
             bad = run(java, "-cp", classes, "UsbHarness", stick, pub_hex)
@@ -85,7 +85,7 @@ class UsbUpdateTests(unittest.TestCase):
             self.assertIn("signature", bad.stdout + bad.stderr)
 
     def test_key_in_the_app_is_the_update_key(self):
-        source = (ROOT / "apps/hub/src/com/veloster/carplayhub/usb/UsbUpdateKey.java").read_text()
+        source = (ROOT / "apps/hub/src/com/github/shariest/g70/carplayhub/usb/UsbUpdateKey.java").read_text()
         import hashlib, re
         der = bytes.fromhex(re.search(r'DER = "([0-9a-f]+)"', source).group(1))
         self.assertEqual(hashlib.sha256(der).hexdigest(), "c84deb8eac276793293c5d897beb6b333ade6c8f7a7c6a0a269270466da95b39")

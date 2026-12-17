@@ -1,11 +1,11 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import android.content.Context;
 import android.graphics.*;
 import android.os.SystemClock;
 import android.view.View;
-import com.veloster.carplayhub.usb.UsbBundle;
-import static com.veloster.dashboard.Ota.State;
+import com.github.shariest.g70.carplayhub.usb.UsbBundle;
+import static com.github.shariest.g70.dashboard.Ota.State;
 
 /** 800 x 390 information area above the native controls. Animates only while the dial changes. */
 final class OtaFace extends View {
@@ -28,8 +28,8 @@ final class OtaFace extends View {
     private int accent;
     OtaFace(Context c){
         super(c);
-        com.veloster.vehicle.Fonts.load(c);
-        digits=com.veloster.vehicle.Fonts.BOLD;
+        com.github.shariest.g70.vehicle.Fonts.load(c);
+        digits=com.github.shariest.g70.vehicle.Fonts.BOLD;
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
     void refresh(boolean changed){

@@ -1,5 +1,5 @@
-import com.veloster.vehicle.CircuitLap;
-import com.veloster.vehicle.TrackPath;
+import com.github.shariest.g70.vehicle.CircuitLap;
+import com.github.shariest.g70.vehicle.TrackPath;
 
 /** GPS laps on a synthetic 2 km circle at 1 Hz: lap time, direction, the minimum lap, stray crossings, the live gap. */
 public final class CircuitLapTest {

@@ -15,7 +15,7 @@
 1. [설치 안내](INSTALL.md)를 따릅니다. 설치 도구는 APK 확인 후 ‘내 앱’을 엽니다. 필요하면 직접 실행합니다.
 
    ```sh
-   adb -s YOUR_DEVICE_SERIAL shell am start -n com.veloster.carplayhub/.HubActivity
+   adb -s YOUR_DEVICE_SERIAL shell am start -n com.github.shariest.g70.carplayhub/.HubActivity
    ```
 
 2. ‘내 앱’에서 계기판 카드 아래의 **바로가기 버튼**을 누릅니다.
@@ -28,7 +28,7 @@
 
 ## 계기판의 플로팅 창
 
-주행 값을 함께 보고 싶으면 N 계기판에서 **설정 → 플로팅**을 엽니다. 추천에서 **기본**은 2×2 카드, **가로형**은 4칸 한 줄, **소형**은 한 칸짜리 캡슐입니다. 추천을 누르면 창이 켜집니다. 오른쪽 미리보기에 표시되는 숫자는 예시이고, 위쪽의 가로·세로 크기는 실제 표시할 픽셀 수입니다.
+주행 값을 함께 보고 싶으면 G70 계기판에서 **설정 → 플로팅**을 엽니다. 추천에서 **기본**은 2×2 카드, **가로형**은 4칸 한 줄, **소형**은 한 칸짜리 캡슐입니다. 추천을 누르면 창이 켜집니다. 오른쪽 미리보기에 표시되는 숫자는 예시이고, 위쪽의 가로·세로 크기는 실제 표시할 픽셀 수입니다.
 
 **설정 → 플로팅 → 추천 → 음악만**을 누르거나 다른 앱 위의 창을 끌어 놓고 **음악만**을 누르세요. 곡명·가수·앨범 표지와 재생 소스가 나타납니다. 소스가 제공하는 경우 재생 상태, 경과 시간·전체 시간과 진행 막대도 표시합니다. 차량 정보와 기어·변속등은 숨깁니다. 함께 보려면 **칸 수**에서 **1칸** 또는 **2칸**을 선택하세요.
 
@@ -81,9 +81,9 @@
 연결 상태에서 확인할 명령:
 
 ```sh
-adb -s YOUR_DEVICE_SERIAL shell pm path com.veloster.carplayhub
-adb -s YOUR_DEVICE_SERIAL shell dumpsys activity services com.veloster.carplayhub
-adb -s YOUR_DEVICE_SERIAL shell am start -n com.veloster.carplayhub/.HubActivity
+adb -s YOUR_DEVICE_SERIAL shell pm path com.github.shariest.g70.carplayhub
+adb -s YOUR_DEVICE_SERIAL shell dumpsys activity services com.github.shariest.g70.carplayhub
+adb -s YOUR_DEVICE_SERIAL shell am start -n com.github.shariest.g70.carplayhub/.HubActivity
 ```
 
 공유할 때는 모델·소프트웨어·앱 버전과 관련 오류만 남기고 기기 식별정보를 지웁니다. 개인 캡처 전체는 올리지 마세요. 끌 때는 ‘실행 바로가기 → 사용 안 함’을 사용합니다. 앱 데이터 삭제는 앱 목록 설정까지 지우므로 대체 방법으로 쓰지 않습니다.

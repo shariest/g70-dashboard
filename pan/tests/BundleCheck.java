@@ -1,6 +1,6 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
-import com.veloster.carplayhub.usb.UsbBundle;
+import com.github.shariest.g70.carplayhub.usb.UsbBundle;
 import java.io.File;
 import java.io.RandomAccessFile;
 import java.security.MessageDigest;

@@ -6,7 +6,7 @@ import unittest
 
 from test_quick_entry_runtime import java_tools
 
-VEHICLE = Path(__file__).resolve().parents[1] / 'shared/src/com/veloster/vehicle'
+VEHICLE = Path(__file__).resolve().parents[1] / 'shared/src/com/github/shariest/g70/vehicle'
 STUBS = {
     'android/os/SystemClock.java': 'package android.os; public class SystemClock {public static long elapsedRealtime(){return 100;}}',
     'android/os/Looper.java': 'package android.os; public class Looper {public static Looper getMainLooper(){return null;}}',
@@ -65,7 +65,7 @@ public class ModeManager {
 }''',
 }
 
-HARNESS = '''package com.veloster.vehicle;
+HARNESS = '''package com.github.shariest.g70.vehicle;
 import android.content.*;
 import android.os.Handler;
 public class MediaReceiverHarness {
@@ -127,5 +127,5 @@ class MediaReceiverTests(unittest.TestCase):
                 files.append(path)
             subprocess.run([javac, '-encoding', 'UTF-8', '-source', '7', '-target', '7', '-nowarn',
                             '-d', tmp, *map(str, files)], check=True)
-            subprocess.run([java, '-ea', '-cp', tmp, 'com.veloster.vehicle.MediaReceiverHarness'],
+            subprocess.run([java, '-ea', '-cp', tmp, 'com.github.shariest.g70.vehicle.MediaReceiverHarness'],
                            check=True, timeout=20)

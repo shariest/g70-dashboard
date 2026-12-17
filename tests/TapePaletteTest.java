@@ -1,7 +1,7 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 import java.util.Arrays;
-import com.veloster.vehicle.TapePalette.Stock;
+import com.github.shariest.g70.vehicle.TapePalette.Stock;
 
 public final class TapePaletteTest {
     private static TapePalette cover(int base,int accent,int size){

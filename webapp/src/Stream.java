@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 import java.io.*;
 import java.net.*;
@@ -83,7 +83,7 @@ final class Stream implements Runnable {
                         synchronized(Stream.this){clients.remove(s);if(viewer==s)viewer=null;}
                         close(s);
                     }
-                }},"N-PAN-client").start();
+                }},"G70-PAN-client").start();
             }
         } catch(IOException ignored){} finally{stop();}
     }
@@ -267,7 +267,7 @@ final class Stream implements Runnable {
                     Thread.sleep(100);
                 }
             }catch(IOException|InterruptedException ignored){}finally{close(s);}
-        }},"N-PAN-samples").start();
+        }},"G70-PAN-samples").start();
         DataInputStream in=new DataInputStream(input);
         while(!closed&&viewer==s){
             int type=in.readUnsignedByte(),n=in.readUnsignedByte();

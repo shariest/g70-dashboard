@@ -1,5 +1,5 @@
 // Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android/test, MIT) for the Veloster N public repo.
-package com.veloster.installer;
+package com.github.shariest.g70.installer;
 
 import java.io.File;
 import java.io.IOException;
@@ -45,7 +45,7 @@ public class FlowTest {
         check(!Flow.isNewer("1.11.0", "1.11.0") && !Flow.isNewer("1.9.0", "1.11.0"), "not newer");
         check(Flow.isNewer("1.11.0", "2026-11-24") && !Flow.isNewer("2026-11-25", "1.11.0"), "old date names are older");
         check(!Flow.isNewer(null, "1.11.0"), "offline");
-        check(Flow.apkUrl().equals("https://github.com/reikop/veloster-n-dashboard/releases/latest/download/vn-installer-android.apk"), "apkUrl");
+        check(Flow.apkUrl().equals("https://github.com/reikop/veloster-n-dashboard/releases/latest/download/g70-installer-android.apk"), "apkUrl");
         check(Flow.PRODUCT.equals("jsn_kr") && Flow.VERIFIED_BUILD.equals("eng.vmadmin.20250902.081552"), "target");
         Flow.serial = "SER123";
         check(Flow.mask("a 00:1A:7D:DA:71:13 b 010-1234-5678 c kim@example.com d SER123").equals("a <MAC> b <전화번호> c <메일> d <기기번호>"), "mask");

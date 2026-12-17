@@ -58,7 +58,7 @@ def main():
 
     classes = out / "classes"
     classes.mkdir()
-    # 내비 패치 (com.veloster.navipatch): dexlib2 deodexes and rewrites the head unit's own navigation on the car
+    # 내비 패치 (com.github.shariest.g70.navipatch): dexlib2 deodexes and rewrites the head unit's own navigation on the car
     libs = [ROOT / "third_party/dexlib2" / n for n in ("dexlib2-2.5.2.jar", "guava-27.1-android.jar", "failureaccess-1.0.1.jar")] \
         if args.app == "dashboard" else []
     app = ROOT / "apps" / args.app
@@ -78,11 +78,11 @@ def main():
         sources += sorted((ROOT / "webapp/src").rglob("*.java"))
         sources += sorted((ROOT / "pan/src").glob("*.java"))
         # Use the exact same verifier, key and installer as the USB update in My Apps.
-        sources += sorted((ROOT / "apps/hub/src/com/veloster/carplayhub/usb").glob("*.java"))
+        sources += sorted((ROOT / "apps/hub/src/com/github/shariest/g70/carplayhub/usb").glob("*.java"))
     else:
-        sources.append(shared / "com/veloster/vehicle/UsbDebugControl.java")
-        sources += sorted((shared / "com/veloster/i18n").rglob("*.java"))
-        sources += sorted((shared / "com/veloster/diagnostics").rglob("*.java"))
+        sources.append(shared / "com/github/shariest/g70/vehicle/UsbDebugControl.java")
+        sources += sorted((shared / "com/github/shariest/g70/i18n").rglob("*.java"))
+        sources += sorted((shared / "com/github/shariest/g70/diagnostics").rglob("*.java"))
     tracked = list(sources) + libs + [app / 'AndroidManifest.xml', Path(__file__).resolve()]
     tracked += [ROOT / "scripts/navipatch-shrink.pro"] if libs else []
     bridge_root = app / "navi-bridge"
@@ -112,21 +112,21 @@ def main():
     # Only app classes enter D8; compile-only OEM declarations never enter the APK.
     lib_inputs = []
     if libs:
-        # only what com.veloster.navipatch reaches (about 6k of guava's and dexlib2's 23k methods), as class files
+        # only what com.github.shariest.g70.navipatch reaches (about 6k of guava's and dexlib2's 23k methods), as class files
         shrink = out / "navipatch-libs.jar"
         run("navipatch-shrink", [java, "-cp", r8, "com.android.tools.r8.R8", "--classfile", "--lib", sdk,
                                  "--output", shrink, "--pg-conf", ROOT / "scripts/navipatch-shrink.pro",
-                                 *sorted((classes / "com/veloster/navipatch").glob("*.class")), *libs])
+                                 *sorted((classes / "com/github/shariest/g70/navipatch").glob("*.class")), *libs])
         kept = out / "navipatch-libs-only.jar"   # the app's own classes come from classes/, once
         with zipfile.ZipFile(shrink) as src, zipfile.ZipFile(kept, "w") as dst:
             for e in src.infolist():
-                if e.filename.endswith(".class") and not e.filename.startswith("com/veloster/"):
+                if e.filename.endswith(".class") and not e.filename.startswith("com/github/shariest/g70/"):
                     dst.writestr(e, src.read(e))
         lib_inputs = [kept]
     run("d8", [java, "-cp", r8, "com.android.tools.r8.D8", "--min-api", "17",
                "--lib", sdk, "--output", out, *sorted(classes.rglob("*.class")), *lib_inputs])
     if args.app == "dashboard":
-        # VnOsdBridge: the dashboard's code that goes into the patched navigation (compiled against declarations of the
+        # G70OsdBridge: the dashboard's code that goes into the patched navigation (compiled against declarations of the
         # navigation's classes, which never enter any dex), shipped as an asset for NaviPatcher.
         bridge = out / "navi-bridge"
         for d in ("stubs", "classes", "dex"):
@@ -182,7 +182,7 @@ def main():
             classes_dex = apk.read("classes.dex")
             for component in ("WebSession", "AutoPan", "InternetRecovery", "PanPanel",
                               "Ota", "OtaScreen", "ReleaseFile", "ReleaseHttp", "OtaHop"):
-                if ("Lcom/veloster/dashboard/" + component + ";").encode() not in classes_dex:
+                if ("Lcom/github/shariest/g70/dashboard/" + component + ";").encode() not in classes_dex:
                     raise SystemExit("Missing dashboard component: " + component)
             for name in ("lib/armeabi-v7a/libvnnet.so", "assets/updates/ca.pem",
                          "assets/updates/THIRD_PARTY_NOTICES.txt", "assets/nweb/index.html",

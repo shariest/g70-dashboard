@@ -8,7 +8,7 @@
 v1.16.0부터 모든 릴리스 파일에 GitHub 빌드 출처 증명이 붙습니다.
 
 ```sh
-gh attestation verify vn-installer-windows.zip -R reikop/veloster-n-dashboard
+gh attestation verify g70-installer-windows.zip -R reikop/veloster-n-dashboard
 ```
 
 `Verification succeeded`가 나오면 이 저장소의 공개 소스에서 GitHub Actions가 빌드한 파일입니다. 해시만 보려면 릴리스의 `SHA256SUMS.txt`를 쓰세요.
@@ -25,12 +25,12 @@ python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --
 
 | 앱 | 인터넷 권한 | 통신 |
 |---|---|---|
-| N 계기판 | 있음 | Bluetooth PAN 웹 서비스, 로컬 이름 검색, 선택한 휴대폰을 통한 GitHub 앱 업데이트 |
+| G70 계기판 | 있음 | Bluetooth PAN 웹 서비스, 로컬 이름 검색, 선택한 휴대폰을 통한 GitHub 앱 업데이트 |
 | 내 앱 | 없음 (1.16.0부터) | 없음 |
 | 폰 설치 앱 | 있음 | GitHub만 (새 버전 확인, 자기 업데이트) |
 | PC 설치기 | — | GitHub 릴리스, adb가 없을 때 Google 공식 platform-tools |
 
-N 계기판은 웹 서비스와 앱 업데이트에 `INTERNET` 권한을 사용합니다. 부팅·업데이트·실행 후 서비스가 자동으로 대기합니다. 웹 서버는 Bluetooth PAN의 사설 IPv4에만 바인딩하고, 해당 테더링 게이트웨이 주소에서 온 요청만 받습니다. mDNS는 PAN 인터페이스에서 veloster.local을 알립니다. 세션마다 새 난수를 쓰고 Host와 Origin을 검사합니다. 브라우저 통신은 HTTP와 WebSocket이며 별도 비밀번호나 TLS가 없습니다. 테더링 기기에서 접속한 사람은 웹앱에 접근할 수 있습니다. 신뢰하는 기기만 연결하세요.
+G70 계기판은 웹 서비스와 앱 업데이트에 `INTERNET` 권한을 사용합니다. 부팅·업데이트·실행 후 서비스가 자동으로 대기합니다. 웹 서버는 Bluetooth PAN의 사설 IPv4에만 바인딩하고, 해당 테더링 게이트웨이 주소에서 온 요청만 받습니다. mDNS는 PAN 인터페이스에서 g70.local을 알립니다. 세션마다 새 난수를 쓰고 Host와 Origin을 검사합니다. 브라우저 통신은 HTTP와 WebSocket이며 별도 비밀번호나 TLS가 없습니다. 테더링 기기에서 접속한 사람은 웹앱에 접근할 수 있습니다. 신뢰하는 기기만 연결하세요.
 
 **휴대폰 인터넷과 앱 업데이트**는 내비에서 페어링한 기기를 선택해야 시작합니다. 계기판은 해당 블루투스 주소를 앱 내부에 저장합니다. 자동 연결을 꺼도 주소는 유지되며 **기기 선택 해제**를 누르면 삭제됩니다. 인터넷 사용량 추정치는 연결 중 메모리에서만 집계합니다. 휴대폰과 주고받는 웹 계기판 데이터는 제외합니다. 시동 중 휴대폰 데이터로 `github.com`과 `release-assets.githubusercontent.com`에 접속해 HTTPS 응답과 정식 배포 파일의 서명된 버전 정보를 확인합니다. 서버는 접속 IP를 볼 수 있습니다. 차량 정보·휴대폰 주소·웹 세션은 보내지 않습니다. APK 다운로드와 설치는 내비에서 각각 직접 선택합니다. 업데이트에는 USB와 같은 별도 공개키로 검증한 서명, 파일 해시 및 앱 서명 확인이 필요합니다. 웹 요청으로 설치를 시작하거나 임의 주소를 지정할 수 없습니다. [동작과 한계](pan/README.md)
 
@@ -38,7 +38,7 @@ N 계기판은 웹 서비스와 앱 업데이트에 `INTERNET` 권한을 사용�
 
 브라우저에 차량 신호와 CUSTOM 피드백을 표시하고 정차 시 누적 km를 조회합니다. 정차 시 목적지 전송과 설정 백업을 요청할 수 있습니다. 복구는 내비에서 확인해야 합니다. 외부 파일을 올릴 수 없으며 차량 주행 설정을 쓰지 않습니다. 검색어는 브라우저에서 Photon으로 전송되며 음성 처리는 브라우저 제공자에 따라 달라집니다. 차계부·사진은 해당 브라우저에 남습니다. 주유 영수증을 읽을 때 내비에서 인식 도구와 한국어 모델을 휴대폰 브라우저로 제공합니다. 브라우저가 인식 도구를 캐시할 수 있습니다. 인식 작업의 외부 연결을 콘텐츠 보안 정책으로 차단하며 내비는 영수증이나 인식 결과를 전송받는 경로를 제공하지 않습니다. [서버와 저장 범위](webapp/README.md)
 
-N 계기판 (`com.veloster.dashboard`)
+G70 계기판 (`com.github.shariest.g70.dashboard`)
 
 | 권한 | 용도 |
 |---|---|
@@ -51,7 +51,7 @@ N 계기판 (`com.veloster.dashboard`)
 | `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` | 설정 백업, 기록, 글꼴 |
 | `REBOOT` | 글꼴 변경 뒤 재시작 |
 
-내 앱 (`com.veloster.carplayhub`)
+내 앱 (`com.github.shariest.g70.carplayhub`)
 
 | 권한 | 용도 |
 |---|---|
@@ -63,7 +63,7 @@ N 계기판 (`com.veloster.dashboard`)
 | `WRITE_EXTERNAL_STORAGE` | USB 업데이트, 진단 파일 |
 | `REBOOT` | 재시작 |
 
-폰 설치 앱 (`com.veloster.installer`): `INTERNET`, `REQUEST_INSTALL_PACKAGES`(자기 업데이트).
+폰 설치 앱 (`com.github.shariest.g70.installer`): `INTERNET`, `REQUEST_INSTALL_PACKAGES`(자기 업데이트).
 
 CI는 권한 목록과 웹 서버 코드의 위치, 금지된 네트워크·코드 로딩 API 사용을 검사합니다. [검사 범위](tests/test_security_policy.py)
 

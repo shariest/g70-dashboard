@@ -8,7 +8,7 @@ This repository publishes evidence anyone can check: proof that release files we
 From v1.16.0 every release file carries a GitHub build attestation.
 
 ```sh
-gh attestation verify vn-installer-windows.zip -R reikop/veloster-n-dashboard
+gh attestation verify g70-installer-windows.zip -R reikop/veloster-n-dashboard
 ```
 
 `Verification succeeded` means GitHub Actions built the file from this repository's public sources. For hashes only, use the release's `SHA256SUMS.txt`.
@@ -25,12 +25,12 @@ python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --
 
 | App | Internet permission | Network |
 |---|---|---|
-| N Dashboard | yes | Bluetooth PAN, local name discovery and optional GitHub release checks and downloads |
+| G70 Dashboard | yes | Bluetooth PAN, local name discovery and optional GitHub release checks and downloads |
 | My Apps | none (from 1.16.0) | None |
 | Phone installer | yes | GitHub only (version check, its own update) |
 | PC installers | — | GitHub releases; Google's official platform-tools when adb is missing |
 
-N Dashboard uses `INTERNET` for its built-in server and app updates. It waits automatically after boot, updates and launch. HTTP binds to the private Bluetooth PAN address and accepts only the tethering gateway. mDNS advertises veloster.local on PAN. Sessions have random tokens and Host and Origin checks. This is plain HTTP and WebSocket without TLS or a separate password. Anyone operating the tethering device can open the page. Use only trusted devices.
+G70 Dashboard uses `INTERNET` for its built-in server and app updates. It waits automatically after boot, updates and launch. HTTP binds to the private Bluetooth PAN address and accepts only the tethering gateway. mDNS advertises g70.local on PAN. Sessions have random tokens and Host and Origin checks. This is plain HTTP and WebSocket without TLS or a separate password. Anyone operating the tethering device can open the page. Use only trusted devices.
 
 **PAN and app updates** start after choosing a bonded device on the head unit. The app keeps the Bluetooth address in private storage even when automatic connection is off. Choosing 기기 선택 해제 removes it. The per-connection internet usage estimate lives in memory and excludes local dashboard traffic. While the ignition is on, connectivity probes and signed release checks use mobile data to reach `github.com` and `release-assets.githubusercontent.com` over HTTPS. Servers see the connection IP. The client sends no vehicle data, Bluetooth address or web tokens. Downloads and installation each require a local tap. The USB update public key authenticates the manifest, followed by APK hash and signer checks. Browser requests cannot trigger installation or choose URLs. [Operation and limits](pan/README.md#english)
 
@@ -38,7 +38,7 @@ The circuit page on phones and tablets receives the track number, progress along
 
 The browser displays car readings and CUSTOM feedback. Stationary requests include odometer queries, destination dispatch and settings snapshots. Restoring requires confirmation on the head unit. There is no settings upload or drive-mode write. Searches go from the browser to Photon. Speech handling depends on the browser provider. Ledger entries and photos stay in that browser. The phone requests a fixed, cacheable OCR worker from the head unit for fuel receipts. The worker uses a bundled Korean model with network connections disabled by its content security policy. The server has no receipt upload endpoint. [Service and storage details](webapp/README.md#english)
 
-N Dashboard (`com.veloster.dashboard`)
+G70 Dashboard (`com.github.shariest.g70.dashboard`)
 
 | Permission | Used for |
 |---|---|
@@ -51,7 +51,7 @@ N Dashboard (`com.veloster.dashboard`)
 | `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` | Settings backup, records, fonts |
 | `REBOOT` | Restart after a font change |
 
-My Apps (`com.veloster.carplayhub`)
+My Apps (`com.github.shariest.g70.carplayhub`)
 
 | Permission | Used for |
 |---|---|
@@ -63,7 +63,7 @@ My Apps (`com.veloster.carplayhub`)
 | `WRITE_EXTERNAL_STORAGE` | USB update, diagnostic files |
 | `REBOOT` | Restart |
 
-Phone installer (`com.veloster.installer`): `INTERNET`, `REQUEST_INSTALL_PACKAGES` (its own update).
+Phone installer (`com.github.shariest.g70.installer`): `INTERNET`, `REQUEST_INSTALL_PACKAGES` (its own update).
 
 CI checks the permission list, placement of network code and prohibited network and code-loading APIs. [Checks](tests/test_security_policy.py)
 

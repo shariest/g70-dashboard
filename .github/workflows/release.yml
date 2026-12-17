@@ -43,23 +43,23 @@ jobs:
           rm -f "$KS" "${UPDATE_KEY:-}"
           # USB 도구 (installer/usb-tool): Windows .exe and macOS .app ZIPs, listed in SHA256SUMS.txt (its self-update checks them)
           OUT=build/usb-tool bash scripts/build_usb_tool.sh
-          cp build/usb-tool/vn-usb-tool-windows.zip build/usb-tool/vn-usb-tool-mac.zip build/release/assets/
-          (cd build/release/assets && shasum -a 256 vn-usb-tool-windows.zip vn-usb-tool-mac.zip >> SHA256SUMS.txt)
+          cp build/usb-tool/g70-usb-tool-windows.zip build/usb-tool/g70-usb-tool-mac.zip build/release/assets/
+          (cd build/release/assets && shasum -a 256 g70-usb-tool-windows.zip g70-usb-tool-mac.zip >> SHA256SUMS.txt)
       - name: Attest build provenance
         # gh attestation verify <file> -R reikop/veloster-n-dashboard: which commit and workflow built each file
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
-            build/release/assets/vn-*
+            build/release/assets/g70-*
             build/release/apks/*.apk
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="$(python3 scripts/check_versions.py)"; A=build/release/assets
-          FILES=("$A"/vn-installer-windows.zip "$A"/vn-installer-mac.zip "$A"/vn-installer-linux.zip "$A"/vn-installer-android.apk "$A"/vn-usb-tool-windows.zip "$A"/vn-usb-tool-mac.zip "$A"/vn-web-preview.html "$A"/SHA256SUMS.txt)
-          [ -f "$A/vn-usb-update.zip" ] && FILES+=("$A/vn-usb-update.zip")
-          NOTES="docs/releases/v$V.md"; [ -f "$NOTES" ] || { printf 'N 계기판 %s\n\n설치: [설치 방법](https://github.com/%s/blob/main/docs/INSTALL.md)\n' "$V" "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/notes.md"; NOTES="$RUNNER_TEMP/notes.md"; }
+          FILES=("$A"/g70-installer-windows.zip "$A"/g70-installer-mac.zip "$A"/g70-installer-linux.zip "$A"/g70-installer-android.apk "$A"/g70-usb-tool-windows.zip "$A"/g70-usb-tool-mac.zip "$A"/g70-web-preview.html "$A"/SHA256SUMS.txt)
+          [ -f "$A/g70-usb-update.zip" ] && FILES+=("$A/g70-usb-update.zip")
+          NOTES="docs/releases/v$V.md"; [ -f "$NOTES" ] || { printf 'G70 계기판 %s\n\n설치: [설치 방법](https://github.com/%s/blob/main/docs/INSTALL.md)\n' "$V" "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/notes.md"; NOTES="$RUNNER_TEMP/notes.md"; }
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             gh release create "$GITHUB_REF_NAME" "${FILES[@]}" --title "v$V" --notes-file "$NOTES" --latest
           else
@@ -113,7 +113,7 @@ jobs:
       - name: Submit to VirusTotal and link the reports
         if: env.VT_API_KEY != ''
         run: |
-          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" -p 'vn-*' -D files
+          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" -p 'g70-*' -D files
           printf '\n**VirusTotal**\n\n' > links.md
           for f in files/*; do
             url="$(curl -fsS -H "x-apikey: $VT_API_KEY" https://www.virustotal.com/api/v3/files/upload_url | jq -r .data)"

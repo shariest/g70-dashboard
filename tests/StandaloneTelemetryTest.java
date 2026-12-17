@@ -1,4 +1,4 @@
-import com.veloster.vehicle.Telemetry;
+import com.github.shariest.g70.vehicle.Telemetry;
 
 /** Independent frame calculation must match the retained OEM formula and reject stale inputs. */
 public class StandaloneTelemetryTest {

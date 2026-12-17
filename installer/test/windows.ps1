@@ -6,7 +6,7 @@
 # usage: powershell -NoProfile -ExecutionPolicy Bypass -File installer\test\windows.ps1
 $ErrorActionPreference = 'Continue'
 $F = Split-Path -Parent $MyInvocation.MyCommand.Path; $I = Split-Path -Parent $F
-$T = Join-Path ([IO.Path]::GetTempPath()) ("vn-wintest-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+$T = Join-Path ([IO.Path]::GetTempPath()) ("g70-wintest-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 $Kit = Join-Path $T 'kit'; $Fake = Join-Path $T 'fake'; $Rel = Join-Path $T 'rel'
 New-Item -ItemType Directory -Force $Kit, $Fake, $Rel | Out-Null
 $PS = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -20,11 +20,11 @@ function Reset(){ foreach($p in 'inst','tmp','calls.log','clash.done'){ Remove-I
 function Sha([string]$p){ (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower() }
 
 # the kit as a release ZIP holds it: the scripts, two APKs and bundle.txt naming their SHA-256
-foreach($n in 'install.ps1','gui.ps1','N계기판설치.cmd','설치.cmd','삭제.cmd','진단기록.cmd'){ Copy-Item -LiteralPath (Join-Path $I $n) $Kit }
+foreach($n in 'install.ps1','gui.ps1','G70계기판설치.cmd','설치.cmd','삭제.cmd','진단기록.cmd'){ Copy-Item -LiteralPath (Join-Path $I $n) $Kit }
 $rnd = New-Object Random
-foreach($a in @(@('N-Dashboard-API17.apk', 170000), @('My-Apps-API17.apk', 9000))){ $b = New-Object byte[] $a[1]; $rnd.NextBytes($b); $b[0] = 0x50; $b[1] = 0x4B; [IO.File]::WriteAllBytes((Join-Path $Kit $a[0]), $b) }
-$bundle = "# test bundle`n" + "N-Dashboard-API17.apk`tcom.veloster.dashboard`t6`t1.5-test`t$(Sha (Join-Path $Kit 'N-Dashboard-API17.apk'))`n" +
-          "My-Apps-API17.apk`tcom.veloster.carplayhub`t10`t1.9-test`t$(Sha (Join-Path $Kit 'My-Apps-API17.apk'))`n"
+foreach($a in @(@('G70-Dashboard-API17.apk', 170000), @('My-Apps-API17.apk', 9000))){ $b = New-Object byte[] $a[1]; $rnd.NextBytes($b); $b[0] = 0x50; $b[1] = 0x4B; [IO.File]::WriteAllBytes((Join-Path $Kit $a[0]), $b) }
+$bundle = "# test bundle`n" + "G70-Dashboard-API17.apk`tcom.github.shariest.g70.dashboard`t6`t1.5-test`t$(Sha (Join-Path $Kit 'G70-Dashboard-API17.apk'))`n" +
+          "My-Apps-API17.apk`tcom.github.shariest.g70.carplayhub`t10`t1.9-test`t$(Sha (Join-Path $Kit 'My-Apps-API17.apk'))`n"
 [IO.File]::WriteAllText((Join-Path $Kit 'bundle.txt'), $bundle)
 Copy-Item -LiteralPath (Join-Path $F 'fakeadb.py') $Fake
 [IO.File]::WriteAllText((Join-Path $Fake 'adb.cmd'), "@`"$py`" -X utf8 `"%~dp0fakeadb.py`" %*`r`n")
@@ -35,7 +35,7 @@ Set-Content -LiteralPath (Join-Path $Rel 'latest.txt') -Value $cur
 $port = Get-Random -Minimum 20000 -Maximum 40000
 $srv = Start-Process -FilePath $py -ArgumentList @('-I', "`"$(Join-Path $F 'fakerelease.py')`"", $port, "`"$Rel`"") -PassThru -WindowStyle Hidden
 for($i = 0; $i -lt 50 -and -not (Test-Path (Join-Path $Rel 'server.log')); $i++){ Start-Sleep -Milliseconds 100 }
-$env:VN_RELEASES = "http://127.0.0.1:$port"
+$env:G70_RELEASES = "http://127.0.0.1:$port"
 
 function Run([string[]]$a, [string]$stdin = '', [hashtable]$envs = @{}, [string]$kit = $Kit){
   Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Fake 'calls.log')
@@ -84,7 +84,7 @@ Ok '7 gui install' ($rc -eq 0 -and ([regex]::Matches($out, '(?m)^@@WAIT \d+ ').C
 Reset
 Run @('-Gui') "n`n" @{FAKE_CLASH='1'}; Ok '8 gui ask no' ($rc -ne 0 -and $out -match '(?m)^@@ASK ' -and (Count (Calls) 'uninstall') -eq 0 -and $out -match '(?m)^@@DONE fail')
 Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Fake 'clash.done')
-Run @('-Gui') "y`n" @{FAKE_CLASH='1'}; Ok '9 gui ask yes' ($rc -eq 0 -and (Count (Calls) 'uninstall com.veloster.dashboard') -ge 1 -and (Last) -eq '@@DONE ok')
+Run @('-Gui') "y`n" @{FAKE_CLASH='1'}; Ok '9 gui ask yes' ($rc -eq 0 -and (Count (Calls) 'uninstall com.github.shariest.g70.dashboard') -ge 1 -and (Last) -eq '@@DONE ok')
 Run @('-Gui') -envs @{FAKE_SDK='19'}; Ok '10 gui refusal' ($rc -ne 0 -and $out -match '(?m)^@@DONE fail 지원하지 않는 내비입니다' -and $out -match '(?m)^@@FILE ')
 $k2 = "$Kit-tamper"; Copy-Item -Recurse $Kit $k2
 [IO.File]::AppendAllText("$k2\My-Apps-API17.apk", 'x')
@@ -94,14 +94,14 @@ Remove-Item "$k2\bundle.txt"; Run @('-Yes') -kit $k2; Ok '12 missing bundle.txt 
 Run @('-CheckUpdate'); Ok '13 no update when current' ($rc -eq 0 -and -not $out.Trim())
 Set-Content -LiteralPath (Join-Path $Rel 'latest.txt') -Value '9.9.9'
 Run @('-CheckUpdate'); Ok '14 newer release named' ($out.Trim() -eq '@@UPDATE 9.9.9')
-$z = Join-Path $Rel 'vn-installer-windows.zip'
+$z = Join-Path $Rel 'g70-installer-windows.zip'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-$zs = [IO.Compression.ZipFile]::Open($z, 'Create'); $en = $zs.CreateEntry('N계기판설치.cmd'); $w = New-Object IO.StreamWriter($en.Open()); $w.Write("@echo new 9.9.9`r`n"); $w.Close(); $zs.Dispose()
-Set-Content -LiteralPath (Join-Path $Rel 'SHA256SUMS.txt') -Value "$(Sha $z)  vn-installer-windows.zip"
+$zs = [IO.Compression.ZipFile]::Open($z, 'Create'); $en = $zs.CreateEntry('G70계기판설치.cmd'); $w = New-Object IO.StreamWriter($en.Open()); $w.Write("@echo new 9.9.9`r`n"); $w.Close(); $zs.Dispose()
+Set-Content -LiteralPath (Join-Path $Rel 'SHA256SUMS.txt') -Value "$(Sha $z)  g70-installer-windows.zip"
 Run @('-Gui','-Update'); $o = ([regex]::Match($out, '(?m)^@@OPEN (.+)$')).Groups[1].Value.Trim()
 Ok '15 update fetched and named' ($rc -eq 0 -and $o -and (Test-Path -LiteralPath $o) -and (Get-Content -LiteralPath $o -Raw) -match '9\.9\.9' -and (Last) -eq '@@DONE ok')
-$updDir = Join-Path $env:LOCALAPPDATA 'vn-installer\update\9.9.9'; Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $updDir
-Set-Content -LiteralPath (Join-Path $Rel 'SHA256SUMS.txt') -Value ("0" * 64 + "  vn-installer-windows.zip")
+$updDir = Join-Path $env:LOCALAPPDATA 'g70-installer\update\9.9.9'; Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $updDir
+Set-Content -LiteralPath (Join-Path $Rel 'SHA256SUMS.txt') -Value ("0" * 64 + "  g70-installer-windows.zip")
 Run @('-Gui','-Update'); Ok '16 tampered update refused' ($rc -ne 0 -and $out -match '(?m)^@@DONE fail 받은 파일의 SHA-256' -and $out -notmatch '(?m)^@@OPEN' -and -not (Test-Path -LiteralPath $updDir))
 
 Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue

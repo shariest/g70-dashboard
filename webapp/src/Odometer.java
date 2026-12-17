@@ -1,4 +1,4 @@
-package com.veloster.dashboard;
+package com.github.shariest.g70.dashboard;
 
 /** Optional stock telematics getter. No diagnostics, writes or mileage history.
  * A plausible value may still be cached. The phone asks the owner to compare it. */

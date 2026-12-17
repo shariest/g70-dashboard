@@ -1,4 +1,4 @@
-package com.veloster.vehicle;
+package com.github.shariest.g70.vehicle;
 
 public final class DeckMotionTest {
     private static void close(float a,float b){

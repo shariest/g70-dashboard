@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/reikop/veloster-n-dashboard/installer/usb-tool/internal/testbundle"
+	"github.com/shariest/g70-dashboard/installer/usb-tool/internal/testbundle"
 )
 
 func TestKeyMatchesMyApps(t *testing.T) {
-	src, err := os.ReadFile("../../../apps/hub/src/com/veloster/carplayhub/usb/UsbUpdateKey.java")
+	src, err := os.ReadFile("../../../apps/hub/src/com/github/shariest/g70/carplayhub/usb/UsbUpdateKey.java")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -62,11 +62,11 @@ func TestCheckRefuses(t *testing.T) {
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
 		"형식": func(f map[string][]byte) {
-			m := strings.Replace(string(f["manifest.txt"]), "VNUSB1", "VNUSB2", 1)
+			m := strings.Replace(string(f["manifest.txt"]), "G70USB1", "VNUSB2", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
 		"모르는 앱": func(f map[string][]byte) {
-			m := strings.Replace(string(f["manifest.txt"]), "com.veloster.carplayhub", "com.evil.app", 1)
+			m := strings.Replace(string(f["manifest.txt"]), "com.github.shariest.g70.carplayhub", "com.evil.app", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
 		"app 항목 값": func(f map[string][]byte) {

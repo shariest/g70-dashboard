@@ -40,7 +40,7 @@
 
 필요 시 같은 경로에서 일반 USB 상태로 요청하는 순서는 `0A 01` SEND → `65 00` SEND → `0A 02` SEND입니다. 다른 번호를 탐색하거나 반복 전송하는 절차는 제공하지 않습니다.
 
-이미 ‘내 앱’이나 N 계기판 1.11.0 이상을 설치했다면 **내 앱 → USB 디버깅 → ON** 또는 **N 계기판 설정 → 정보 → USB 디버깅 ON**을 사용할 수 있습니다. 다시 열어 `설정: ON`을 확인해도 이는 요청된 설정 상태이며 물리 연결 확인은 아닙니다. 처음 앱을 설치하기 전에는 이 버튼을 사용할 수 없습니다.
+이미 ‘내 앱’이나 G70 계기판 1.11.0 이상을 설치했다면 **내 앱 → USB 디버깅 → ON** 또는 **G70 계기판 설정 → 정보 → USB 디버깅 ON**을 사용할 수 있습니다. 다시 열어 `설정: ON`을 확인해도 이는 요청된 설정 상태이며 물리 연결 확인은 아닙니다. 처음 앱을 설치하기 전에는 이 버튼을 사용할 수 없습니다.
 
 ## 3. PC에서 USB 열거와 ADB를 따로 확인
 
@@ -63,10 +63,10 @@ ioreg -p IOUSB -l -w 0
 | `device` | 아래 기기 속성을 읽어 대상 확인 후 설치 문서로 이동 |
 
 ```sh
-VN_SERIAL='YOUR_DEVICE_SERIAL'
-adb -s "$VN_SERIAL" shell getprop ro.product.name
-adb -s "$VN_SERIAL" shell getprop ro.build.version.sdk
-adb -s "$VN_SERIAL" shell getprop ro.build.version.incremental
+G70_SERIAL='YOUR_DEVICE_SERIAL'
+adb -s "$G70_SERIAL" shell getprop ro.product.name
+adb -s "$G70_SERIAL" shell getprop ro.build.version.sdk
+adb -s "$G70_SERIAL" shell getprop ro.build.version.incremental
 ```
 
 확인 대상은 순서대로 `jsn_kr`, `17`, `eng.vmadmin.20250902.081552`입니다. 구형 adbd에서 `adb shell -T`는 실패했으므로 일반 `adb shell`을 사용합니다.

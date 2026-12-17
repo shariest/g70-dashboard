@@ -60,6 +60,10 @@ public final class PitRenderer {
     private final RaceRenderer raceRenderer=new RaceRenderer();
     /** Genesis G70 fork: the G70 APEX page. */
     private final G70ApexRenderer g70Apex=new G70ApexRenderer();
+    /** Genesis G70 fork: the CUSTOM page and the layout the phone sent last (CustomStore), null when none. */
+    private final CustomRenderer customRenderer=new CustomRenderer();
+    private CustomLayout customLayout;
+    public void setCustomLayout(CustomLayout value){customLayout=value;}
     private final LambdaCluster lambda=new LambdaCluster();
     private final TachoCluster tacho=new TachoCluster();
     // More screens from the i30 PD build (sung9155/i30-pd-dashboard v1.17.7, MIT): unchanged, on the shared ClusterKit.
@@ -252,7 +256,7 @@ public final class PitRenderer {
         if(phone!=null)phone.icon(c,DashboardPage.PHONE_LEFT+22,27,now);
         gearIcon(c,DashboardPage.GEAR_LEFT+22,27,settingsOpen?BLUE:MUTED);
         homeIcon(c,DashboardPage.HOME_LEFT+22,27,MUTED);
-        boolean own=page==DashboardPage.APEX||page==DashboardPage.RACE||page==DashboardPage.LAMBDA||page==DashboardPage.TACHO||page==DashboardPage.NEON||page==DashboardPage.CAR3D||kit(page)!=null||page==DashboardPage.SHOW||page==DashboardPage.G70_APEX;   // ported screens with their own media handling
+        boolean own=page==DashboardPage.APEX||page==DashboardPage.RACE||page==DashboardPage.LAMBDA||page==DashboardPage.TACHO||page==DashboardPage.NEON||page==DashboardPage.CAR3D||kit(page)!=null||page==DashboardPage.SHOW||page==DashboardPage.G70_APEX||page==DashboardPage.CUSTOM;   // ported screens with their own media handling
         if(settingsOpen||listOpen){cancelEntry();dismissDragNotice();formula.dismiss();}
         boolean entering=page!=DashboardPage.NEON&&page!=DashboardPage.CAR3D&&motion.advance(page,now);
         if(entering)entry.begin(c,page,motion.phase());
@@ -260,6 +264,10 @@ public final class PitRenderer {
         else if(page==DashboardPage.CAR3D)centered(c,UiText.t("내 차"),400,270,22,MUTED,true);   // the 3D car view covers this while it runs
         else if(page==DashboardPage.APEX)apex.draw(c,samples,model,now,shiftTarget,cue,motion);
         else if(page==DashboardPage.G70_APEX)g70Apex.draw(c,samples,now,shiftTarget,model.profile());
+        else if(page==DashboardPage.CUSTOM){
+            if(customLayout!=null)customRenderer.draw(c,customLayout,samples,model.profile());
+            else{centered(c,UiText.t("커스텀"),400,236,28,BLUE,true);centered(c,UiText.t("폰 앱에서 대시보드를 보내면 여기에 저장됩니다"),400,272,15,MUTED,false);}
+        }
         else if(page==DashboardPage.RECORDS)recordsRenderer.draw(c,stats,now);
         else if(page==DashboardPage.RACE)raceRenderer.draw(c,samples,cue,now,stats,model.profile(),raceMusic,music,artwork);
         else if(page==DashboardPage.LAMBDA)lambda.frame(c,samples,model,stats,model.profile(),now,null);
@@ -349,7 +357,7 @@ public final class PitRenderer {
             case DashboardPage.TACHO:return UiText.t("타코");
             case DashboardPage.NEON:return UiText.t("네온 드라이브");
             case DashboardPage.NIGHT:case DashboardPage.HUD:case DashboardPage.GCIRCLE:case DashboardPage.WARP:
-            case DashboardPage.DRAG:case DashboardPage.CASSETTE:case DashboardPage.SHOW:case DashboardPage.CIRCUIT:case DashboardPage.CAR3D:case DashboardPage.RETRO:case DashboardPage.APEX:case DashboardPage.G70_APEX:return UiText.t(DashboardPage.NAMES[page]);
+            case DashboardPage.DRAG:case DashboardPage.CASSETTE:case DashboardPage.SHOW:case DashboardPage.CIRCUIT:case DashboardPage.CAR3D:case DashboardPage.RETRO:case DashboardPage.APEX:case DashboardPage.G70_APEX:case DashboardPage.CUSTOM:return UiText.t(DashboardPage.NAMES[page]);
             default:return UiText.t("전체 조망");
         }
     }

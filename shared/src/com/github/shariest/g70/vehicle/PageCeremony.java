@@ -69,6 +69,10 @@ final class PageCeremony {
                     rail(c,15,195,top+122,f,ink);
                 }
                 break;
+            case CUSTOM:   // Genesis G70 fork: the phone's layout is unknown here, so light the frame of the page
+                rails(c,16,784,66,t,accent);
+                scan(c,14,62,786,466,delay(t,.1f),MINT);
+                break;
             case G70_APEX:   // Genesis G70 fork: the rev arc, then the two pedal columns and the footer
                 rim(c,400,222,140,140,260,t,accent);
                 scan(c,14,88,70,408,delay(t,.12f),accent);

@@ -3,7 +3,7 @@ public class DashboardPageTest {
  static void check(boolean v,String message){if(!v)throw new AssertionError(message);}
  public static void main(String[] args){
   DashboardPage.configure(null,0,DashboardPage.COUNT);   // every screen a favourite: every one has a tab
-  check(DashboardPage.COUNT==23&&DashboardPage.tabs().length==23,"23 active screens: the original 22 and the G70 APEX");
+  check(DashboardPage.COUNT==24&&DashboardPage.tabs().length==24,"24 active screens: the original 22, the G70 APEX and CUSTOM");
   int number=0;
   for(int i:DashboardPage.naturalOrder()){
    check(i!=12&&DashboardPage.number(i)==++number,"stable IDs and consecutive display numbers");
@@ -37,7 +37,7 @@ public class DashboardPageTest {
   check(DashboardPage.move(DashboardPage.naturalOrder(),0,-1)[0]==DashboardPage.OVERVIEW,"move at the end does nothing");
   int[] previous=new int[22];for(int i=0;i<22;i++)previous[i]=i;
   int[] upgraded=DashboardPage.validOrder(previous);
-  check(upgraded.length==23&&upgraded[12]==13&&upgraded[20]==21&&upgraded[21]==22&&upgraded[22]==DashboardPage.G70_APEX,"skip old VFD and append Apex, then the G70 APEX");
+  check(upgraded.length==24&&upgraded[12]==13&&upgraded[20]==21&&upgraded[21]==22&&upgraded[22]==DashboardPage.G70_APEX&&upgraded[23]==DashboardPage.CUSTOM,"skip old VFD and append Apex, then the G70 pages");
   check(DashboardPage.normalize(12)==DashboardPage.RETRO&&DashboardPage.resolve(12)==DashboardPage.RETRO,"restore standalone VFD as Retro");
   int retro=DashboardPage.RETRO;
   DashboardPage.configureSaved(previous,0,13);
@@ -53,7 +53,7 @@ public class DashboardPageTest {
   DashboardPage.configureSaved(DashboardPage.order(),DashboardPage.hidden(),DashboardPage.fav());
   check(!DashboardPage.isShown(retro)&&DashboardPage.fav()==7,"a saved new order remains unchanged");
   DashboardPage.configureSaved(previous,0,22);
-  check(DashboardPage.fav()==21&&!DashboardPage.starred(DashboardPage.APEX)&&!DashboardPage.starred(DashboardPage.G70_APEX),"both old favourites merge, new pages not implicitly starred");
+  check(DashboardPage.fav()==21&&!DashboardPage.starred(DashboardPage.APEX)&&!DashboardPage.starred(DashboardPage.G70_APEX)&&!DashboardPage.starred(DashboardPage.CUSTOM),"both old favourites merge, new pages not implicitly starred");
   DashboardPage.configureSaved(null,0,-1);
   check(DashboardPage.fav()==7&&DashboardPage.NAMES[retro].equals("레트로")&&DashboardPage.DESC[retro].contains("VFD"),"default list advertises the ninth style");
   int[] old=DashboardPage.validOrder(new int[]{5,4,3,2,1,0});

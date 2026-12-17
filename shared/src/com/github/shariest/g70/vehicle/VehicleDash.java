@@ -200,7 +200,7 @@ public final class VehicleDash extends View implements Runnable {
             for(int l=0;l<Tiles.KEYS.length;l++)for(int i=0;i<Tiles.picked[l].length;i++)Tiles.picked[l][i]=p.getInt(Tiles.key(l,i),-1);}
         catch(ClassCastException e){Theme.select("n");DashboardPage.configure(null,0,DashboardPage.FAV_DEFAULT);}
         Fonts.load(a);
-        TpmsCar.load(a);loadCarPaint(a);
+        TpmsCar.load(a);loadCarPaint(a);CustomStore.load(a);
         renderer.setRetroAssets(a.getAssets());
         gaugeEditor=new GaugeEditor(a,gaugeLayout,new Runnable(){public void run(){invalidate();}},cellPicker);
         graphEditor=new GraphEditor(a,graphLayout,new Runnable(){public void run(){invalidate();}},cellPicker);
@@ -527,6 +527,7 @@ public final class VehicleDash extends View implements Runnable {
         MediaState.Snapshot track=mediaState.snapshot(now);artwork.request(track);
         renderer.setPage(page);renderer.setRecords(STATS);renderer.setSettingsOpen(settings);
         renderer.setPerformancePage(performance);
+        renderer.setCustomLayout(CustomStore.current());   // Genesis G70 fork: the CUSTOM page's last upload
         renderer.setTabScroll(tabScroll);renderer.setClock12(clock12);renderer.setListOpen(listOpen);
         renderer.setTaxi(taxiPage?TAXI:null,taxiSpeed(now),java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY),taxiReceipt,taxiPressed);
         renderer.setArtwork(artwork.bitmap());

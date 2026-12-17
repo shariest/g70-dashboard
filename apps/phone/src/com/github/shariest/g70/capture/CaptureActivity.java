@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
+import android.bluetooth.BluetoothSocket;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -19,13 +20,21 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
-/** One screen: pick the paired car once, start/stop a capture, drop markers, share the files. */
+/** One screen: pick the paired car once, start/stop a capture, drop markers, share the files,
+ * and send a dashboard layout file to the car's CUSTOM tab. */
 public final class CaptureActivity extends Activity {
-    private static final int PERMISSIONS = 1;
+    private static final int PERMISSIONS = 1, PICK_LAYOUT = 2, MAX_LAYOUT_BYTES = 8192;
+    /** Must match BtExportService.LAYOUT in the car's dashboard app. */
+    private static final UUID LAYOUT = UUID.fromString("41ca2032-dd23-4766-b86e-0ce85482037c");
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = new Runnable() { public void run() { render(); handler.postDelayed(this, 500); } };
     private TextView status;
@@ -51,6 +60,7 @@ public final class CaptureActivity extends Activity {
         toggle = button(root, "캡처 시작", v -> toggle());
         mark = button(root, "지금 표시 (마커)", v -> startService(new Intent(this, CaptureService.class).setAction(CaptureService.ACTION_MARK)));
         share = button(root, "마지막 캡처 공유", v -> share());
+        button(root, "대시보드 보내기 (CUSTOM 탭)", v -> pickLayout());
         ScrollView scroll = new ScrollView(this);
         scroll.setFitsSystemWindows(true);
         scroll.addView(root);
@@ -144,6 +154,61 @@ public final class CaptureActivity extends Activity {
         } else {
             notice = "'근처 기기' 권한이 있어야 차와 연결할 수 있습니다.";
             render();
+        }
+    }
+
+    private void pickLayout() {
+        if (!permitted(this::pickLayout)) return;
+        if (prefs().getString("address", null) == null) { chooseDevice(); return; }
+        startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), PICK_LAYOUT);
+    }
+
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != PICK_LAYOUT || result != RESULT_OK || data == null || data.getData() == null) return;
+        final Uri file = data.getData();
+        final String address = prefs().getString("address", null);
+        notice = "대시보드를 보내는 중…";
+        render();
+        new Thread(() -> {
+            final String outcome = sendLayout(file, address);
+            runOnUiThread(() -> { notice = outcome; render(); });
+        }, "g70-layout-send").start();
+    }
+
+    /** Uploads one layout file; the car validates it and answers OK or ERR with the reason. */
+    private String sendLayout(Uri file, String address) {
+        BluetoothSocket socket = null;
+        try {
+            ByteArrayOutputStream body = new ByteArrayOutputStream();
+            try (InputStream in = getContentResolver().openInputStream(file)) {
+                if (in == null) throw new IOException("파일을 열 수 없습니다");
+                byte[] buffer = new byte[4096];
+                for (int n; (n = in.read(buffer)) >= 0; ) {
+                    body.write(buffer, 0, n);
+                    if (body.size() > MAX_LAYOUT_BYTES) return "보내지 않았습니다: 파일이 " + MAX_LAYOUT_BYTES + "바이트보다 큽니다. 대시보드 레이아웃 파일이 맞는지 확인하세요.";
+                }
+            }
+            if (body.size() == 0) return "보내지 않았습니다: 빈 파일입니다.";
+            BluetoothAdapter adapter = getSystemService(BluetoothManager.class).getAdapter();
+            if (adapter == null || !adapter.isEnabled()) return "보내지 않았습니다: 휴대폰 블루투스가 꺼져 있습니다.";
+            socket = adapter.getRemoteDevice(address).createRfcommSocketToServiceRecord(LAYOUT);
+            socket.connect();
+            OutputStream out = socket.getOutputStream();
+            out.write(("G70-DASHBOARD " + body.size() + "\n").getBytes("UTF-8"));
+            out.write(body.toByteArray());
+            out.flush();
+            StringBuilder reply = new StringBuilder();
+            InputStream in = socket.getInputStream();
+            for (int b; reply.length() < 200 && (b = in.read()) >= 0 && b != '\n'; ) reply.append((char) b);
+            String answer = reply.toString();
+            if (answer.equals("OK")) return "차의 CUSTOM 탭에 저장했습니다.";
+            if (answer.startsWith("ERR ")) return "차가 이 레이아웃을 받지 않았습니다: " + answer.substring(4);
+            return "차의 응답을 받지 못했습니다. CUSTOM 탭을 확인해 주세요.";
+        } catch (IOException | RuntimeException failed) {
+            return "전송 실패: " + (failed.getMessage() == null ? failed.getClass().getSimpleName() : failed.getMessage()) + "\n차 시동과 블루투스 연결을 확인해 주세요.";
+        } finally {
+            if (socket != null) try { socket.close(); } catch (IOException ignored) { }
         }
     }
 

@@ -52,6 +52,18 @@ public class FontPanePreview {
    for(String t:c.texts){check(!t.contains("NaN")&&!t.contains("null"),"bad text: "+t);if(language.equals("en")&&!SAMPLE.contains(t))check(!t.matches(".*[가-힣].*"),"English: "+t);}
    c.write(args[0]+"/fonts-"+language+"-"+state+".png");rendered++;
   }
+  // Genesis G70 fork: 설정 → 화면 holds the 24 screens and the favourites line in three columns of nine, above the hint.
+  UiText.configure("ko","ko");
+  SettingsPanel.State screens=new SettingsPanel.State();screens.cat=SettingsPanel.SCREENS;screens.page=DashboardPage.CUSTOM;
+  Canvas list=new Canvas(800,480);new SettingsPanel().draw(list,screens,1000);
+  int[] screenRows=DashboardPage.rows();
+  check(screenRows.length==25,"24 screens and the favourites line");
+  for(int i=0;i<screenRows.length;i++){
+   float x=180+(i/9)*204+60,y=60+(i%9)*44+20;
+   check(y+20<=456&&x<782,"row "+i+" on the pane, above the hint");
+   if(screenRows[i]!=DashboardPage.LINE)check(SettingsPanel.hit(SettingsPanel.SCREENS,x,y)==SettingsPanel.SCREEN_TOGGLE+i,"row "+i+" toggles its screen");
+  }
+  list.write(args[0]+"/screens-ko.png");
   // hit-testing matches the drawing
   check(SettingsPanel.hit(SettingsPanel.FONT,300,90)==SettingsPanel.FONT_PICK,"first row");
   check(SettingsPanel.hit(SettingsPanel.FONT,300,90+5*50)==SettingsPanel.FONT_PICK+5,"sixth row");

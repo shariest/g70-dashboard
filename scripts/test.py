@@ -51,6 +51,9 @@ def main():
     sources += [ROOT / "apps/dashboard/src/com/github/shariest/g70/dashboard/WebVault.java"]
     # Genesis G70 fork: the capture export hand-off and the phone app's capture log.
     sources += [ROOT / "apps/dashboard/src/com/github/shariest/g70/dashboard/ExportPipe.java", ROOT / "apps/phone/src/com/github/shariest/g70/capture/CaptureLog.java"]
+    # Genesis G70 fork: the CUSTOM layout format and its Bluetooth upload framing.
+    sources += [ROOT / "shared/src/com/github/shariest/g70/vehicle/Palette.java", ROOT / "shared/src/com/github/shariest/g70/vehicle/CustomLayout.java",
+                ROOT / "apps/dashboard/src/com/github/shariest/g70/dashboard/LayoutUpload.java"]
     sources += tests
     with tempfile.TemporaryDirectory(prefix="g70-public-tests-") as temporary:
         subprocess.run([str(javac), "-encoding", "UTF-8", "-nowarn", "-cp", libs, "-d", temporary,

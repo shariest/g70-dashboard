@@ -9,6 +9,8 @@ import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
 import android.os.IBinder;
 import android.util.Log;
+import com.github.shariest.g70.vehicle.CustomLayout;
+import com.github.shariest.g70.vehicle.CustomStore;
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,14 +21,17 @@ import java.util.UUID;
  * Protocol: a bonded phone opens a secure RFCOMM socket to {@link #SERVICE}; from then on the car
  * streams the raw hscan_mux bytes (the same byte stream the Probe writes to g70_hscan.bin) until
  * the phone closes the socket. Output only: bytes from the phone are read and discarded, so
- * nothing the phone sends can reach the vehicle. One client at a time. */
+ * nothing the phone sends can reach the vehicle. One client at a time.
+ * A second socket, {@link #LAYOUT}, accepts one thing only: a CUSTOM dashboard layout ({@link LayoutUpload}),
+ * which is validated and stored as display settings. It is never executed and never forwarded to the vehicle. */
 public final class BtExportService extends Service {
     static final UUID SERVICE = UUID.fromString("f696ba82-3da4-474b-ba58-ecaef925279b");
+    static final UUID LAYOUT = UUID.fromString("41ca2032-dd23-4766-b86e-0ce85482037c");
     private static final String TAG = "G70BtExport";
     private volatile boolean running;
-    private volatile BluetoothServerSocket listening;
+    private volatile BluetoothServerSocket listening, layoutListening;
     private volatile ExportPipe current;
-    private Thread server;
+    private Thread server, layoutServer;
 
     public IBinder onBind(Intent intent) { return null; }
 
@@ -36,6 +41,9 @@ public final class BtExportService extends Service {
             server = new Thread(new Runnable() { public void run() { serve(); } }, "g70-bt-export");
             server.setDaemon(true);
             server.start();
+            layoutServer = new Thread(new Runnable() { public void run() { receiveLayouts(); } }, "g70-bt-layout");
+            layoutServer.setDaemon(true);
+            layoutServer.start();
         }
         return START_STICKY;
     }
@@ -43,9 +51,11 @@ public final class BtExportService extends Service {
     public void onDestroy() {
         running = false;
         close(listening);
+        close(layoutListening);
         ExportPipe pipe = current;
         if (pipe != null) pipe.close();
         if (server != null) server.interrupt();
+        if (layoutServer != null) layoutServer.interrupt();
         super.onDestroy();
     }
 
@@ -70,6 +80,48 @@ public final class BtExportService extends Service {
                 listening = null;
             }
             if (!pause(5000)) return;
+        }
+    }
+
+    private void receiveLayouts() {
+        while (running) {
+            BluetoothServerSocket socket = null;
+            try {
+                BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+                if (adapter == null || !adapter.isEnabled()) throw new IOException("bluetooth off");
+                socket = adapter.listenUsingRfcommWithServiceRecord("G70 dashboard upload", LAYOUT);
+                layoutListening = socket;
+                Log.i(TAG, "listening for layouts " + LAYOUT);
+                while (running) receiveLayout(socket.accept());
+            } catch (IOException failed) {
+                if (running) Log.w(TAG, "layout server: " + failed.getMessage());
+            } finally {
+                close(socket);
+                layoutListening = null;
+            }
+            if (!pause(5000)) return;
+        }
+    }
+
+    private void receiveLayout(final BluetoothSocket client) {
+        // A silent client must not hold the only upload slot: hang up after 15 s whatever happens.
+        Thread watchdog = new Thread(new Runnable() { public void run() { if (pause(15000)) close(client); } }, "g70-bt-layout-timeout");
+        watchdog.setDaemon(true);
+        watchdog.start();
+        try {
+            InputStream in = client.getInputStream();
+            String text = LayoutUpload.read(in, CustomLayout.MAX_BYTES), reply;
+            try { CustomStore.install(this, text); reply = "OK"; }
+            catch (IllegalArgumentException invalid) { reply = "ERR " + invalid.getMessage(); }
+            client.getOutputStream().write((reply + "\n").getBytes("UTF-8"));
+            client.getOutputStream().flush();
+            Log.i(TAG, "layout upload: " + reply);
+            while (in.read() >= 0) { } // Let the phone read the answer and hang up first.
+        } catch (IOException failed) {
+            Log.w(TAG, "layout upload: " + failed.getMessage());
+        } finally {
+            close(client);
+            watchdog.interrupt();
         }
     }
 

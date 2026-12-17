@@ -53,9 +53,9 @@ public final class SettingsPanel {
      *  closes 설정). The buttons share the column, between 40 and 52 px each; past what fits at 40 the column scrolls. */
     static final float CAT_L=18,CAT_R=166,CAT_T=60,CAT_B=468,CAT_GAP=4,CAT_MIN_H=40,CAT_MAX_H=52;
     static final float CAT_STEP=(float)Math.floor(Math.max(CAT_MIN_H+CAT_GAP,Math.min(CAT_MAX_H+CAT_GAP,(CAT_B-CAT_T+CAT_GAP)/CATS))),CAT_H=CAT_STEP-CAT_GAP;
-    static final float ROW_T=60,ROW_H=42,ROW_STEP=46,ARROW_W=34,COL_W=(PANE_R-PANE_L-2*10)/3;
+    static final float ROW_T=60,ROW_H=40,ROW_STEP=44,ARROW_W=34,COL_W=(PANE_R-PANE_L-2*10)/3;
     /** The screen list in three columns of eight (22 screens and the favourites line). */
-    static final int ROWS=8;
+    static final int ROWS=9;   // Genesis G70 fork: 3 x 9 rows hold the 24 screens and the favourites line
     static float rowL(int i){return PANE_L+(i/ROWS)*(COL_W+10);}
     static float upL(int i){return rowL(i)+COL_W-2*ARROW_W-6;}
     static float downL(int i){return rowL(i)+COL_W-ARROW_W;}

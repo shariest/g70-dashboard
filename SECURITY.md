@@ -76,7 +76,7 @@ Please use **Security → Report a vulnerability** instead of a public issue.
 
 ## Genesis G70 fork
 
-This fork adds one service to the dashboard, `BtExportService`. It listens on a secure Bluetooth RFCOMM socket, so only a phone already paired with the head unit can connect, and it streams the raw `hscan_mux` bytes to that phone for offline analysis. It only sends: bytes from the phone are read and discarded and never reach the vehicle. It uses the Bluetooth permission the dashboard already declares and opens no network connection. The service starts with the dashboard and at boot. It has not been exercised between a car and a phone yet. [G70 notes](docs/G70.md)
+This fork adds one service to the dashboard, `BtExportService`, with two secure Bluetooth RFCOMM sockets, so only a phone already paired with the head unit can connect. The capture socket streams the raw `hscan_mux` bytes to that phone for offline analysis and only sends: bytes from the phone are read and discarded and never reach the vehicle. The upload socket accepts one length-prefixed text file of at most 8 KB, a CUSTOM page layout; the dashboard validates every line (`CustomLayout`), stores it as a display setting and answers OK or the error. A layout is never executed and nothing from it is sent to the vehicle; a silent connection is dropped after 15 seconds. It uses the Bluetooth permission the dashboard already declares and opens no network connection. The service starts with the dashboard and at boot. It has not been exercised between a car and a phone yet. [G70 notes](docs/G70.md)
 
 | G70 app | Permissions | Used for |
 | --- | --- | --- |

@@ -558,6 +558,18 @@ public class PerformancePreview {
   g70Live.write(args[0]+"/g70-apex.png");
   Canvas g70Empty=new Canvas(800,480);g70Apex.draw(g70Empty,800,480,false,new Telemetry(),80000,5000);
   check(g70Empty.texts.contains("NO DATA")&&g70Empty.texts.contains("—")&&!g70Empty.texts.contains("LIVE"),"G70 APEX without data shows dashes");
+  // CUSTOM: the page before any upload, then docs/design/custom-sample.txt drawn from the same G70 frames.
+  PitRenderer custom=new PitRenderer();custom.setPage(DashboardPage.CUSTOM);DashboardPage.setCurrent(DashboardPage.CUSTOM);
+  custom.setTabScroll(DashboardPage.reveal(DashboardPage.CUSTOM,0));
+  Canvas customEmpty=new Canvas(800,480);custom.draw(customEmpty,800,480,false,g70Data,1000,5000);
+  check(customEmpty.texts.contains("CUSTOM")&&customEmpty.texts.contains("Send a dashboard from the phone app to store it here"),"CUSTOM before any upload "+customEmpty.texts);
+  String sample=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(System.getProperty("g70.root"),"docs/design/custom-sample.txt")),"UTF-8");
+  custom.setCustomLayout(CustomLayout.parse(sample));
+  Canvas customLive=new Canvas(800,480);custom.draw(customLive,800,480,false,g70Data,1000,5000);
+  check(customLive.texts.contains("SPEED")&&customLive.texts.contains("75")&&customLive.texts.contains("3")&&customLive.texts.contains("3000")
+      &&customLive.texts.contains("0.59 bar")&&customLive.texts.contains("90.0 °C")&&customLive.texts.contains("14.1 V")&&customLive.texts.contains("20 %"),
+      "CUSTOM sample layout on G70 frames "+customLive.texts);
+  customLive.write(args[0]+"/g70-custom.png");
   VehicleProfile.active=ownCar;DashboardPage.setCurrent(DashboardPage.OVERVIEW);
   System.out.println("PASS "+rendered+" performance renders, 4 existing page renders, 9 retro styles, 3 Apex panels and 3 tyre views");
  }
@@ -1240,11 +1252,11 @@ public class BitmapFactory {
         p = root / 'PerformancePreview.java'
         p.write_text(HARNESS)
         sources.append(p)
-        sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','G70ApexRenderer','Palette','DialArt','TpmsCar','G70Silhouette','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
+        sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','G70ApexRenderer','Palette','CustomLayout','CustomRenderer','DialArt','TpmsCar','G70Silhouette','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
         sources.append(ROOT / 'shared/src/com/github/shariest/g70/i18n/UiText.java')
         result = subprocess.run([javac,'-encoding','UTF-8','-d',str(root),*map(str,sources)],capture_output=True,text=True)
         if result.returncode: raise AssertionError(result.stderr)
-        result = subprocess.run([java,'-Djava.awt.headless=true','-Dg70.assets='+str(ROOT/'apps/dashboard/assets'),'-cp',str(root),'PerformancePreview',str(folder.resolve())],capture_output=True,text=True,timeout=40)
+        result = subprocess.run([java,'-Djava.awt.headless=true','-Dg70.root='+str(ROOT),'-Dg70.assets='+str(ROOT/'apps/dashboard/assets'),'-cp',str(root),'PerformancePreview',str(folder.resolve())],capture_output=True,text=True,timeout=40)
         if result.returncode: raise AssertionError(result.stdout + result.stderr)
         return result.stdout.strip()
 

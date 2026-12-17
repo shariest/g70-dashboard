@@ -962,5 +962,8 @@
   "다운": "Downshift",
   "L · 스로틀": "L · throttle",
   "G70 에이펙스": "G70 APEX",
-  "브레이크·액셀 막대·기어": "Brake and accelerator bars, gear"
+  "브레이크·액셀 막대·기어": "Brake and accelerator bars, gear",
+  "커스텀": "CUSTOM",
+  "폰에서 보낸 대시보드": "Dashboard sent from the phone",
+  "폰 앱에서 대시보드를 보내면 여기에 저장됩니다": "Send a dashboard from the phone app to store it here"
 }

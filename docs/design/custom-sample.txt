@@ -1,0 +1,41 @@
+g70-dashboard 1
+# Sample CUSTOM dashboard. Send it from the G70 Capture phone app ("대시보드 보내기").
+# Canvas is 800x480; the tab bar covers y below 52. Format and the G70's signal numbers: shared/.../vehicle/CustomLayout.java
+
+# Left: speed and gear
+panel x=14 y=62 w=250 h=250 r=12
+text x=30 y=90 size=13 color=dim text=SPEED
+value x=139 y=200 size=110 signal=7 align=center bold=1 color=fg
+text x=139 y=236 size=14 color=dim align=center text=KM/H
+text x=30 y=292 size=13 color=dim text=GEAR
+value x=234 y=298 size=44 signal=8 align=right bold=1 color=accent
+
+# Centre: segmented tach with RPM
+arc cx=400 cy=200 r=120 width=20 signal=0 min=0 max=6500 start=140 sweep=260 segments=48
+value x=400 y=212 size=46 signal=0 align=center bold=1
+text x=400 y=238 size=12 color=dim align=center text=RPM
+
+# Right: boost, coolant, battery
+panel x=536 y=62 w=250 h=250 r=12
+text x=552 y=90 size=13 color=dim text=BOOST
+value x=770 y=150 size=46 signal=17 dp=2 unit=1 align=right bold=1
+bar x=552 y=166 w=218 h=6 signal=17 min=0 max=1.5
+text x=552 y=214 size=13 color=dim text=COOLANT
+value x=770 y=218 size=30 signal=2 unit=1 align=right bold=1
+text x=552 y=268 size=13 color=dim text=BATTERY
+value x=770 y=272 size=30 signal=26 dp=1 unit=1 align=right bold=1
+
+# Bottom: pedals, steering and G
+panel x=14 y=328 w=772 h=138 r=12
+text x=30 y=356 size=13 color=dim text=ACCEL
+value x=270 y=358 size=22 signal=9 dp=0 unit=1 align=right bold=1 color=fg
+bar x=30 y=372 w=240 h=14 signal=9 min=0 max=100
+text x=30 y=420 size=13 color=dim text=BRAKE
+value x=270 y=422 size=22 signal=10 dp=0 unit=1 align=right bold=1 color=fg
+bar x=30 y=436 w=240 h=14 signal=10 min=0 max=120
+text x=320 y=356 size=13 color=dim text=STEERING
+value x=500 y=400 size=40 signal=13 dp=0 sign=1 unit=1 align=right bold=1 color=accent2
+bar x=320 y=436 w=180 h=14 signal=13 min=-450 max=450 color=accent2
+text x=560 y=356 size=13 color=dim text=G LONG / LAT
+value x=660 y=400 size=34 signal=12 sign=1 align=right bold=1
+value x=770 y=400 size=34 signal=11 sign=1 align=right bold=1 color=accent2

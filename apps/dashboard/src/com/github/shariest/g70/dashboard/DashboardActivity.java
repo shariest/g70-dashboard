@@ -21,6 +21,7 @@ public final class DashboardActivity extends Activity {
     static volatile boolean resumed;
     protected void onCreate(Bundle saved){
         super.onCreate(saved);
+        startService(new android.content.Intent(this,BtExportService.class));   // Genesis G70 fork: capture export; also covers resume-from-suspend starts
         LanguageSettings.init(this);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);

@@ -79,3 +79,12 @@ CI checks the permission list, placement of network code and prohibited network 
 
 ## Reporting a vulnerability
 Please use **Security → Report a vulnerability** instead of a public issue.
+
+## Genesis G70 fork
+
+This fork adds one service to the dashboard, `BtExportService`. It listens on a secure Bluetooth RFCOMM socket, so only a phone already paired with the head unit can connect, and it streams the raw `hscan_mux` bytes to that phone for offline analysis. It only sends: bytes from the phone are read and discarded and never reach the vehicle. It uses the Bluetooth permission the dashboard already declares and opens no network connection. The service starts with the dashboard and at boot. It has not been exercised between a car and a phone yet. [G70 notes](docs/G70.md)
+
+| G70 app | Permissions | Used for |
+| --- | --- | --- |
+| G70 Probe (head unit) | `WRITE_EXTERNAL_STORAGE` | Saving the 256 KB capture to `/sdcard` |
+| G70 Capture (phone) | `BLUETOOTH` (Android 11 and older), `BLUETOOTH_CONNECT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `POST_NOTIFICATIONS`, `WAKE_LOCK` | Connecting to the paired car and recording with the screen off. No Internet permission |

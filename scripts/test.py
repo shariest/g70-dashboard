@@ -49,6 +49,8 @@ def main():
     sources += [ROOT / "apps/dashboard/src/com/github/shariest/g70/dashboard/NaviRecord.java"]
     libs = os.pathsep.join(str(ROOT / "third_party/dexlib2" / n) for n in ("dexlib2-2.5.2.jar", "guava-27.1-android.jar", "failureaccess-1.0.1.jar"))
     sources += [ROOT / "apps/dashboard/src/com/github/shariest/g70/dashboard/WebVault.java"]
+    # Genesis G70 fork: the capture export hand-off and the phone app's capture log.
+    sources += [ROOT / "apps/dashboard/src/com/github/shariest/g70/dashboard/ExportPipe.java", ROOT / "apps/phone/src/com/github/shariest/g70/capture/CaptureLog.java"]
     sources += tests
     with tempfile.TemporaryDirectory(prefix="g70-public-tests-") as temporary:
         subprocess.run([str(javac), "-encoding", "UTF-8", "-nowarn", "-cp", libs, "-d", temporary,

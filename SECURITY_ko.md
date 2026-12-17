@@ -79,3 +79,12 @@ CI는 권한 목록과 웹 서버 코드의 위치, 금지된 네트워크·코�
 
 ## 취약점 신고
 공개 이슈 대신 **Security → Report a vulnerability**로 알려 주세요.
+
+## 제네시스 G70 포크
+
+이 포크는 계기판에 서비스 하나(`BtExportService`)를 추가했습니다. 보안 Bluetooth RFCOMM 소켓에서 대기하므로 헤드유닛과 이미 페어링된 휴대폰만 연결할 수 있고, 오프라인 분석용으로 `hscan_mux` 원시 바이트를 그 휴대폰에 보냅니다. 보내기만 합니다. 휴대폰이 보낸 바이트는 읽고 버리며 차량에 전달하지 않습니다. 계기판이 이미 선언한 Bluetooth 권한만 쓰고 네트워크 연결은 열지 않습니다. 서비스는 계기판 실행 시와 부팅 시 시작합니다. 차와 휴대폰 사이에서 실제로 동작시켜 본 적은 아직 없습니다. [G70 안내](docs/G70_ko.md)
+
+| G70 앱 | 권한 | 용도 |
+| --- | --- | --- |
+| G70 Probe (헤드유닛) | `WRITE_EXTERNAL_STORAGE` | 256 KB 캡처를 `/sdcard`에 저장 |
+| G70 캡처 (휴대폰) | `BLUETOOTH`(안드로이드 11 이하), `BLUETOOTH_CONNECT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `POST_NOTIFICATIONS`, `WAKE_LOCK` | 페어링된 차에 연결하고 화면이 꺼져도 기록. 인터넷 권한 없음 |

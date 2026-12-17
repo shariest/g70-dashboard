@@ -17,6 +17,11 @@ PERMISSIONS = {
         "WRITE_EXTERNAL_STORAGE", "REBOOT", "RECEIVE_BOOT_COMPLETED", "SYSTEM_ALERT_WINDOW", "FOREGROUND_SERVICE",
         "INSTALL_PACKAGES"},
     "installer/android/AndroidManifest.xml": {"INTERNET", "REQUEST_INSTALL_PACKAGES"},
+    # Genesis G70 fork: the signal probe (head unit) and the capture receiver (phone).
+    "apps/g70probe/AndroidManifest.xml": {"WRITE_EXTERNAL_STORAGE"},
+    "apps/phone/AndroidManifest.xml": {
+        "BLUETOOTH", "BLUETOOTH_CONNECT", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_CONNECTED_DEVICE", "POST_NOTIFICATIONS",
+        "WAKE_LOCK"},
 }
 CAR_SOURCES = ("apps", "shared")
 # Network clients, downloads, dynamic code and native code. LocalSocket (the head unit's own hscand socket) and

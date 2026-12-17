@@ -15,3 +15,6 @@ logs/
 *.odex
 .menu-venv/
 !updates/update-public.pem
+
+# Genesis G70 fork: raw probe captures stay local.
+/apps/g70probe/capture-*/

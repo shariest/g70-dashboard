@@ -31,6 +31,7 @@
         </receiver>
         <service android:name="com.github.shariest.g70.dashboard.WebSession" android:exported="false" />
         <service android:name="com.github.shariest.g70.dashboard.FloatService" android:exported="false" />
+        <service android:name="com.github.shariest.g70.dashboard.BtExportService" android:exported="false" />
         <!-- 설정 → 내비 → 내비 패치: rewrites the head unit's own navigation in its own process (framework odex files read whole) -->
         <service android:name="com.github.shariest.g70.navipatch.NaviPatchService" android:exported="false" android:process=":navipatch" />
         <receiver android:name="com.github.shariest.g70.dashboard.BootReceiver" android:exported="true">

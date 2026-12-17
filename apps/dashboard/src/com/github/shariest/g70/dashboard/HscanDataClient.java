@@ -16,9 +16,13 @@ final class HscanDataClient {
     private Session session;
     HscanDataClient(Gate gate) { this.gate = gate; }
 
+    /** Genesis G70: only the one build whose function codes were captured; another build could renumber them. */
+    private static final boolean G70 = "ik19_kr".equals(android.os.Build.PRODUCT)
+        && "eng.vmadmin.20260114.093105".equals(android.os.Build.VERSION.INCREMENTAL);
+
     synchronized void start() {
         // Any jsn_kr build: the decoder takes only exact captured-250902 frames, so other framing is simply ignored.
-        if (session != null || !"jsn_kr".equals(android.os.Build.PRODUCT)) return;
+        if (session != null || !("jsn_kr".equals(android.os.Build.PRODUCT) || G70)) return;
         session = new Session();
         session.decoder.start();
         session.reader.start();
@@ -108,10 +112,12 @@ final class HscanDataClient {
             HscanFrameDecoder parser = new HscanFrameDecoder(new HscanFrameDecoder.Sink() {
                 public void record(int function, byte[] data, long receivedAt) {
                     synchronized (delivery) {
-                        if (active && gate.accepts()) VehicleDash.hscanJsn(0xc7, function, data, receivedAt);
+                        if (!active || !gate.accepts()) return;
+                        if (G70) VehicleDash.hscanG70(function, data, receivedAt);
+                        else VehicleDash.hscanJsn(0xc7, function, data, receivedAt);
                     }
                 }
-            });
+            }, G70);
             long previous = -1;
             try {
                 while (active) {

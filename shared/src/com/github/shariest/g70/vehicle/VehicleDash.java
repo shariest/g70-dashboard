@@ -470,6 +470,8 @@ public final class VehicleDash extends View implements Runnable {
     }
     /** My Car: longitudinal and lateral g, km/h and steering angle. Missing values are NaN. */
     public static void carReadings(float[] out,long now){ DATA.carReadings(out,now); }
+    /** Genesis G70: the doors, boot, bonnet and windows the car reports open (Telemetry.BODY_* bits; 0 until a bit is mapped). */
+    public static int carBody(long now){ return DATA.carBody(now); }
     public static void wheels(byte[] data) { DATA.wheels(data,SystemClock.elapsedRealtime()); }
     public static void rearView(int data) { DATA.rearView(data); }
     public static void units(byte[] data) { DATA.units(data,SystemClock.elapsedRealtime()); }
@@ -484,6 +486,7 @@ public final class VehicleDash extends View implements Runnable {
     private static volatile int lastOemMode=-1;
     public static void hscanJsn(int cid,int funcLow,byte[] data){DATA.hscanJsn(cid,funcLow,data,SystemClock.elapsedRealtime());}
     public static void hscanJsn(int cid,int funcLow,byte[] data,long receivedAt){DATA.hscanJsn(cid,funcLow,data,receivedAt);}
+    public static void hscanG70(int funcLow,byte[] data,long receivedAt){DATA.hscanG70(funcLow,data,receivedAt);}
     protected void onAttachedToWindow() { super.onAttachedToWindow(); Gps.start(activity.getApplicationContext()); artwork.open();mediaReceiver.start(activity.getApplicationContext()); post(this); }
     protected void onDetachedFromWindow() { Gps.stop();removeCallbacks(this);removeCallbacks(editHold);removeCallbacks(stripHold);touching=false;cellPicker.dismiss();if(floatArt==null)mediaReceiver.stop();artwork.close();super.onDetachedFromWindow(); }
     public void run() {

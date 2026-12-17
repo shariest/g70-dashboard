@@ -19,7 +19,13 @@ public final class Telemetry {
     /** Stable ID range used for saved telemetry selections. ELSD is reserved. */
     public static final int CORE=30;
     /** No reception path in this build. */
-    public static boolean noSource(int s){return s!=DRIVE_MODE&&(s<0||s>=CORE||s==ELSD);}   // the drive mode comes from the N-mode service (DriveModes)
+    public static boolean noSource(int s){
+        if(VehicleProfile.active==VehicleProfile.G70)return s<0||s>=G70_SOURCES.length||!G70_SOURCES[s];
+        return s!=DRIVE_MODE&&(s<0||s>=CORE||s==ELSD);   // the drive mode comes from the N-mode service (DriveModes)
+    }
+    /** What the G70 mapping fills (hscanG70), plus the speed callback. Everything else reads as a dash on that car. */
+    private static final boolean[] G70_SOURCES=new boolean[GEAR_SELECTOR+1];
+    static{for(int s:new int[]{0,2,7,8,9,10,11,12,STEERING,BOOST,BAT_VOLTAGE,STEERING_SPEED,GEAR_SELECTOR})G70_SOURCES[s]=true;}
     public static final float CLUTCH_WARM=150,CLUTCH_HOT=180;
     public static int clutchLevel(float t){return Float.isNaN(t)?0:t>=CLUTCH_HOT?2:t>=CLUTCH_WARM?1:0;}
     /** GPS speed calibration factor of the i30 PD build; always 1 here. */
@@ -78,7 +84,7 @@ public final class Telemetry {
         if(signal<0||signal>=LABELS.length||window<=0||window>HISTORY_MS)throw new IllegalArgumentException("history range");
         return history[signal]==null?new Series(0):history[signal].snapshot(now,window);
     }
-    private int speedUnit=-1, rearView, rawSpeed;
+    private int speedUnit=-1, rearView, rawSpeed, g70Lever=-1;
     private final long[] counts=new long[LABELS.length];
     private final float[] values = new float[LABELS.length];
     private final long[] times = new long[LABELS.length];
@@ -109,7 +115,7 @@ public final class Telemetry {
         history[i].add(v,ok,now);
     }
     public synchronized void clear() {
-        speedUnit=-1; rearView=0; rawSpeed=0;
+        speedUnit=-1; rearView=0; rawSpeed=0; g70Lever=-1; body=0;
         epoch++;ptValid=false;gfValid=false;stdSeen=false;lastComputedPt=-1;lastComputedGf=-1;
         calculation.remove();
         observedPreviousRpm=-1;observedTorqueValid=false;
@@ -134,7 +140,7 @@ public final class Telemetry {
         for(int i=0;i<result.length;i++)result[i]=sample(i,now);
         return result;
     }
-    public static String gearLabel(int raw) { return raw>=1&&raw<=6?String.valueOf(raw):"—"; }
+    public static String gearLabel(int raw) { return raw>=1&&raw<=8?String.valueOf(raw):"—"; }   // 7 and 8: the G70 automatic
     /** GEAR_SELECTOR value: 0=P 1=R 2=N 3=D 4=M. Never received on the Veloster N JSN path. */
     public static String selectorLabel(int code) { return code==0?"P":code==1?"R":code==2?"N":code==3?"D":code==4?"M":"—"; }
     /** Gear box text: the EMS gear number (6MT), else a dash. */
@@ -191,8 +197,8 @@ public final class Telemetry {
     public static int selector(float sel,float gear,VehicleProfile prof){return prof.trans==VehicleProfile.Trans.MT||Float.isNaN(sel)?-1:(int)sel;}
     /** Factor that pulls a G point back onto a circle of radius edge g. */
     public static float pinG(float lat,float lon,float edge){float g=(float)Math.hypot(lat,lon);return g>edge?edge/g:1;}
-    /** The Veloster N JSN this build targets: petrol, six-speed manual (the owner's car). */
-    public VehicleProfile profile(){return VehicleProfile.VELOSTER_N;}
+    /** The Veloster N JSN (petrol, six-speed manual) unless the head unit is a Genesis G70. */
+    public VehicleProfile profile(){return VehicleProfile.active;}
     public synchronized void speed(int raw,long now) {
         rawSpeed=raw;
         put(7,speedUnit==1?raw*1.609344f:raw,speedUnit>=0 && raw>=0 && raw<511,now);
@@ -245,6 +251,85 @@ public final class Telemetry {
         if(b.length==40){
             int angle=((b[20]&255)<<8)|(b[21]&255);
             put(STEERING,(short)angle*0.1f,true,now);
+        }
+    }
+    /** Genesis G70 body parts, in the order of the guided capture (apps/g70probe/run_probe.sh body). */
+    public static final int BODY_DOOR_FL=0,BODY_DOOR_FR=1,BODY_DOOR_RL=2,BODY_DOOR_RR=3,BODY_TRUNK=4,BODY_BONNET=5,
+        BODY_WINDOW_FL=6,BODY_WINDOW_FR=7,BODY_WINDOW_RL=8,BODY_WINDOW_RR=9,BODY_PARTS=10;
+    /** Where each part's state sits in the G70 feed: {part, function, byte, mask, value}; the part is open while
+     *  (byte & mask) == value. Empty: no bit is confirmed on the car yet (docs/G70.md, "Find the door, boot and window
+     *  signals"). Add a row only after two captures agree; a part with no row never reads open. Tests may assign it. */
+    public static volatile int[][] G70_BODY={};
+    /** The decoder asks this for every function it would otherwise drop. */
+    public static boolean g70Body(int function){for(int[] r:G70_BODY)if(r[1]==function)return true;return false;}
+    private int body;
+    private final long[] bodyAt=new long[BODY_PARTS];
+    /** Bit per BODY_* part the car reported open within the last 1.5 s; a silent feed reads as shut. */
+    public synchronized int carBody(long now){
+        int open=0;
+        for(int p=0;p<BODY_PARTS;p++)if((body>>p&1)!=0&&now-bodyAt[p]<1500)open|=1<<p;
+        return open;
+    }
+    /** Genesis G70 hscan_mux (ik19_kr, eng.vmadmin.20260114.093105), mapped from parked captures on 2026-12-16.
+     * docs/G70.md lists the evidence for each field. Function codes differ from the JSN path below.
+     * 0x0b = EMS11: bytes 2..3 LE x0.25 engine rpm. 0x0c = EMS12: byte 6 accelerator pedal, byte 1 coolant.
+     * 0x15 = ESP12: lateral and longitudinal acceleration, brake pressure. 0x18 (5 bytes) = SAS11: steering.
+     * 0x1c byte 1 low nibble = lever (P0 R7 N6 D5 manual 12); 0x1e byte 2 high nibble = current gear.
+     * 0x0d byte 3 x0.1 = battery voltage. 0x13 byte 4 = intake manifold pressure in kPa.
+     * 0x1d bytes 5..6 are turbine speed (0 in gear on the brake), not engine rpm, and are not read. */
+    public synchronized void hscanG70(int funcLow,byte[] b,long now){
+        if(b==null)return;
+        for(int[] r:G70_BODY)if(r[1]==funcLow&&r[2]<b.length){
+            if((b[r[2]]&r[3])==r[4])body|=1<<r[0];else body&=~(1<<r[0]);
+            bodyAt[r[0]]=now;
+        }
+        if(funcLow==0x18&&b.length==5){
+            int angle=(short)((b[0]&255)|((b[1]&255)<<8)),rate=b[2]&255;
+            put(STEERING,angle*0.1f,angle!=32767,now);
+            put(STEERING_SPEED,rate*4,rate<255,now);
+            return;
+        }
+        if(b.length!=8)return;
+        if(funcLow==0x0d){int raw=b[3]&255;put(BAT_VOLTAGE,raw*0.1f,raw!=255,now);return;}
+        if(funcLow==0x13){
+            // shortcut: no barometric pressure is received, so boost is manifold pressure above one standard atmosphere,
+            // zero below the same 5.5 kPa floor as the OEM calculation. Use the real ambient pressure if a source is found.
+            int raw=b[4]&255;float above=raw-101.325f;
+            put(BOOST,above<5.5f?0:above/100,raw!=255,now);
+            return;
+        }
+        if(funcLow==0x0c){
+            int pedal=b[6]&255,coolant=b[1]&255;
+            put(9,pedal*0.3906f,pedal!=255,now);
+            put(2,coolant*0.75f-48,coolant!=255,now);
+            return;
+        }
+        if(funcLow==0x1c){
+            g70Lever=b[1]&15;
+            int code=g70Lever==0?0:g70Lever==7?1:g70Lever==6?2:g70Lever==5?3:g70Lever==12?4:-1;
+            put(GEAR_SELECTOR,code,code>=0,now);
+            if(code<3)put(8,0,false,now);   // P, R, N or unknown: no forward gear to show.
+            return;
+        }
+        if(funcLow==0x1e){
+            int gear=(b[2]>>4)&15;
+            if(g70Lever==5||g70Lever==12)put(8,gear,gear>=1&&gear<=8,now);
+            return;
+        }
+        if(funcLow==0x15){
+            int lat=(b[0]&255)|((b[1]&7)<<8),lon=((b[1]>>5)&7)|((b[2]&255)<<3),pressure=((b[3]>>2)&63)|((b[4]&63)<<6);
+            put(11,(lat*0.01f-10.23f)/9.80665f,(b[1]&0x18)==0&&lat!=2047,now);
+            put(12,(lon*0.01f-10.23f)/9.80665f,(b[3]&3)==0&&lon!=2047,now);
+            put(10,pressure*0.1f,(b[4]&0xc0)==0&&pressure!=4095,now);
+            return;
+        }
+        if(funcLow!=0x0b)return;
+        int raw=(b[2]&255)|((b[3]&255)<<8);
+        put(0,raw*0.25f,raw!=65535,now);
+        if(speedUnit<0){
+            // shortcut: the G70 never sends the N-mode units frame; assume the Korean-market km/h cluster. Read the unit if a G70 source is found.
+            speedUnit=0;
+            if(seen[7]){values[7]=rawSpeed;valid[7]=rawSpeed>=0&&rawSpeed<511;changed[7]=false;}
         }
     }
     /** Only new IL frames from the verified JSN HSCAN bridge. No cached getter polling. */

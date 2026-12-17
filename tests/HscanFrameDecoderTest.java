@@ -66,6 +66,28 @@ public final class HscanFrameDecoderTest {
             decoder.accept(value, 0, 264, 2);
             check(count[0] == ++before, "allowlisted function " + function);
         }
+        // Genesis G70 function codes are a separate allowlist.
+        decoder.accept(frame(0x0b, new byte[8]), 0, 264, 2);
+        check(count[0] == before, "G70 function ignored by the Veloster N decoder");
+        final int[] g70Count = {0};
+        HscanFrameDecoder g70 = new HscanFrameDecoder(new HscanFrameDecoder.Sink() {
+            public void record(int function, byte[] data, long at) { g70Count[0]++; }
+        }, true);
+        g70.accept(frame(7, new byte[8]), 0, 264, 2);
+        g70.accept(frame(0x1d, new byte[8]), 0, 264, 2);
+        g70.accept(frame(0x0b, new byte[5]), 0, 264, 2);
+        g70.accept(frame(0x18, new byte[8]), 0, 264, 2);
+        check(g70Count[0] == 0, "Veloster N codes, turbine speed and wrong sizes ignored by the G70 decoder");
+        for (int function : new int[] {0x0b, 0x0c, 0x0d, 0x13, 0x15, 0x18, 0x1c, 0x1e})
+            g70.accept(frame(function, new byte[function == 0x18 ? 5 : 8]), 0, 264, 2);
+        check(g70Count[0] == 8, "G70 allowlist");
+        com.github.shariest.g70.vehicle.Telemetry.G70_BODY = new int[][] {{0, 0x40, 2, 4, 4}};
+        g70.accept(frame(0x40, new byte[3]), 0, 264, 2);
+        decoder.accept(frame(0x40, new byte[3]), 0, 264, 2);
+        check(g70Count[0] == 9 && count[0] == before, "a mapped G70 body function passes at its own size, on the G70 only");
+        com.github.shariest.g70.vehicle.Telemetry.G70_BODY = new int[][] {};
+        g70.accept(frame(0x40, new byte[3]), 0, 264, 2);
+        check(g70Count[0] == 9, "and is dropped again without its row");
         System.out.println("PASS " + checks + " synthetic HSCAN decoder checks");
     }
 }

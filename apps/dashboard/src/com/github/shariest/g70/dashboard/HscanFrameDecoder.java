@@ -6,8 +6,11 @@ final class HscanFrameDecoder {
     private static final int[] HEADER = {255, 11, 142, 1, 139, 199, 1, 0};
     private final byte[] frame = new byte[264];
     private final Sink sink;
+    private final boolean g70;
     private int used;
-    HscanFrameDecoder(Sink sink) { this.sink = sink; }
+    HscanFrameDecoder(Sink sink) { this(sink, false); }
+    /** g70: the Genesis G70 function codes (Telemetry.hscanG70) instead of the Veloster N ones. */
+    HscanFrameDecoder(Sink sink, boolean g70) { this.sink = sink; this.g70 = g70; }
     void reset() { used = 0; }
 
     void accept(byte[] data, int offset, int length, long receivedAt) {
@@ -51,7 +54,10 @@ final class HscanFrameDecoder {
         offset = 11;
         for (int i = 0; i < count; i++) {
             int function = frame[offset++] & 255, size = frame[offset++] & 255;
-            if (((function == 7 || function == 0x23 || function == 0x5a || function == 0x6e) && size == 8)
+            if (g70 ? ((function == 0x0b || function == 0x0c || function == 0x0d || function == 0x13 || function == 0x15
+                    || function == 0x1c || function == 0x1e) && size == 8) || (function == 0x18 && size == 5)
+                    || com.github.shariest.g70.vehicle.Telemetry.g70Body(function)
+                : ((function == 7 || function == 0x23 || function == 0x5a || function == 0x6e) && size == 8)
                 || (function == 0x53 && size == 5)) {
                 byte[] value = new byte[size]; System.arraycopy(frame, offset, value, 0, size);
                 sink.record(function, value, receivedAt);

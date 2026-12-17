@@ -4,7 +4,7 @@
 
 A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for the factory head unit of the Korean-market 2019 Genesis G70 2.0T (Standard Gen5, product `ik19_kr`). It only reads data the car already sends to the head unit and sends nothing to the car. Not an official Genesis or Hyundai app.
 
-> **An early version (0.0.2) that has not run on a car yet.** The signal decoding was fitted to data captured on a real car, but the apps, installers and updates in this repository have passed host tests only. The [G70 guide](docs/G70.md) separates what was checked from what was not.
+> **An early version (0.0.3) that has not run on a car yet.** The signal decoding was fitted to data captured on a real car, but the apps, installers and updates in this repository have passed host tests only. The [G70 guide](docs/G70.md) separates what was checked from what was not.
 
 [Install](#install) · [G70 guide](docs/G70.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md) · [Releases](https://github.com/shariest/g70-dashboard/releases/latest)
 
@@ -36,8 +36,6 @@ Every reading was fitted on one parked car. The sign of the G readings and the p
 
 ## Install
 
-> This repository has no release yet. Until the first one, follow [building and installing from source (Korean)](INSTALL.md#직접-빌드해서-설치).
-
 1. Download **one** installer for your device from the [latest release](https://github.com/shariest/g70-dashboard/releases/latest). The dashboard and My Apps are inside it.
 
    | Device | File |
@@ -62,7 +60,7 @@ Both install only bundles for the G70 signed with this fork's key. Neither has b
 ## Signal research tools
 
 - **G70 Probe** (`apps/g70probe`): records the head unit build, OEM services and raw vehicle data. [How to run it](apps/g70probe/README.md)
-- **G70 Capture** (`apps/phone`): stores the raw data the dashboard sends over Bluetooth on an Android phone.
+- **G70 Capture** (`apps/phone`, `G70-Capture.apk` in the release): stores the raw data the dashboard sends over Bluetooth on an Android phone and sends CUSTOM layouts to the car.
 
 ## Documentation
 

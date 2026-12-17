@@ -60,7 +60,7 @@ python3 scripts/build.py hub \
 
 ## 버전과 번역
 
-두 앱과 모든 설치기는 같은 릴리스 버전을 사용합니다. 0.0.2의 버전 코드는 G70 계기판 46, 내 앱 32입니다. 계기판은 [블루투스 인터넷과 앱 업데이트](../pan/README.md)에 필요한 HTTPS 모듈을 포함합니다.
+두 앱과 모든 설치기는 같은 릴리스 버전을 사용합니다. 0.0.3의 버전 코드는 G70 계기판 47, 내 앱 33입니다. 계기판은 [블루투스 인터넷과 앱 업데이트](../pan/README.md)에 필요한 HTTPS 모듈을 포함합니다.
 
 다국어 문자열은 `translations/en.json`, `ko.json`을 수정하고 `python3 scripts/generate_translations.py`로 Java 카탈로그를 갱신합니다. 빌더는 카탈로그 일치 여부를 검사하고 `res/values`, `res/values-ko`의 앱 이름 리소스도 컴파일합니다.
 

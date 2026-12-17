@@ -155,7 +155,7 @@ python3 apps/g70probe/tools/body_diff.py apps/g70probe/capture-*
 
 ## 휴대폰으로 주행 캡처
 
-1. 헤드유닛에 계기판을, 안드로이드 10 이상 휴대폰에 **G70 캡처**를 설치합니다(`apps/phone/build.sh`로 빌드).
+1. 헤드유닛에 계기판을, 안드로이드 10 이상 휴대폰에 **G70 캡처**를 설치합니다(릴리스의 `G70-Capture.apk`, 또는 `apps/phone/build.sh`로 빌드).
 2. 평소처럼 휴대폰을 차와 블루투스로 페어링합니다.
 3. 앱에서 차를 한 번 고른 뒤 **캡처 시작**을 누릅니다. 휴대폰에 `Download/G70Capture/g70-<시각>.bin`(원시 스트림, Probe와 같은 형식)과 `-index.txt`(바이트 위치별 휴대폰 시각과 마커)가 저장됩니다.
 

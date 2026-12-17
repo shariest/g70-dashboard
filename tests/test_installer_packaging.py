@@ -16,9 +16,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import apk_info  # noqa: E402
 import package_installer  # noqa: E402
 
-RELEASE = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
-DASH = ROOT / "apks" / "G70-Dashboard-v6-API17.apk"
-HUB = ROOT / "apks" / "My-Apps-v10-API17.apk"
+# Two manifest-only APKs with the fork's package names (aapt2 link of a one-line manifest; versions 6 / 1.5-i18n and
+# 10 / 1.9-i18n). They stand in for the car apps, which are built and signed only at release time.
+DASH = ROOT / "tests" / "fixtures" / "G70-Dashboard-fixture.apk"
+HUB = ROOT / "tests" / "fixtures" / "My-Apps-fixture.apk"
 ON_MAC = sys.platform == "darwin" and shutil.which("osacompile") and shutil.which("codesign")
 
 
@@ -29,12 +30,9 @@ def kit(directory, dash=DASH, hub=HUB):
 
 
 class ApkInfoTest(unittest.TestCase):
-    def test_manifest_matches_release_json(self):
-        for entry in RELEASE["apks"]:
-            info = apk_info.manifest(ROOT / entry["file"])
-            self.assertEqual(info["package"], entry["package"])
-            self.assertEqual(info["versionCode"], str(entry["version_code"]))
-            self.assertEqual(info["versionName"], entry["version_name"])
+    def test_manifest_of_the_fixtures(self):
+        self.assertEqual(apk_info.manifest(DASH), {"package": "com.github.shariest.g70.dashboard", "versionCode": "6", "versionName": "1.5-i18n"})
+        self.assertEqual(apk_info.manifest(HUB), {"package": "com.github.shariest.g70.carplayhub", "versionCode": "10", "versionName": "1.9-i18n"})
 
     def test_bundle_lines(self):
         with tempfile.TemporaryDirectory() as t:

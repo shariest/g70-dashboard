@@ -4,7 +4,7 @@
 
 A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for the factory head unit of the Korean-market 2019 Genesis G70 2.0T (Standard Gen5, product `ik19_kr`). It only reads data the car already sends to the head unit and sends nothing to the car. Not an official Genesis or Hyundai app.
 
-> **An early version (0.0.5).** Both apps have been installed and run on the test car; the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
+> **Version 0.0.6.** We tested the new temperature and gear displays on a PC. Both apps ran on the test car in 0.0.5, but the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
 
 [Install](#install) · [G70 guide](docs/G70.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md) · [Releases](https://github.com/shariest/g70-dashboard/releases/latest)
 

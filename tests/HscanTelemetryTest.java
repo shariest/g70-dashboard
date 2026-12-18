@@ -64,7 +64,11 @@ public final class HscanTelemetryTest {
         g.hscanG70(0x18,hex("8c 07 2d 07 29"),9002);equal(g,Telemetry.STEERING,193.2f,9002);equal(g,Telemetry.STEERING_SPEED,180,9002);
         g.hscanG70(0x18,hex("44 11 00 07 43 00 00 00"),9003);check(g.sample(Telemetry.STEERING,9003).value==193.2f,"8-byte 0x18 ignored");
         g.hscanG70(0x18,hex("ff 7f ff 07 00"),9004);check(!g.sample(Telemetry.STEERING,9004).valid&&!g.sample(Telemetry.STEERING_SPEED,9004).valid,"SAS11 sentinels");
-        check(!Telemetry.noSource(0)&&!Telemetry.noSource(Telemetry.GEAR_SELECTOR)&&!Telemetry.noSource(Telemetry.BOOST)&&Telemetry.noSource(1)&&Telemetry.noSource(Telemetry.TPMS_FL)&&Telemetry.noSource(Telemetry.DRIVE_MODE)&&Telemetry.noSource(Telemetry.FUEL_LEVEL),"G70 offers only what it receives");
+        int[] psi={36,35,35,36};g.hscanG70(0x1f,hex("00 01 24 23 23 24"),9100);
+        for(int i=0;i<4;i++)equal(g,Telemetry.TPMS_FL+i,psi[i],9100);
+        g.hscanG70(0x1f,hex("00 00 ff ff ff ff"),9101);check(!g.sample(Telemetry.TPMS_FL,9101).valid&&!g.sample(Telemetry.TPMS_RR,9101).valid,"G70 TPMS absent flag withholds all four");
+        g.hscanG70(0x1f,hex("00 01 ff 23 23 24"),9102);check(!g.sample(Telemetry.TPMS_FL,9102).valid&&g.sample(Telemetry.TPMS_FR,9102).valid&&g.sample(Telemetry.TPMS_FR,9102).value==35,"G70 TPMS missing sensor withheld per wheel, others kept");
+        check(!Telemetry.noSource(0)&&!Telemetry.noSource(Telemetry.GEAR_SELECTOR)&&!Telemetry.noSource(Telemetry.BOOST)&&Telemetry.noSource(1)&&!Telemetry.noSource(Telemetry.TPMS_FL)&&Telemetry.noSource(Telemetry.DRIVE_MODE)&&Telemetry.noSource(Telemetry.FUEL_LEVEL),"G70 offers only what it receives");
         // G70 body parts: nothing is mapped, so nothing opens; a row reads its part and goes shut with a silent feed.
         check(Telemetry.G70_BODY.length==0&&!Telemetry.g70Body(0x40),"no body bit is mapped until the car confirms one");
         g.hscanG70(0x40,hex("00 00 04 00 00 00 00 00"),10000);check(g.carBody(10000)==0,"an unmapped function opens nothing");

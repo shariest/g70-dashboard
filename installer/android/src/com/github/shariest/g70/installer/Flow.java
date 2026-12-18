@@ -45,7 +45,7 @@ final class Flow {
     /** A failure the user should read as is (no stack trace). */
     static final class Stop extends Exception { Stop(String m) { super(m); } }
 
-    static final String VERSION = "0.0.4";   // the release version (MAJOR.MINOR.PATCH), shown on screen and compared with the published source; raise on every change
+    static final String VERSION = "0.0.5";   // the release version (MAJOR.MINOR.PATCH), shown on screen and compared with the published source; raise on every change
     static final String RELEASES = "https://github.com/shariest/g70-dashboard/releases";
     static final String RAW = "https://raw.githubusercontent.com/shariest/g70-dashboard/";
     static final String APK_NAME = "g70-installer-android.apk";

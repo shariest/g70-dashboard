@@ -9,11 +9,11 @@ This fork's releases are built on the maintainer's computer with `scripts/build_
 
 ## 2. Rebuild and compare (car APKs)
 ```sh
-git checkout v0.0.4
-python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --release v0.0.4
+git checkout v0.0.5
+python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --release v0.0.5
 ```
 
-`IDENTICAL` means the APKs in the release installers are byte-for-byte what you built. It needs JDK 17, Python 3, openssl and Android build-tools. 0.0.4 was built on macOS with the aapt2 of build-tools 35.0.0 (0.0.3 with 34.0.0); whether another computer or another aapt2 version produces the same bytes has not been checked.
+`IDENTICAL` means the APKs in the release installers are byte-for-byte what you built. It needs JDK 17, Python 3, openssl and Android build-tools. 0.0.5 was built on macOS with the aapt2 of build-tools 35.0.0; whether another computer or another aapt2 version produces the same bytes has not been checked.
 
 ## 3. What the apps do
 

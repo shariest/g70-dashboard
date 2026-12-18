@@ -25,7 +25,7 @@ public final class Telemetry {
     }
     /** What the G70 mapping fills (hscanG70), plus the speed callback. Everything else reads as a dash on that car. */
     private static final boolean[] G70_SOURCES=new boolean[GEAR_SELECTOR+1];
-    static{for(int s:new int[]{0,2,7,8,9,10,11,12,STEERING,BOOST,BAT_VOLTAGE,STEERING_SPEED,GEAR_SELECTOR})G70_SOURCES[s]=true;}
+    static{for(int s:new int[]{0,2,7,8,9,10,11,12,STEERING,BOOST,BAT_VOLTAGE,STEERING_SPEED,GEAR_SELECTOR,TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR})G70_SOURCES[s]=true;}
     public static final float CLUTCH_WARM=150,CLUTCH_HOT=180;
     public static int clutchLevel(float t){return Float.isNaN(t)?0:t>=CLUTCH_HOT?2:t>=CLUTCH_WARM?1:0;}
     /** GPS speed calibration factor of the i30 PD build; always 1 here. */
@@ -276,7 +276,8 @@ public final class Telemetry {
      * 0x15 = ESP12: lateral and longitudinal acceleration, brake pressure. 0x18 (5 bytes) = SAS11: steering.
      * 0x1c byte 1 low nibble = lever (P0 R7 N6 D5 manual 12); 0x1e byte 2 high nibble = current gear.
      * 0x0d byte 3 x0.1 = battery voltage. 0x13 byte 4 = intake manifold pressure in kPa.
-     * 0x1d bytes 5..6 are turbine speed (0 in gear on the brake), not engine rpm, and are not read. */
+     * 0x1d bytes 5..6 are turbine speed (0 in gear on the brake), not engine rpm, and are not read.
+     * 0x1f (6 bytes): byte 1 present flag, bytes 2..5 = FL/FR/RL/RR tyre pressure in psi. */
     public synchronized void hscanG70(int funcLow,byte[] b,long now){
         if(b==null)return;
         for(int[] r:G70_BODY)if(r[1]==funcLow&&r[2]<b.length){
@@ -287,6 +288,14 @@ public final class Telemetry {
             int angle=(short)((b[0]&255)|((b[1]&255)<<8)),rate=b[2]&255;
             put(STEERING,angle*0.1f,angle!=32767,now);
             put(STEERING_SPEED,rate*4,rate<255,now);
+            return;
+        }
+        if(funcLow==0x1f&&b.length==6){
+            // 0x1f: byte 1 is the present flag (1 while the sensors report), bytes 2..5 are FL/FR/RL/RR in psi.
+            // Confirmed against this G70's cluster on 2026-12-18: two simultaneous reads, fronts and rears differing,
+            // matched 36/35/35/36 byte-for-byte (docs/G70.md). Missing sensors read 0xff; keep the same <=100 display bound.
+            boolean present=(b[1]&255)==1;
+            for(int i=0;i<4;i++){int raw=b[2+i]&255;put(TPMS_FL+i,raw,present&&raw<=100,now);}
             return;
         }
         if(b.length!=8)return;

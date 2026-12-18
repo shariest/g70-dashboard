@@ -39,7 +39,7 @@ The 1.18.0 layout was captured in an 800×480 Android emulator. The apps are exa
 | **강제 재시작 — Restart head unit** | Shows a confirmation dialog, then requests a head-unit restart if permission allows. It is not a factory reset. |
 | **목록 편집 — Edit app list** | Selects which launchable installed apps appear in My Apps and saves the selection. Hiding an app does not uninstall it. |
 | **연결 점검 — Connection checks** | Opens the legacy status/hotspot experiment page. This is not needed for normal dashboard use and does not provide wireless CarPlay. |
-| **Wi-Fi 연결 — Wi-Fi** | Joins a phone's Wi-Fi hotspot (tethering). Opened from Connection checks or from the dashboard's phone connection settings. Never run on a car, and whether this head unit has a Wi-Fi device is unconfirmed. |
+| **Wi-Fi 연결 — Wi-Fi** | Joins a phone's Wi-Fi hotspot (tethering). Opened from Connection checks or from the dashboard's phone connection settings. Wi-Fi did not turn on in the test car (the head unit finds no Wi-Fi chip, see [G70](G70.md)). |
 | **× — Close** | Closes My Apps and returns to the previous screen. |
 
 ## Open it without a computer
@@ -73,7 +73,7 @@ For a restart, tap **강제 재시작** and then explicitly confirm **재시작*
 
 The **연결 점검** page retains hotspot test, credentials display, and settings-restore controls. Viewing status does not start the hotspot. Starting or restoring it requires an explicit action. Wi-Fi activation failed on the research vehicle; do not interpret this page or the `carplayhub` package name as a working wireless CarPlay feature.
 
-The **Wi-Fi 연결** page (Genesis G70 fork) changes nothing when opened. `Wi-Fi 켜고 찾기` turns Wi-Fi on and searches; choosing a network and entering its password asks Android to join it. If Wi-Fi is not on within 12 seconds or the network is not joined within 30, the page says it failed. A head unit without a Wi-Fi device fails at the first step. The password is stored in Android's Wi-Fi settings, and once joined the head unit can use the phone's data. The dashboard's app update still comes over Bluetooth tethering only. It has never run on a car.
+The **Wi-Fi 연결** page (Genesis G70 fork) changes nothing when opened. `Wi-Fi 켜고 찾기` turns Wi-Fi on and searches; choosing a network and entering its password asks Android to join it. If Wi-Fi is not on within 12 seconds or the network is not joined within 30, the page says it failed. A head unit without a Wi-Fi device fails at the first step. The password is stored in Android's Wi-Fi settings, and once joined the head unit can use the phone's data. The dashboard's app update still comes over Bluetooth tethering only. In the test car the page opened and Wi-Fi did not turn on.
 
 ## Earlier real vehicle screenshot
 

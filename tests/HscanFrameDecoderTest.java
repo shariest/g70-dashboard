@@ -68,6 +68,7 @@ public final class HscanFrameDecoderTest {
         }
         // Genesis G70 function codes are a separate allowlist.
         decoder.accept(frame(0x0b, new byte[8]), 0, 264, 2);
+        decoder.accept(frame(0x16, new byte[8]), 0, 264, 2);
         check(count[0] == before, "G70 function ignored by the Veloster N decoder");
         final int[] g70Count = {0};
         HscanFrameDecoder g70 = new HscanFrameDecoder(new HscanFrameDecoder.Sink() {
@@ -77,17 +78,19 @@ public final class HscanFrameDecoderTest {
         g70.accept(frame(0x1d, new byte[8]), 0, 264, 2);
         g70.accept(frame(0x0b, new byte[5]), 0, 264, 2);
         g70.accept(frame(0x18, new byte[8]), 0, 264, 2);
+        g70.accept(frame(0x16, new byte[7]), 0, 264, 2);
         check(g70Count[0] == 0, "Veloster N codes, turbine speed and wrong sizes ignored by the G70 decoder");
-        for (int function : new int[] {0x0b, 0x0c, 0x0d, 0x13, 0x15, 0x18, 0x1c, 0x1e})
+        int[] functions = {0x0b, 0x0c, 0x0d, 0x13, 0x15, 0x16, 0x18, 0x1c, 0x1e};
+        for (int function : functions)
             g70.accept(frame(function, new byte[function == 0x18 ? 5 : 8]), 0, 264, 2);
-        check(g70Count[0] == 8, "G70 allowlist");
+        check(g70Count[0] == functions.length, "G70 allowlist");
         com.github.shariest.g70.vehicle.Telemetry.G70_BODY = new int[][] {{0, 0x40, 2, 4, 4}};
         g70.accept(frame(0x40, new byte[3]), 0, 264, 2);
         decoder.accept(frame(0x40, new byte[3]), 0, 264, 2);
-        check(g70Count[0] == 9 && count[0] == before, "a mapped G70 body function passes at its own size, on the G70 only");
+        check(g70Count[0] == functions.length + 1 && count[0] == before, "a mapped G70 body function passes at its own size, on the G70 only");
         com.github.shariest.g70.vehicle.Telemetry.G70_BODY = new int[][] {};
         g70.accept(frame(0x40, new byte[3]), 0, 264, 2);
-        check(g70Count[0] == 9, "and is dropped again without its row");
+        check(g70Count[0] == functions.length + 1, "and is dropped again without its row");
         System.out.println("PASS " + checks + " synthetic HSCAN decoder checks");
     }
 }

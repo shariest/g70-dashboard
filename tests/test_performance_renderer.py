@@ -548,14 +548,26 @@ public class PerformancePreview {
   g70Data.hscanG70(0x13,new byte[]{0,0,0,0,(byte)160,0,0,0},1000);
   g70Data.hscanG70(0x18,new byte[]{0x2c,0x01,10,0,0},1000);
   g70Data.hscanG70(0x15,new byte[]{0x61,0x64,(byte)0x98,0,0,0,0,0},1000);   // +0.10 G lateral, +0.20 G longitudinal, brake 0 bar
+  PerformanceRenderer perfG70=new PerformanceRenderer();
+  UiText.configure("ko","ko");
+  Canvas missingOutside=new Canvas(800,480);perfG70.draw(missingOutside,g70Data,1000);
+  check(missingOutside.texts.contains("신호 없음"),"G70 outside temperature needs its own signal");
+  g70Data.hscanG70(0x16,new byte[]{0x12,0x2b,0x25,0x56,0x54,0x20,0,0x3e},1000);
+  Canvas outside=new Canvas(800,480);perfG70.draw(outside,g70Data,1000);
+  check(outside.texts.contains("3.0")&&!outside.texts.contains("신호 없음"),"G70 Performance shows outside temperature");
+  UiText.configure("en","en");
+  g70Data.hscanG70(0x16,new byte[]{0x0b,0x2b,0x25,0x54,0x53,0x20,0,0x22},1100);
   PitRenderer g70Apex=new PitRenderer();g70Apex.setPage(DashboardPage.G70_APEX);DashboardPage.setCurrent(DashboardPage.G70_APEX);
   g70Apex.setTabScroll(DashboardPage.reveal(DashboardPage.G70_APEX,0));   // the tab on show, as VehicleDash scrolls it
-  Canvas g70Live=new Canvas(800,480);g70Apex.draw(g70Live,800,480,false,g70Data,1000,5000);
+  Canvas g70Live=new Canvas(800,480);g70Apex.draw(g70Live,800,480,false,g70Data,1100,5000);
+  check(g70Live.texts.contains("OUTSIDE")&&g70Live.texts.contains("2.0°C"),"G70 APEX shows updated outside temperature");
   check(g70Live.texts.contains("BRAKE")&&g70Live.texts.contains("ACCEL")&&g70Live.texts.contains("3")&&g70Live.texts.contains("3000")
       &&g70Live.texts.contains("90°")&&g70Live.texts.contains("14.1 V")&&g70Live.texts.contains("59")&&g70Live.texts.contains("-30°")
       &&g70Live.texts.contains("+0.20 g")&&g70Live.texts.contains("0")&&g70Live.texts.contains("LIVE"),
       "G70 APEX: gear, rpm, coolant, battery, boost (kPa), steering, G, brake and live from G70 frames "+g70Live.texts);
   g70Live.write(args[0]+"/g70-apex.png");
+  Canvas expired=new Canvas(800,480);g70Apex.draw(expired,800,480,false,g70Data,1100+Telemetry.STALE_MS,5000);
+  check(!expired.texts.contains("2.0°C")&&expired.texts.contains("OUTSIDE"),"expired outside temperature disappears");
   Canvas g70Empty=new Canvas(800,480);g70Apex.draw(g70Empty,800,480,false,new Telemetry(),80000,5000);
   check(g70Empty.texts.contains("NO DATA")&&g70Empty.texts.contains("—")&&!g70Empty.texts.contains("LIVE"),"G70 APEX without data shows dashes");
   // CUSTOM: the page before any upload, then docs/design/custom-sample.txt drawn from the same G70 frames.
@@ -565,7 +577,7 @@ public class PerformancePreview {
   check(customEmpty.texts.contains("CUSTOM")&&customEmpty.texts.contains("Send a dashboard from the phone app to store it here"),"CUSTOM before any upload "+customEmpty.texts);
   String sample=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(System.getProperty("g70.root"),"docs/design/custom-sample.txt")),"UTF-8");
   custom.setCustomLayout(CustomLayout.parse(sample));
-  Canvas customLive=new Canvas(800,480);custom.draw(customLive,800,480,false,g70Data,1000,5000);
+  Canvas customLive=new Canvas(800,480);custom.draw(customLive,800,480,false,g70Data,1100,5000);
   check(customLive.texts.contains("SPEED")&&customLive.texts.contains("75")&&customLive.texts.contains("3")&&customLive.texts.contains("3000")
       &&customLive.texts.contains("0.59 bar")&&customLive.texts.contains("90.0 °C")&&customLive.texts.contains("14.1 V")&&customLive.texts.contains("20 %"),
       "CUSTOM sample layout on G70 frames "+customLive.texts);

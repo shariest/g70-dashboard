@@ -72,6 +72,10 @@ public final class PerformanceRenderer {
                 line(c,x+8,352,x+8+118*f,352,Tiles.level(ids[n],number(ids[n]))>0?Theme.current().danger:BLUE,3);
             }
             fit(c,labels[n],x+10,314,13,114,MUTED,Paint.Align.LEFT);
+            if(ids[n]==Telemetry.AMBIENT&&VehicleProfile.active==VehicleProfile.G70&&!valid(ids[n])){
+                fit(c,UiText.t("신호 없음"),x+123,343,17,114,MUTED,Paint.Align.RIGHT);
+                continue;
+            }
             text(c,value(ids[n],"%.1f"),x+92,343,26,WHITE,Paint.Align.RIGHT,false);
             text(c,"°C",x+123,343,13,MUTED,Paint.Align.RIGHT,false);
         }

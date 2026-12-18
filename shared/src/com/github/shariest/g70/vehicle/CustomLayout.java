@@ -19,7 +19,7 @@ import java.util.Map;
  * arc   cx= cy= r= width= signal= [min= max=] [start=] [sweep=] [segments=] [color=]
  * </pre>
  * signal is a Telemetry index; the G70 sends 0 rpm, 2 coolant, 7 speed, 8 gear, 9 accelerator, 10 brake pressure,
- * 11/12 lateral/longitudinal G, 13 steering, 17 boost (bar), 26 battery, 27 steering speed and 30 lever (P R N D M),
+ * 11/12 lateral/longitudinal G, 13 steering, 14 outside temperature, 17 boost (bar), 26 battery, 27 steering speed and 30 lever (P R N D M),
  * every other index shows a dash. color is a Palette name, #rrggbb, or auto (coloured by meaning, the default for readings).
  * Everything is validated here; the renderer never sees an out-of-range item. */
 public final class CustomLayout {

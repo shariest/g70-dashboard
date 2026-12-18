@@ -29,10 +29,10 @@ There are 24 screens: the original project's 22, described in its [README](https
 
 | State | Readings |
 | --- | --- |
-| Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, intake pressure (boost), road speed |
-| Not found yet (shown as a dash) | Tyre pressure and temperature, oil temperature, intake temperature, outside temperature, fuel level, engine load, drive mode, door and lamp state |
+| Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, outside temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, intake pressure (boost), road speed |
+| Not found yet (shown as a dash) | Tyre pressure and temperature, oil temperature, intake temperature, fuel level, engine load, drive mode, door and lamp state |
 
-Every reading was fitted on one parked car. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
+Readings were checked against captures from one car. Performance shows the outside temperature in 0.5 °C steps or “No signal” if unavailable. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
 
 ## Install
 

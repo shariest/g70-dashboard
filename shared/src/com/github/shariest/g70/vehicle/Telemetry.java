@@ -25,7 +25,7 @@ public final class Telemetry {
     }
     /** What the G70 mapping fills (hscanG70), plus the speed callback. Everything else reads as a dash on that car. */
     private static final boolean[] G70_SOURCES=new boolean[GEAR_SELECTOR+1];
-    static{for(int s:new int[]{0,2,7,8,9,10,11,12,STEERING,BOOST,BAT_VOLTAGE,STEERING_SPEED,GEAR_SELECTOR,TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR})G70_SOURCES[s]=true;}
+    static{for(int s:new int[]{0,2,7,8,9,10,11,12,STEERING,AMBIENT,BOOST,BAT_VOLTAGE,STEERING_SPEED,GEAR_SELECTOR,TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR})G70_SOURCES[s]=true;}
     public static final float CLUTCH_WARM=150,CLUTCH_HOT=180;
     public static int clutchLevel(float t){return Float.isNaN(t)?0:t>=CLUTCH_HOT?2:t>=CLUTCH_WARM?1:0;}
     /** GPS speed calibration factor of the i30 PD build; always 1 here. */
@@ -209,7 +209,7 @@ public final class Telemetry {
         int raw=b!=null && b.length>=3?b[unit==2?2:1]&255:255;
         // JSN OEM ranges and offsets; the dashboard consistently shows Celsius.
         boolean ok=(unit==1&&raw<=100)||(unit==2&&raw<=180);
-        put(AMBIENT,unit==2?(raw-40-32)*5f/9:raw-40,ok,now);
+        if(profile()!=VehicleProfile.G70)put(AMBIENT,unit==2?(raw-40-32)*5f/9:raw-40,ok,now);
         if(seen[7]) {
             // Unit events must not refresh the timestamp or reception count of old speed.
             values[7]=speedUnit==1?rawSpeed*1.609344f:rawSpeed;
@@ -270,7 +270,7 @@ public final class Telemetry {
         for(int p=0;p<BODY_PARTS;p++)if((body>>p&1)!=0&&now-bodyAt[p]<1500)open|=1<<p;
         return open;
     }
-    /** Genesis G70 hscan_mux (ik19_kr, eng.vmadmin.20260114.093105), mapped from parked captures on 2026-12-16.
+    /** Genesis G70 hscan_mux (ik19_kr, eng.vmadmin.20260114.093105), mapped from captures on 2026-12-16 and 2026-12-18.
      * docs/G70.md lists the evidence for each field. Function codes differ from the JSN path below.
      * 0x0b = EMS11: bytes 2..3 LE x0.25 engine rpm. 0x0c = EMS12: byte 6 accelerator pedal, byte 1 coolant.
      * 0x15 = ESP12: lateral and longitudinal acceleration, brake pressure. 0x18 (5 bytes) = SAS11: steering.
@@ -299,6 +299,14 @@ public final class Telemetry {
             return;
         }
         if(b.length!=8)return;
+        if(funcLow==0x16){
+            // FATC11: byte 3 is CR_Fatc_OutTemp (-40..60 °C). Byte 4 is the separate sensor reading.
+            int raw=b[3]&255,xor=0;
+            boolean blank=true;
+            for(byte v:b){xor^=v;if(v!=0)blank=false;}
+            put(AMBIENT,raw*0.5f-40,!blank&&xor==0&&raw<=200,now);
+            return;
+        }
         if(funcLow==0x0d){int raw=b[3]&255;put(BAT_VOLTAGE,raw*0.1f,raw!=255,now);return;}
         if(funcLow==0x13){
             // shortcut: no barometric pressure is received, so boost is manifold pressure above one standard atmosphere,

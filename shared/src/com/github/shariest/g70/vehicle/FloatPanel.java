@@ -445,7 +445,8 @@ public final class FloatPanel {
             if(i==0)v=3500;else if(i==1)v=96;else if(i==2)v=88;
             else if(i>=Telemetry.TPMS_FL&&i<=Telemetry.TPMS_RR)v=i==Telemetry.TPMS_FR?37:i==Telemetry.TPMS_RL?35:36;
             else if(Telemetry.noSource(i))v=Float.NaN;else if(i==7)v=87;else if(i==8)v=3;else if(i==9)v=35;else if(i==Telemetry.BOOST)v=.42f;
-            else if(i==Telemetry.INTAKE)v=34;else if(i==Telemetry.BAT_VOLTAGE)v=13.8f;else if(i==Telemetry.AMBIENT)v=14;
+            else if(i==Telemetry.INTAKE)v=34;else if(i==Telemetry.BAT_VOLTAGE)v=13.8f;
+            else if(i==Telemetry.AMBIENT)v=VehicleProfile.active==VehicleProfile.G70?Float.NaN:14;
             d[i]=new Telemetry.Sample(v,!Float.isNaN(v),false,true,false,0);}
         return demo=d;
     }

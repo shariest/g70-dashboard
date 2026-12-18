@@ -10,10 +10,10 @@ import java.util.Locale;
 
 /** Genesis G70 fork: the G70 APEX page, a native port of docs/design/apex-dashboard.html (Papaya preset) drawn from
  * received Telemetry only. Brake pressure (bar) and accelerator bars at the sides, a segmented rev arc with the gear in
- * the middle, speed and longitudinal G on the left, boost and steering on the right, tyres, coolant, intake and battery
- * in the footer. Differences from the web mock: real brake pressure instead of an estimate, accelerometer G, and boost in
- * kPa as manifold pressure above one standard atmosphere (Telemetry.BOOST is in bar; no barometric pressure is received). Readings the G70 does not send
- * (tyres, intake temperature) show a dash. Separate from the original project's 에이펙스 page (ApexCluster). */
+ * the middle, speed and longitudinal G on the left, boost and steering on the right, tyres, coolant, intake, outside
+ * temperature and battery in the footer. Uses measured brake pressure, accelerometer G and boost in kPa above one
+ * standard atmosphere (Telemetry.BOOST is in bar, no barometric pressure is received). Missing readings show a dash.
+ * Separate from the original project's 에이펙스 page (ApexCluster). */
 final class G70ApexRenderer {
     private static final int FG=Palette.FG,MUT=Palette.MUT,DIM=Palette.DIM,LINE=Palette.LINE,LINE2=Palette.LINE2,PANEL=Palette.PANEL,TRACK=Palette.BG2;
     private static final int GRN=Palette.GRN,RED=Palette.RED,ACCENT=Palette.ACCENT,ACCENT2=Palette.ACCENT2;
@@ -114,8 +114,9 @@ final class G70ApexRenderer {
             text(c,psi<0?"—":String.format(Locale.US,"%.0f",psi),x+66,y+19,18,FG,Paint.Align.RIGHT,true);
         }
         stat(c,272,"COOLANT",fmt(2,"%.0f°"),ok(2)?Palette.value(2,num(2)):FG);
-        stat(c,372,"INTAKE",fmt(Telemetry.INTAKE,"%.0f°"),FG);
-        stat(c,462,"BATTERY",fmt(Telemetry.BAT_VOLTAGE,"%.1f V"),ok(Telemetry.BAT_VOLTAGE)?Palette.value(Telemetry.BAT_VOLTAGE,num(Telemetry.BAT_VOLTAGE)):FG);
+        stat(c,353,"INTAKE",fmt(Telemetry.INTAKE,"%.0f°"),FG);
+        stat(c,425,"OUTSIDE",fmt(Telemetry.AMBIENT,"%.1f°C"),FG);
+        stat(c,522,"BATTERY",fmt(Telemetry.BAT_VOLTAGE,"%.1f V"),ok(Telemetry.BAT_VOLTAGE)?Palette.value(Telemetry.BAT_VOLTAGE,num(Telemetry.BAT_VOLTAGE)):FG);
         boolean live=ok(0);
         round(c,612,414,708,442,14,0,LINE);
         p.setColor(live?GRN:DIM);c.drawCircle(630,428,4,p);

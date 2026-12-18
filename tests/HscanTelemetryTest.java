@@ -37,6 +37,7 @@ public final class HscanTelemetryTest {
         // Genesis G70 frames captured on 2026-12-16 (parked car); see docs/G70.md.
         com.github.shariest.g70.vehicle.VehicleProfile.active=com.github.shariest.g70.vehicle.VehicleProfile.G70;
         Telemetry g=new Telemetry();
+        check(!Telemetry.noSource(Telemetry.AMBIENT)&&!g.sample(Telemetry.AMBIENT,0).seen,"G70 outside temperature starts empty");
         g.speed(0,3000);check(!g.sample(7,3000).valid,"G70 speed needs a unit");
         g.hscanG70(0x0b,hex("05 0d c4 0b 0d 0c 00 73"),3000);equal(g,0,753,3000);equal(g,7,0,3000);
         g.hscanG70(0x1d,hex("ff 00 00 00 ff 00 00 00"),4000);g.hscanG70(0x0b,new byte[7],4000);check(g.sample(0,4000).value==753,"turbine speed and wrong sizes never reach rpm");
@@ -68,6 +69,24 @@ public final class HscanTelemetryTest {
         for(int i=0;i<4;i++)equal(g,Telemetry.TPMS_FL+i,psi[i],9100);
         g.hscanG70(0x1f,hex("00 00 ff ff ff ff"),9101);check(!g.sample(Telemetry.TPMS_FL,9101).valid&&!g.sample(Telemetry.TPMS_RR,9101).valid,"G70 TPMS absent flag withholds all four");
         g.hscanG70(0x1f,hex("00 01 ff 23 23 24"),9102);check(!g.sample(Telemetry.TPMS_FL,9102).valid&&g.sample(Telemetry.TPMS_FR,9102).valid&&g.sample(Telemetry.TPMS_FR,9102).value==35,"G70 TPMS missing sensor withheld per wheel, others kept");
+        // FATC11, captured 2026-12-18. Byte 4 differs from the outside temperature in byte 3.
+        g.hscanG70(0x16,hex("12 2b 25 56 54 20 00 3e"),9200);equal(g,Telemetry.AMBIENT,3,9200);
+        g.hscanG70(0x16,hex("0b 2b 25 54 53 20 00 22"),9300);equal(g,Telemetry.AMBIENT,2,9300);
+        g.units(new byte[]{2,60,0},9400);equal(g,Telemetry.AMBIENT,2,9400);
+        g.hscanG70(0x16,new byte[7],9500);
+        check(g.sample(Telemetry.AMBIENT,9500).ageMs==200,"wrong length and JSN units cannot refresh G70 ambient");
+        g.hscanG70(0x16,hex("0b 2b 25 54 53 20 00 23"),9501);
+        check(!g.sample(Telemetry.AMBIENT,9501).valid,"FATC checksum error clears ambient");
+        for(int raw:new int[]{0,75,80,117,200,201,255}){
+            byte[] fatc=hex("05 20 14 75 76 00 00 32");
+            fatc[7]^=fatc[3]^raw;fatc[3]=(byte)raw;
+            g.hscanG70(0x16,fatc,9600+raw);
+            if(raw<=200)equal(g,Telemetry.AMBIENT,raw*.5f-40,9600+raw);
+            else check(!g.sample(Telemetry.AMBIENT,9600+raw).valid,"outside temperature out of range");
+        }
+        g.hscanG70(0x16,new byte[8],9900);check(!g.sample(Telemetry.AMBIENT,9900).valid,"zero-filled FATC is not minus forty");
+        g.hscanG70(0x16,hex("05 20 14 75 76 00 00 32"),9901);equal(g,Telemetry.AMBIENT,18.5f,9901);
+        check(!g.sample(Telemetry.AMBIENT,9901+Telemetry.STALE_MS).valid,"G70 ambient expires");
         check(!Telemetry.noSource(0)&&!Telemetry.noSource(Telemetry.GEAR_SELECTOR)&&!Telemetry.noSource(Telemetry.BOOST)&&Telemetry.noSource(1)&&!Telemetry.noSource(Telemetry.TPMS_FL)&&Telemetry.noSource(Telemetry.DRIVE_MODE)&&Telemetry.noSource(Telemetry.FUEL_LEVEL),"G70 offers only what it receives");
         // G70 body parts: nothing is mapped, so nothing opens; a row reads its part and goes shut with a silent feed.
         check(Telemetry.G70_BODY.length==0&&!Telemetry.g70Body(0x40),"no body bit is mapped until the car confirms one");
@@ -81,6 +100,7 @@ public final class HscanTelemetryTest {
         check(g.carBody(11500)==1<<Telemetry.BODY_WINDOW_FR&&g.carBody(11501)==0,"a silent feed reads as shut after 1.5 s");
         g.hscanG70(0x40,hex("00 00 04 00 00 00 00 00"),12000);g.clear();check(g.carBody(12000)==0,"ignition reset shuts everything");
         Telemetry.G70_BODY=new int[][]{};
+        check(!g.sample(Telemetry.AMBIENT,12000).seen,"ignition reset clears G70 ambient");
         com.github.shariest.g70.vehicle.VehicleProfile.active=com.github.shariest.g70.vehicle.VehicleProfile.VELOSTER_N;
         check(!Telemetry.noSource(1)&&Telemetry.noSource(Telemetry.GEAR_SELECTOR)&&!Telemetry.noSource(Telemetry.DRIVE_MODE),"Veloster N sources unchanged");
         System.out.println("PASS "+checks+" HSCAN model checks");

@@ -57,6 +57,7 @@ public final class HubActivity extends Activity {
     private SharedPreferences prefs;
     private WifiManager wifi;
     private BluetoothPanel bluetoothPanel;
+    private WifiPanel wifiPanel;
     private RebootRequest rebootRequest;
     private AlertDialog rebootDialog;
     private final String trialSsid = "G70-CarPlay";
@@ -71,6 +72,7 @@ public final class HubActivity extends Activity {
         prefs = getSharedPreferences("radio_trial", MODE_PRIVATE);
         wifi = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         bluetoothPanel=new BluetoothPanel(this);
+        wifiPanel=new WifiPanel(this,wifi);
         rebootRequest=new RebootRequest(new RebootRequest.Backend(){
             public boolean permitted(){return checkCallingOrSelfPermission("android.permission.REBOOT")==PackageManager.PERMISSION_GRANTED;}
             public void reboot(){
@@ -94,14 +96,16 @@ public final class HubActivity extends Activity {
         QuickEntryService.unobserve(quickEntryStatus);
         QuickEntryService.hubVisible(false);
         if(bluetoothPanel!=null)bluetoothPanel.stop();
+        if(wifiPanel!=null)wifiPanel.stop();
         if(rebootRequest!=null)rebootRequest.cancel();
         if(rebootDialog!=null){rebootDialog.dismiss();rebootDialog=null;}
         super.onPause();
     }
-    protected void onDestroy(){QuickEntryService.unobserve(quickEntryStatus);if(bluetoothPanel!=null)bluetoothPanel.stop();super.onDestroy();}
+    protected void onDestroy(){QuickEntryService.unobserve(quickEntryStatus);if(bluetoothPanel!=null)bluetoothPanel.stop();if(wifiPanel!=null)wifiPanel.stop();super.onDestroy();}
     // Exported intents can only open/read. State changes still require a visible action.
     private String initialPage(Intent intent) {
-        return "radio".equals(intent.getStringExtra("page")) ? "radio" : "apps";
+        String wanted=intent.getStringExtra("page");
+        return "radio".equals(wanted)||"wifi".equals(wanted) ? wanted : "apps";
     }
     private String shownPage;
     private int appPage;
@@ -121,13 +125,14 @@ public final class HubActivity extends Activity {
     private void render(){
         boolean home="apps".equals(page), entering=!page.equals(shownPage);
         if(bluetoothPanel!=null&&!"bluetooth".equals(page))bluetoothPanel.stop();
+        if(wifiPanel!=null)wifiPanel.stop();
         LinearLayout root=column();
         root.setBackgroundColor(BG);
         root.setPadding(16,0,16,14);
         LinearLayout bar=new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         if(!home)control(bar,Kind.BACK,"",UiText.t("내 앱"),new Runnable(){public void run(){go("apps");}});
-        String name=home?UiText.t("내 앱"):"radio".equals(page)?UiText.t("연결 점검"):
+        String name=home?UiText.t("내 앱"):"radio".equals(page)?UiText.t("연결 점검"):"wifi".equals(page)?UiText.t("Wi-Fi 연결"):
             "android".equals(page)?UiText.t("기본앱"):UiText.t("블루투스");
         TextView title=label(name,24,TXT,true);
         if(home)icon(title,Kind.BRAND,ICE,30);
@@ -151,6 +156,7 @@ public final class HubActivity extends Activity {
         else if("radio".equals(page))radioPage();
         else if("android".equals(page))androidAppsPage();
         else if("bluetooth".equals(page))bluetoothPanel.show(content);
+        else if("wifi".equals(page))wifiPanel.show(content);
         if(entering&&shownPage!=null){
             content.setAlpha(.5f);content.setTranslationY(9);
             content.animate().alpha(1).translationY(0).setDuration(160).start();
@@ -604,6 +610,7 @@ public final class HubActivity extends Activity {
         content.addView(first);content.addView(second);
         add(first,UiText.t("상태 새로 확인"),new Runnable(){public void run(){inspect();}});
         add(first,UiText.t("시험 접속정보 보기"),new Runnable(){public void run(){credentials();}});
+        add(first,UiText.t("Wi-Fi 연결"),new Runnable(){public void run(){go("wifi");}});
         add(second,UiText.t("시험 핫스팟 켜기"),new Runnable(){public void run(){confirm(true);}});
         add(second,UiText.t("기존 무선 설정으로 복구"),new Runnable(){public void run(){confirm(false);}});
         final TextView report=Look.note(this,"");

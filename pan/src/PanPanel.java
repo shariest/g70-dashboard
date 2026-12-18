@@ -13,7 +13,7 @@ import java.util.*;
 
 /** Local opt-in only. Neither a broadcast nor a web request can nominate a phone. */
 public final class PanPanel extends Activity implements Runnable {
-    private static final String LEGACY="com.github.shariest.g70.pan";
+    private static final String LEGACY="com.github.shariest.g70.pan",HUB="com.github.shariest.g70.carplayhub";
     private final Handler ui=new Handler();
     private LinearLayout body;
     private TextView stage,info,detail,retry,forget,toggle,usage;
@@ -84,6 +84,11 @@ public final class PanPanel extends Activity implements Runnable {
         body.removeAllViews();last=Wake.phone(this);
         LinearLayout top=row(66);
         label(top,"휴대폰 연결 설정",20,OtaFace.ICE,0,-1);
+        // Wi-Fi tethering is chosen in 내 앱, which holds the Wi-Fi permissions; opening its page changes nothing.
+        button(top,"Wi-Fi",96,DARK,new Runnable(){public void run(){
+            try{startActivity(new Intent().setClassName(HUB,HUB+".HubActivity").putExtra("page","wifi"));}
+            catch(RuntimeException e){Toast.makeText(PanPanel.this,"내 앱을 열 수 없습니다.",Toast.LENGTH_SHORT).show();}
+        }});
         button(top,"앱 업데이트",166,DARK,new Runnable(){public void run(){
             startActivity(new Intent(PanPanel.this,OtaScreen.class));
         }});

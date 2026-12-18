@@ -51,7 +51,7 @@ My Apps (`com.github.shariest.g70.carplayhub`)
 |---|---|
 | `INSTALL_PACKAGES` | [USB update](docs/USB_UPDATE.md): installs only the two apps, after you tap Install, when signature and hashes match |
 | `BLUETOOTH`, `BLUETOOTH_ADMIN` | Bluetooth pairing |
-| `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_NETWORK_STATE` | Wi-Fi in the Android utilities |
+| `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_NETWORK_STATE` | Wi-Fi in the Android utilities: the connection checks, and the Wi-Fi page (turns Wi-Fi on and joins the chosen network only on a tap; the password is stored in Android's Wi-Fi settings) |
 | `SYSTEM_ALERT_WINDOW`, `FOREGROUND_SERVICE` | Shortcut button |
 | `RECEIVE_BOOT_COMPLETED` | Restoring the shortcut after boot, if switched on |
 | `WRITE_EXTERNAL_STORAGE` | USB update, diagnostic files |

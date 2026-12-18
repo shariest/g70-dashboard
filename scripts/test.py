@@ -29,7 +29,7 @@ def main():
                ROOT / "shared/src/com/github/shariest/g70/vehicle/RoadAhead.java"]
     neon = ROOT / "apps/neondrive/src/com/github/shariest/g70/neondrive"
     sources += [neon / (name + ".java") for name in ("DriveSignals", "DriveModel", "HscanFrames", "CarPaint", "Theme", "SolarClock", "PixelFont")]
-    sources += [hub / (name + ".java") for name in ("RadioTrial", "BluetoothSession", "RebootRequest", "QuickEntryPolicy")]
+    sources += [hub / (name + ".java") for name in ("RadioTrial", "BluetoothSession", "RebootRequest", "QuickEntryPolicy", "WifiJoin")]
     tests = sorted((ROOT / "tests").glob("*Test.java"))
     sources += [ROOT / "shared/src/com/github/shariest/g70/diagnostics/ErrorLog.java", ROOT / "shared/src/com/github/shariest/g70/vehicle/DashboardPage.java", ROOT / "shared/src/com/github/shariest/g70/vehicle/HeaderClock.java",
                 ROOT / "shared/src/com/github/shariest/g70/vehicle/TaxiMeter.java"]

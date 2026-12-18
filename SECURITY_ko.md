@@ -51,7 +51,7 @@ G70 계기판 (`com.github.shariest.g70.dashboard`)
 |---|---|
 | `INSTALL_PACKAGES` | [USB 업데이트](docs/USB_UPDATE.md): 서명과 해시가 맞을 때 [설치]를 누른 뒤 두 앱만 설치 |
 | `BLUETOOTH`, `BLUETOOTH_ADMIN` | 블루투스 페어링 |
-| `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_NETWORK_STATE` | Android 도구의 Wi-Fi |
+| `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_NETWORK_STATE` | Android 도구의 Wi-Fi: 연결 점검, 그리고 Wi-Fi 연결(누를 때만 Wi-Fi를 켜고 고른 네트워크에 연결하며 비밀번호는 Android의 Wi-Fi 설정에 저장) |
 | `SYSTEM_ALERT_WINDOW`, `FOREGROUND_SERVICE` | 바로가기 버튼 |
 | `RECEIVE_BOOT_COMPLETED` | 켜 둔 경우 부팅 뒤 바로가기 복원 |
 | `WRITE_EXTERNAL_STORAGE` | USB 업데이트, 진단 파일 |

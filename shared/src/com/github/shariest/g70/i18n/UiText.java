@@ -107,8 +107,22 @@ public final class UiText {
         EN.put("V8 크로스플레인","V8 cross-plane");
         EN.put("V8 플랫플레인","V8 flat-plane");
         EN.put("VFD 등 9종 · 좌우 터치","9 incl. VFD · tap left/right");
+        EN.put("Wi-Fi 검색을 시작하지 못했습니다.","The Wi-Fi search could not start.");
+        EN.put("Wi-Fi 기능을 사용할 수 없습니다.","Wi-Fi is not available.");
+        EN.put("Wi-Fi 꺼짐","Wi-Fi off");
+        EN.put("Wi-Fi 끄기","Turn Wi-Fi off");
         EN.put("Wi-Fi 끄기 실패/시간 초과. 백업을 보존했습니다. 원상복구하세요.","Wi-Fi shutdown failed or timed out. Backup retained; restore the original settings.");
+        EN.put("Wi-Fi 끄기 요청이 거부되었습니다.","The request to turn Wi-Fi off was refused.");
+        EN.put("Wi-Fi 비밀번호","Wi-Fi password");
+        EN.put("Wi-Fi 비밀번호는 영문·숫자·기호 8~63자입니다.","A Wi-Fi password is 8 to 63 letters, digits or symbols.");
+        EN.put("Wi-Fi 상태 확인 불가","Wi-Fi state unavailable");
+        EN.put("Wi-Fi 연결","Wi-Fi");
+        EN.put("Wi-Fi 켜고 찾기","Turn Wi-Fi on and search");
+        EN.put("Wi-Fi 켜기 요청이 거부되었습니다. 이 내비에 Wi-Fi 장치가 없을 수 있습니다.","The request to turn Wi-Fi on was refused. This head unit may have no Wi-Fi device.");
+        EN.put("Wi-Fi 켜는 중","Turning Wi-Fi on");
+        EN.put("Wi-Fi 켜짐 · 연결 안 됨","Wi-Fi on · not connected");
         EN.put("Wi-Fi/AP 상태가 안정된 꺼짐/켜짐 상태가 아닙니다. 변경하지 않았습니다.","Wi-Fi/AP is not in a stable on/off state. No changes were made.");
+        EN.put("Wi-Fi가 켜지지 않았습니다. 이 내비에 Wi-Fi 장치가 없을 수 있습니다.","Wi-Fi did not turn on. This head unit may have no Wi-Fi device.");
         EN.put("e-LSD 수치","e-LSD value");
         EN.put("i30 PD 포팅에서 가져옴 · 실차 미확인","From the i30 PD port · not checked in the car");
         EN.put("i30 PD 포팅에서 가져옴 · 원작 차량에서 소리 확인","From the i30 PD port · heard in the original project's car");
@@ -268,6 +282,7 @@ public final class UiText {
         EN.put("네온 드라이브","Neon Drive");
         EN.put("네온 드라이브는 화면 위쪽 가운데, 다른 화면은 오른쪽 아래 · 누르면 다음 회전까지 숨김","Top centre on Neon Drive, bottom right elsewhere · tap to hide until the next turn");
         EN.put("네이비","Navy");
+        EN.put("네트워크를 저장하지 못했습니다.","The network could not be saved.");
         EN.put("노을","Sunset");
         EN.put("녹색 (구형)","Green (old)");
         EN.put("눌러서 G70 계기판과 앱 목록 열기","Tap to open G70 Dashboard and your app list");
@@ -424,6 +439,9 @@ public final class UiText {
         EN.put("블루투스 접근 권한을 확인할 수 없습니다.","Bluetooth access permission could not be confirmed.");
         EN.put("블루투스 켜짐","Bluetooth is on");
         EN.put("블루투스가 꺼져 있습니다.","Bluetooth is off.");
+        EN.put("비밀번호","Password");
+        EN.put("비밀번호 없음","No password");
+        EN.put("비밀번호를 입력하세요.","Enter the password.");
         EN.put("비상","Hazard");
         EN.put("비작동","Inactive");
         EN.put("빈차","Vacant");
@@ -544,6 +562,7 @@ public final class UiText {
         EN.put("시험 접속정보 보기","Show test credentials");
         EN.put("시험 중","Testing");
         EN.put("시험 핫스팟 켜기","Test hotspot");
+        EN.put("신호","Signal");
         EN.put("신호 단속","Red light camera");
         EN.put("신호 없음","No signal");
         EN.put("실시간","Live");
@@ -618,7 +637,12 @@ public final class UiText {
         EN.put("엔진 사운드는 받은 RPM·페달·부스트로","Engine sound: from rpm, pedal, boost");
         EN.put("엔진 회전수","Engine speed");
         EN.put("역대","All-time");
+        EN.put("연결","Join");
         EN.put("연결 점검","Connections");
+        EN.put("연결 중","Joining");
+        EN.put("연결되면 내비가 휴대폰 데이터를 쓸 수 있습니다. 계기판의 앱 업데이트는 블루투스 테더링으로만 받습니다.","Once joined, the head unit can use your phone's data. The dashboard's app update still comes over Bluetooth tethering only.");
+        EN.put("연결됨","Connected");
+        EN.put("연결하지 못했습니다. 비밀번호와 휴대폰 핫스팟을 확인하세요.","Could not join. Check the password and your phone's hotspot.");
         EN.put("연료","Fuel");
         EN.put("연료 잔량","Fuel level");
         EN.put("연속 커브 (오른쪽)","Curves ahead (right)");
@@ -691,6 +715,7 @@ public final class UiText {
         EN.put("이 글꼴을 열지 못했습니다","This font could not be opened");
         EN.put("이 기기는 페어링을 진행 중입니다.","This device is already pairing.");
         EN.put("이 기기에서 재시작 기능을 사용할 수 없습니다.","Restart is unavailable on this device.");
+        EN.put("이 보안 방식의 네트워크에는 연결할 수 없습니다.","This kind of network security is not supported.");
         EN.put("이 시스템에서 바로가기 서비스를 시작할 수 없습니다.","This system cannot start the shortcut service.");
         EN.put("이 차의 순정 내비를 고쳐 설치합니다. 내비 데이터를 먼저 백업하고, 설치하는 동안 내비가 잠시 다시 시작됩니다. 원래대로로 되돌릴 수 있습니다.","Patches and installs this car's factory navigation. Its data is backed up first, and the navigation restarts briefly. Restore factory undoes it.");
         EN.put("이 헤드유닛용 업데이트가 아닙니다. 제네시스 G70용 파일을 받으세요.","This update is not for this head unit. Get the Genesis G70 file.");
@@ -769,11 +794,13 @@ public final class UiText {
         EN.put("종가속","Longitudinal G");
         EN.put("좌","Left");
         EN.put("좌 방향지시등","Left turn signal");
+        EN.put("주변 Wi-Fi 찾는 중","Searching for Wi-Fi");
         EN.put("주변 기기 검색","Find nearby devices");
         EN.put("주변 기기 검색 중","Searching for nearby devices");
         EN.put("주변 기기 검색을 누르고 연결할 기기를 페어링 모드로 켜주세요.","Tap Find nearby devices and put the device into pairing mode.");
         EN.put("주변 기기를 검색합니다.","Searching for nearby devices.");
         EN.put("주변에 사람이나 다른 차량이 없는지 먼저 살펴보세요.","Check that the area is clear of people and other vehicles.");
+        EN.put("주변에서 Wi-Fi를 찾지 못했습니다. 휴대폰 핫스팟을 켜고 다시 찾으세요.","No Wi-Fi found nearby. Turn on your phone's hotspot and search again.");
         EN.put("주차 브레이크","Parking brake");
         EN.put("주행","Hired");
         EN.put("주행 / Drive","Drive");
@@ -800,6 +827,7 @@ public final class UiText {
         EN.put("지금 화면의 글꼴과 같습니다","Same as the font on screen now");
         EN.put("지불","Pay");
         EN.put("지우기","Clear");
+        EN.put("지원 안 함","Not supported");
         EN.put("직렬 4기통 터보","Inline-4 turbo");
         EN.put("직렬 6기통 터보","Inline-6 turbo");
         EN.put("직전 코너 최대 횡가속","Last corner's peak lateral G");
@@ -821,6 +849,7 @@ public final class UiText {
         EN.put("창을 끌어 놓으면 크기 조절","Drag and release to resize");
         EN.put("창을 끌어 크기·항목 조절","Drag to resize or switch data");
         EN.put("창을 누르면 계기판, 길게 누르면 내 앱, 끌면 이동","Tap the window for the dashboard, hold for My Apps, drag to move");
+        EN.put("찾은 네트워크","Networks found");
         EN.put("처리 실패: ","Operation failed: ");
         EN.put("처리 중입니다. 완료될 때까지 기다려 주세요.","Working. Please wait until this finishes.");
         EN.put("처음 설치했다면 실행 바로가기를 설정하세요. 순정 홈에는 앱이 자동으로 추가되지 않습니다.","After first installation, set up Quick entry. The factory home screen does not add this app automatically.");
@@ -975,6 +1004,8 @@ public final class UiText {
         EN.put("후진","Reverse");
         EN.put("후진 중이거나 RPM이 없으면 조용합니다","Silent in reverse or without rpm");
         EN.put("휠 속도","Wheel speed");
+        EN.put("휴대폰 핫스팟을 켜고 ‘Wi-Fi 켜고 찾기’를 누르세요.","Turn on your phone's hotspot, then press ‘Turn Wi-Fi on and search’.");
+        EN.put("휴대폰의 Wi-Fi 핫스팟(테더링)에 연결합니다. 이 내비에 Wi-Fi 장치가 있는지는 확인되지 않았습니다. 없으면 켜기에서 실패합니다. 정차 상태에서 사용하세요.","Joins your phone's Wi-Fi hotspot (tethering). Whether this head unit has a Wi-Fi device is not confirmed: without one, turning Wi-Fi on fails. Use it while parked.");
         EN.put("흡기","Intake");
         EN.put("흡기 온도","Intake temperature");
         EN.put("흰색","White");

@@ -68,9 +68,10 @@ public final class OtaCheck {
         for(final int pos:new int[]{0,8,25,30,67,508,741})rejects(new Attempt(){public void run()throws Exception{
             byte[] bad=prefix.clone();bad[pos]^=1;parse(bad);
         }});
-        final String cdn="https://release-assets.githubusercontent.com/github-production-release-asset/1499236154/41c533fe-9cce-4819-b5a6-f63d69ea15a5?token=test";
+        // the address GitHub gave for this repository's v0.0.3 bundle, written out so the check does not just repeat REPO_ID
+        final String cdn="https://release-assets.githubusercontent.com/github-production-release-asset/1500003345/fd4146bf-d248-4647-bf29-8a57a7de0a08?token=test";
         ReleaseHttp.asset(cdn);
-        for(final String bad:new String[]{cdn.replace("https","http"),cdn.replace("1499236154","0"),
+        for(final String bad:new String[]{cdn.replace("https","http"),cdn.replace("1500003345","0"),cdn.replace("1500003345","1499236154"),
             cdn.replace(".com/",".com.evil/"),cdn.replace(".com/",".com@evil/"),cdn+"#test",cdn+"\n"})
             rejects(new Attempt(){public void run()throws Exception{ReleaseHttp.asset(bad);}});
         assert ReleaseHttp.version(ReleaseHttp.BASE+"download/v1.18.1"+ReleaseHttp.ASSET).equals("1.18.1");

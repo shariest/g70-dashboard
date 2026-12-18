@@ -10,6 +10,9 @@ final class ReleaseHttp implements Source {
     // Genesis G70 fork: updates come from the fork's releases, signed with the fork's update key (UsbUpdateKey).
     static final String BASE="https://github.com/shariest/g70-dashboard/releases/";
     static final String ASSET="/g70-usb-update.zip";
+    // The number GitHub puts in every release file address of BASE's repository (gh api repos/shariest/g70-dashboard -q .id).
+    // A re-created repository gets a new one: change it together with BASE, or every download ends in HOST.
+    static final String REPO_ID="1500003345";
     interface Route {
         boolean valid();
         List<String> binding();
@@ -43,7 +46,7 @@ final class ReleaseHttp implements Source {
         need(location!=null&&location.length()<8192&&location.matches("[!-~]+")&&location.indexOf('\\')<0,"HOST");
         URL url=new URL(location);
         need("https".equals(url.getProtocol())&&"release-assets.githubusercontent.com".equals(url.getAuthority())
-            &&url.getRef()==null&&url.getPath().matches("/github-production-release-asset/1499236154/[a-fA-F0-9-]{36}"),"HOST");
+            &&url.getRef()==null&&url.getPath().matches("/github-production-release-asset/"+REPO_ID+"/[a-fA-F0-9-]{36}"),"HOST");
     }
     void probe(Stop stop)throws Exception{
         // Only validate the HTTPS redirect, without a second release download.

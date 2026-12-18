@@ -58,7 +58,8 @@ public final class PerformanceRenderer {
         }
         DialArt.plate(c,246,137,345,248,23,Theme.current().map(BLUE),0);
         DialArt.label(c,"GEAR",296,161,15,BG,90);
-        DialArt.label(c,valid(8)?Telemetry.gearLabel((int)number(8)):"—",296,232,87,BG,78);
+        // Show the selector (P/R/N) when there is no forward gear, instead of a bare dash that reads as a minus sign.
+        DialArt.label(c,Telemetry.gearText(valid(8)?number(8):Float.NaN,valid(Telemetry.GEAR_SELECTOR)?number(Telemetry.GEAR_SELECTOR):Float.NaN,VehicleProfile.active),296,232,87,BG,78);
     }
     private void temperatures(Canvas c){
         int[] ids={Telemetry.AMBIENT,Telemetry.INTAKE,2,1};

@@ -582,6 +582,13 @@ public class PerformancePreview {
       &&customLive.texts.contains("0.59 bar")&&customLive.texts.contains("90.0 °C")&&customLive.texts.contains("14.1 V")&&customLive.texts.contains("20 %"),
       "CUSTOM sample layout on G70 frames "+customLive.texts);
   customLive.write(args[0]+"/g70-custom.png");
+  // Genesis G70 fork: the PERFORMANCE gear box shows the selector (P/R/N) when there is no forward gear, not a dash.
+  PitRenderer g70Perf=new PitRenderer();g70Perf.setPerformancePage(true);
+  Canvas perfD=new Canvas(800,480);g70Perf.draw(perfD,800,480,false,g70Data,1000);
+  check(perfD.texts.contains("3"),"G70 performance shows the forward gear in D "+perfD.texts);
+  g70Data.hscanG70(0x1c,new byte[]{0,6,0,0,0,0,0,0},2000);   // selector to N: no forward gear
+  Canvas perfN=new Canvas(800,480);g70Perf.draw(perfN,800,480,false,g70Data,2000);
+  check(perfN.texts.contains("N"),"G70 performance shows N in neutral, not a dash "+perfN.texts);
   VehicleProfile.active=ownCar;DashboardPage.setCurrent(DashboardPage.OVERVIEW);
   System.out.println("PASS "+rendered+" performance renders, 4 existing page renders, 9 retro styles, 3 Apex panels and 3 tyre views");
  }

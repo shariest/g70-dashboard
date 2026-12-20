@@ -16,7 +16,8 @@ public final class BootReceiver extends BroadcastReceiver {
             Ota.verifyRestart(context);
         }
         // Genesis G70 fork: raw capture export for the phone app, and the dashboard opens by itself after boot.
-        if(intent!=null&&Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction()))context.startService(new Intent(context,BtExportService.class));
+        if(intent!=null&&(Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())||Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())))
+            context.startService(new Intent(context,BtExportService.class));
         if(intent!=null&&Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())
             &&com.github.shariest.g70.vehicle.VehicleProfile.active==com.github.shariest.g70.vehicle.VehicleProfile.G70)
             context.startActivity(new Intent(context,DashboardActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

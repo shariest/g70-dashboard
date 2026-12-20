@@ -30,11 +30,13 @@ import java.util.Locale;
 import java.util.UUID;
 
 /** One screen: pick the paired car once, start/stop a capture, drop markers, share the files,
- * and send a dashboard layout file to the car's CUSTOM tab. */
+ * send a dashboard layout file to the car's CUSTOM tab, and bring the dashboard up on the car's screen. */
 public final class CaptureActivity extends Activity {
     private static final int PERMISSIONS = 1, PICK_LAYOUT = 2, MAX_LAYOUT_BYTES = 8192;
     /** Must match BtExportService.LAYOUT in the car's dashboard app. */
     private static final UUID LAYOUT = UUID.fromString("41ca2032-dd23-4766-b86e-0ce85482037c");
+    /** Must match BtExportService.OPEN in the car's dashboard app. */
+    private static final UUID OPEN = UUID.fromString("9d0a4c0e-6f0b-4c57-8f2e-5b1d3f7a2c64");
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = new Runnable() { public void run() { render(); handler.postDelayed(this, 500); } };
     private TextView status;
@@ -56,6 +58,7 @@ public final class CaptureActivity extends Activity {
         status.setPadding(0, pad / 2, 0, pad);
         root.addView(title);
         root.addView(status);
+        button(root, "차량 계기판 열기", v -> openDashboard());
         device = button(root, "차량 선택", v -> chooseDevice());
         toggle = button(root, "캡처 시작", v -> toggle());
         mark = button(root, "지금 표시 (마커)", v -> startService(new Intent(this, CaptureService.class).setAction(CaptureService.ACTION_MARK)));
@@ -155,6 +158,33 @@ public final class CaptureActivity extends Activity {
             notice = "'근처 기기' 권한이 있어야 차와 연결할 수 있습니다.";
             render();
         }
+    }
+
+    private void openDashboard() {
+        if (!permitted(this::openDashboard)) return;
+        final String address = prefs().getString("address", null);
+        if (address == null) { chooseDevice(); return; }
+        notice = "계기판을 여는 중…";
+        render();
+        new Thread(() -> {
+            String outcome;
+            BluetoothSocket socket = null;
+            try {
+                BluetoothAdapter adapter = getSystemService(BluetoothManager.class).getAdapter();
+                if (adapter == null || !adapter.isEnabled()) throw new IOException("휴대폰 블루투스가 꺼져 있습니다");
+                socket = adapter.getRemoteDevice(address).createRfcommSocketToServiceRecord(OPEN);
+                socket.connect();
+                InputStream in = socket.getInputStream();
+                outcome = in.read() == 'O' && in.read() == 'K' ? "차량 화면에 계기판을 열었습니다." : "차의 응답을 받지 못했습니다. 차량 화면을 확인해 주세요.";
+            } catch (IOException | RuntimeException failed) {
+                outcome = "열지 못했습니다: " + (failed.getMessage() == null ? failed.getClass().getSimpleName() : failed.getMessage())
+                    + "\n차 시동과 블루투스 연결, 차의 계기판 앱이 0.0.8 이상인지 확인해 주세요.";
+            } finally {
+                if (socket != null) try { socket.close(); } catch (IOException ignored) { }
+            }
+            final String shown = outcome;
+            runOnUiThread(() -> { notice = shown; render(); });
+        }, "g70-open").start();
     }
 
     private void pickLayout() {

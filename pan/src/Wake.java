@@ -44,6 +44,8 @@ public final class Wake extends BroadcastReceiver {
     public void onReceive(Context c,Intent i){
         if(i==null)return;
         String action=i.getAction();
+        // Genesis G70 fork: a phone has connected, so the sockets it may use (capture, layout, open) must be listening.
+        if(BluetoothDevice.ACTION_ACL_CONNECTED.equals(action))c.startService(new Intent(c,BtExportService.class));
         if(BluetoothDevice.ACTION_ACL_CONNECTED.equals(action))
             AutoPan.wake((BluetoothDevice)i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE));
         if("android.intent.action.QUICKBOOT_POWERON".equals(action))WebSession.ensure(c);

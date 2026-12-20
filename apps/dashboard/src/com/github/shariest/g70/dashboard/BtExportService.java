@@ -23,15 +23,17 @@ import java.util.UUID;
  * the phone closes the socket. Output only: bytes from the phone are read and discarded, so
  * nothing the phone sends can reach the vehicle. One client at a time.
  * A second socket, {@link #LAYOUT}, accepts one thing only: a CUSTOM dashboard layout ({@link LayoutUpload}),
- * which is validated and stored as display settings. It is never executed and never forwarded to the vehicle. */
+ * which is validated and stored as display settings. It is never executed and never forwarded to the vehicle.
+ * A third socket, {@link #OPEN}, brings the dashboard to the screen when a bonded phone connects; nothing is read from it. */
 public final class BtExportService extends Service {
     static final UUID SERVICE = UUID.fromString("f696ba82-3da4-474b-ba58-ecaef925279b");
     static final UUID LAYOUT = UUID.fromString("41ca2032-dd23-4766-b86e-0ce85482037c");
+    static final UUID OPEN = UUID.fromString("9d0a4c0e-6f0b-4c57-8f2e-5b1d3f7a2c64");
     private static final String TAG = "G70BtExport";
     private volatile boolean running;
-    private volatile BluetoothServerSocket listening, layoutListening;
+    private volatile BluetoothServerSocket listening, layoutListening, openListening;
     private volatile ExportPipe current;
-    private Thread server, layoutServer;
+    private Thread server, layoutServer, openServer;
 
     public IBinder onBind(Intent intent) { return null; }
 
@@ -41,9 +43,12 @@ public final class BtExportService extends Service {
             server = new Thread(new Runnable() { public void run() { serve(); } }, "g70-bt-export");
             server.setDaemon(true);
             server.start();
-            layoutServer = new Thread(new Runnable() { public void run() { receiveLayouts(); } }, "g70-bt-layout");
+            layoutServer = new Thread(new Runnable() { public void run() { receive(false); } }, "g70-bt-layout");
             layoutServer.setDaemon(true);
             layoutServer.start();
+            openServer = new Thread(new Runnable() { public void run() { receive(true); } }, "g70-bt-open");
+            openServer.setDaemon(true);
+            openServer.start();
         }
         return START_STICKY;
     }
@@ -52,10 +57,12 @@ public final class BtExportService extends Service {
         running = false;
         close(listening);
         close(layoutListening);
+        close(openListening);
         ExportPipe pipe = current;
         if (pipe != null) pipe.close();
         if (server != null) server.interrupt();
         if (layoutServer != null) layoutServer.interrupt();
+        if (openServer != null) openServer.interrupt();
         super.onDestroy();
     }
 
@@ -83,23 +90,42 @@ public final class BtExportService extends Service {
         }
     }
 
-    private void receiveLayouts() {
+    /** open: the socket that shows the dashboard; otherwise the layout upload socket. */
+    private void receive(boolean open) {
         while (running) {
             BluetoothServerSocket socket = null;
             try {
                 BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
                 if (adapter == null || !adapter.isEnabled()) throw new IOException("bluetooth off");
-                socket = adapter.listenUsingRfcommWithServiceRecord("G70 dashboard upload", LAYOUT);
-                layoutListening = socket;
-                Log.i(TAG, "listening for layouts " + LAYOUT);
-                while (running) receiveLayout(socket.accept());
+                socket = adapter.listenUsingRfcommWithServiceRecord(open ? "G70 dashboard open" : "G70 dashboard upload", open ? OPEN : LAYOUT);
+                if (open) openListening = socket; else layoutListening = socket;
+                Log.i(TAG, "listening for " + (open ? "open " + OPEN : "layouts " + LAYOUT));
+                while (running) {
+                    BluetoothSocket client = socket.accept();
+                    if (open) openDashboard(client); else receiveLayout(client);
+                }
             } catch (IOException failed) {
-                if (running) Log.w(TAG, "layout server: " + failed.getMessage());
+                if (running) Log.w(TAG, (open ? "open" : "layout") + " server: " + failed.getMessage());
             } finally {
                 close(socket);
-                layoutListening = null;
+                if (open) openListening = null; else layoutListening = null;
             }
             if (!pause(5000)) return;
+        }
+    }
+
+    /** The connection itself is the request: only a phone bonded with the head unit can make it, and it only shows a screen. */
+    private void openDashboard(BluetoothSocket client) {
+        try {
+            startActivity(new Intent(this, DashboardActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            client.getOutputStream().write("OK\n".getBytes("UTF-8"));
+            client.getOutputStream().flush();
+            Log.i(TAG, "dashboard opened for the phone");
+            pause(1000); // Let the phone read the answer before the socket goes.
+        } catch (IOException | RuntimeException failed) {
+            Log.w(TAG, "open: " + failed.getMessage());
+        } finally {
+            close(client);
         }
     }
 

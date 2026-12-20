@@ -2,9 +2,13 @@
 
 **English** | [한국어](README_ko.md)
 
+<img src="docs/images/g70/in-car-performance.jpg" alt="G70 Dashboard on the car's screen: the Performance page while driving" width="100%">
+
+The Performance page on the test car's head unit, photographed while driving on 2026-12-20.
+
 A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for the factory head unit of the Korean-market 2019 Genesis G70 2.0T (Standard Gen5, product `ik19_kr`). It only reads data the car already sends to the head unit and sends nothing to the car. Not an official Genesis or Hyundai app.
 
-> **Version 0.0.8.** Both apps were installed and run on the test car, and the oil, intake, coolant and outside temperatures, the gear and the tyre pressures were seen on its screen; the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
+> **Version 0.1.0.** Both apps were installed and run on the test car, and the oil, intake, coolant and outside temperatures, the gear and the tyre pressures were seen on its screen; the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
 
 [Install](#install) · [G70 guide](docs/G70.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md) · [Releases](https://github.com/shariest/g70-dashboard/releases/latest)
 
@@ -32,7 +36,7 @@ There are 24 screens: the original project's 22, described in its [README](https
 | Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, oil temperature, intake air temperature, outside temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, tyre pressure, intake pressure (boost), road speed |
 | Not found yet (shown as a dash) | Tyre temperature, fuel level, engine load, drive mode, door and lamp state |
 
-Readings were checked against captures from one car. Performance shows the outside temperature in 0.5 °C steps or “No signal” if unavailable. The intake air temperature has no cluster figure to compare with and read 4–6 °C above an OBD scanner. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
+Readings were checked against captures from one car. Performance shows the outside temperature in 0.5 °C steps or “No signal” if unavailable. The intake air temperature has no cluster figure to compare with and read 4–6 °C above an OBD scanner. The road speed reads a little differently from the car; no correction is applied yet. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
 
 ## Install
 
@@ -49,6 +53,14 @@ Readings were checked against captures from one car. Performance shows the outsi
 3. Connect the front multibox USB port to the computer with an A-to-A data link and press Install. Without an A-to-A cable, a USB A-to-C cable plus a USB-C (female) to USB-A (male) adapter does the same ([cable, Korean](INSTALL.md#usb-케이블)). The installers install only on a device that is `ik19_kr` with API 17.
 
 Step by step, uninstalling and troubleshooting (Korean): [INSTALL.md](INSTALL.md)
+
+## Using it
+
+- **After starting the car:** when the car has been off for a long while, the dashboard opens by itself again (reported by the test car's user).
+- **After pressing MAP or NAV:** once the factory navigation takes the screen, the dashboard does not come back by itself.
+- **To bring it back:** with the phone connected to the car over Bluetooth, try **차량 계기판 열기** ("open the car's dashboard") in the **G70 Capture** phone app. It needs dashboard 0.0.8 or later and G70 Capture 1.1 or later (`G70-Capture.apk` from the release, Android 10+), with the car chosen once in the app.
+
+Opening from the phone has not yet been confirmed between a car and a phone. If nothing opens, read the message the app shows. Details: [G70 guide](docs/G70.md#capture-a-drive-on-a-phone).
 
 ## Updates
 

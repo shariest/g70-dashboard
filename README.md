@@ -4,7 +4,7 @@
 
 A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for the factory head unit of the Korean-market 2019 Genesis G70 2.0T (Standard Gen5, product `ik19_kr`). It only reads data the car already sends to the head unit and sends nothing to the car. Not an official Genesis or Hyundai app.
 
-> **Version 0.0.6.** We tested the new temperature and gear displays on a PC. Both apps ran on the test car in 0.0.5, but the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
+> **Version 0.0.7.** Both apps were installed and run on the test car, and the oil, intake, coolant and outside temperatures, the gear and the tyre pressures were seen on its screen; the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
 
 [Install](#install) · [G70 guide](docs/G70.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md) · [Releases](https://github.com/shariest/g70-dashboard/releases/latest)
 
@@ -29,10 +29,10 @@ There are 24 screens: the original project's 22, described in its [README](https
 
 | State | Readings |
 | --- | --- |
-| Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, oil temperature, outside temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, intake pressure (boost), road speed |
-| Not found yet (shown as a dash) | Tyre pressure and temperature, intake temperature, fuel level, engine load, drive mode, door and lamp state |
+| Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, oil temperature, intake air temperature, outside temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, tyre pressure, intake pressure (boost), road speed |
+| Not found yet (shown as a dash) | Tyre temperature, fuel level, engine load, drive mode, door and lamp state |
 
-Readings were checked against captures from one car. Performance shows the outside temperature in 0.5 °C steps or “No signal” if unavailable. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
+Readings were checked against captures from one car. Performance shows the outside temperature in 0.5 °C steps or “No signal” if unavailable. The intake air temperature has no cluster figure to compare with and read 4–6 °C above an OBD scanner. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
 
 ## Install
 

@@ -73,6 +73,10 @@ public final class HscanTelemetryTest {
         g.hscanG70(0x10,hex("00 00 b0 2f b4 00 56 64"),9150);equal(g,1,95,9150);
         g.hscanG70(0x10,hex("00 00 80 2f 78 80 77 a8"),9151);equal(g,1,50,9151);
         g.hscanG70(0x10,hex("00 00 b0 2f ff 00 56 64"),9152);check(!g.sample(1,9152).valid,"oil temperature sentinel");
+        // EMS15, captured 2026-12-20.
+        check(!Telemetry.noSource(Telemetry.INTAKE),"G70 offers intake temperature");
+        g.hscanG70(0x0e,hex("00 00 8a 1f 13 08 69 01"),9160);equal(g,Telemetry.INTAKE,55.5f,9160);
+        g.hscanG70(0x0e,hex("00 00 ff 1f 13 08 69 01"),9161);check(!g.sample(Telemetry.INTAKE,9161).valid,"intake temperature sentinel");
         // FATC11, captured 2026-12-18. Byte 4 differs from the outside temperature in byte 3.
         g.hscanG70(0x16,hex("12 2b 25 56 54 20 00 3e"),9200);equal(g,Telemetry.AMBIENT,3,9200);
         g.hscanG70(0x16,hex("0b 2b 25 54 53 20 00 22"),9300);equal(g,Telemetry.AMBIENT,2,9300);

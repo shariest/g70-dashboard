@@ -25,7 +25,7 @@ public final class Telemetry {
     }
     /** What the G70 mapping fills (hscanG70), plus the speed callback. Everything else reads as a dash on that car. */
     private static final boolean[] G70_SOURCES=new boolean[GEAR_SELECTOR+1];
-    static{for(int s:new int[]{0,1,2,7,8,9,10,11,12,STEERING,AMBIENT,BOOST,BAT_VOLTAGE,STEERING_SPEED,GEAR_SELECTOR,TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR})G70_SOURCES[s]=true;}
+    static{for(int s:new int[]{0,1,2,7,8,9,10,11,12,STEERING,AMBIENT,BOOST,BAT_VOLTAGE,STEERING_SPEED,INTAKE,GEAR_SELECTOR,TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR})G70_SOURCES[s]=true;}
     public static final float CLUTCH_WARM=150,CLUTCH_HOT=180;
     public static int clutchLevel(float t){return Float.isNaN(t)?0:t>=CLUTCH_HOT?2:t>=CLUTCH_WARM?1:0;}
     /** GPS speed calibration factor of the i30 PD build; always 1 here. */
@@ -275,6 +275,7 @@ public final class Telemetry {
      * 0x0b = EMS11: bytes 2..3 LE x0.25 engine rpm. 0x0c = EMS12: byte 6 accelerator pedal, byte 1 coolant.
      * 0x15 = ESP12: lateral and longitudinal acceleration, brake pressure. 0x18 (5 bytes) = SAS11: steering.
      * 0x1c byte 1 low nibble = lever (P0 R7 N6 D5 manual 12); 0x1e byte 2 high nibble = current gear.
+     * 0x0e = EMS15: byte 2 x0.75-48 intake air temperature.
      * 0x10 = EMS19: byte 4 x0.75-40 engine oil temperature.
      * 0x0d byte 3 x0.1 = battery voltage. 0x13 byte 4 = intake manifold pressure in kPa.
      * 0x1d bytes 5..6 are turbine speed (0 in gear on the brake), not engine rpm, and are not read.
@@ -307,6 +308,10 @@ public final class Telemetry {
             for(byte v:b){xor^=v;if(v!=0)blank=false;}
             put(AMBIENT,raw*0.5f-40,!blank&&xor==0&&raw<=200,now);
             return;
+        }
+        if(funcLow==0x0e){
+            // EMS15 IntAirTemp. No cluster figure to compare with; read 4..6 °C above an OBD scanner on 2026-12-16 (docs/G70.md).
+            int raw=b[2]&255;put(INTAKE,raw*0.75f-48,raw!=255,now);return;
         }
         if(funcLow==0x10){
             // EMS19 CR_Ems_EngOilTemp. Read 95.0 °C against the cluster's 95 on 2026-12-20; 47 → 99 °C over the 2026-12-16 warm-up.

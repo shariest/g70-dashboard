@@ -54,7 +54,7 @@ final class HscanFrameDecoder {
         offset = 11;
         for (int i = 0; i < count; i++) {
             int function = frame[offset++] & 255, size = frame[offset++] & 255;
-            if (g70 ? ((function == 0x0b || function == 0x0c || function == 0x0d || function == 0x10 || function == 0x13 || function == 0x15
+            if (g70 ? ((function == 0x0b || function == 0x0c || function == 0x0d || function == 0x0e || function == 0x10 || function == 0x13 || function == 0x15
                     || function == 0x16 || function == 0x1c || function == 0x1e) && size == 8) || (function == 0x18 && size == 5)
                     || (function == 0x1f && size == 6)
                     || com.github.shariest.g70.vehicle.Telemetry.g70Body(function)

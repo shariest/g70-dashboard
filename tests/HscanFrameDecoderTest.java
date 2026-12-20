@@ -80,7 +80,7 @@ public final class HscanFrameDecoderTest {
         g70.accept(frame(0x18, new byte[8]), 0, 264, 2);
         g70.accept(frame(0x16, new byte[7]), 0, 264, 2);
         check(g70Count[0] == 0, "Veloster N codes, turbine speed and wrong sizes ignored by the G70 decoder");
-        int[] functions = {0x0b, 0x0c, 0x0d, 0x13, 0x15, 0x16, 0x18, 0x1c, 0x1e};
+        int[] functions = {0x0b, 0x0c, 0x0d, 0x10, 0x13, 0x15, 0x16, 0x18, 0x1c, 0x1e};
         for (int function : functions)
             g70.accept(frame(function, new byte[function == 0x18 ? 5 : 8]), 0, 264, 2);
         check(g70Count[0] == functions.length, "G70 allowlist");

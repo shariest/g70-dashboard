@@ -69,6 +69,10 @@ public final class HscanTelemetryTest {
         for(int i=0;i<4;i++)equal(g,Telemetry.TPMS_FL+i,psi[i],9100);
         g.hscanG70(0x1f,hex("00 00 ff ff ff ff"),9101);check(!g.sample(Telemetry.TPMS_FL,9101).valid&&!g.sample(Telemetry.TPMS_RR,9101).valid,"G70 TPMS absent flag withholds all four");
         g.hscanG70(0x1f,hex("00 01 ff 23 23 24"),9102);check(!g.sample(Telemetry.TPMS_FL,9102).valid&&g.sample(Telemetry.TPMS_FR,9102).valid&&g.sample(Telemetry.TPMS_FR,9102).value==35,"G70 TPMS missing sensor withheld per wheel, others kept");
+        // EMS19, captured 2026-12-20 with the cluster at 95 °C, and cold on 2026-12-16.
+        g.hscanG70(0x10,hex("00 00 b0 2f b4 00 56 64"),9150);equal(g,1,95,9150);
+        g.hscanG70(0x10,hex("00 00 80 2f 78 80 77 a8"),9151);equal(g,1,50,9151);
+        g.hscanG70(0x10,hex("00 00 b0 2f ff 00 56 64"),9152);check(!g.sample(1,9152).valid,"oil temperature sentinel");
         // FATC11, captured 2026-12-18. Byte 4 differs from the outside temperature in byte 3.
         g.hscanG70(0x16,hex("12 2b 25 56 54 20 00 3e"),9200);equal(g,Telemetry.AMBIENT,3,9200);
         g.hscanG70(0x16,hex("0b 2b 25 54 53 20 00 22"),9300);equal(g,Telemetry.AMBIENT,2,9300);
@@ -87,7 +91,7 @@ public final class HscanTelemetryTest {
         g.hscanG70(0x16,new byte[8],9900);check(!g.sample(Telemetry.AMBIENT,9900).valid,"zero-filled FATC is not minus forty");
         g.hscanG70(0x16,hex("05 20 14 75 76 00 00 32"),9901);equal(g,Telemetry.AMBIENT,18.5f,9901);
         check(!g.sample(Telemetry.AMBIENT,9901+Telemetry.STALE_MS).valid,"G70 ambient expires");
-        check(!Telemetry.noSource(0)&&!Telemetry.noSource(Telemetry.GEAR_SELECTOR)&&!Telemetry.noSource(Telemetry.BOOST)&&Telemetry.noSource(1)&&!Telemetry.noSource(Telemetry.TPMS_FL)&&Telemetry.noSource(Telemetry.DRIVE_MODE)&&Telemetry.noSource(Telemetry.FUEL_LEVEL),"G70 offers only what it receives");
+        check(!Telemetry.noSource(0)&&!Telemetry.noSource(Telemetry.GEAR_SELECTOR)&&!Telemetry.noSource(Telemetry.BOOST)&&!Telemetry.noSource(1)&&!Telemetry.noSource(Telemetry.TPMS_FL)&&Telemetry.noSource(Telemetry.DRIVE_MODE)&&Telemetry.noSource(Telemetry.FUEL_LEVEL),"G70 offers only what it receives");
         // G70 body parts: nothing is mapped, so nothing opens; a row reads its part and goes shut with a silent feed.
         check(Telemetry.G70_BODY.length==0&&!Telemetry.g70Body(0x40),"no body bit is mapped until the car confirms one");
         g.hscanG70(0x40,hex("00 00 04 00 00 00 00 00"),10000);check(g.carBody(10000)==0,"an unmapped function opens nothing");

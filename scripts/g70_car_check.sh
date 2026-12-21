@@ -20,7 +20,7 @@ sh() { "${car[@]}" shell "$@" | tr -d '\r'; }
 
 if [[ "${1:-}" == "--logs" ]]; then
     out="${2:?file to write}"
-    "${car[@]}" logcat -d -v time | grep -E " [VDIWE]/(G70-PAN|NDashboard|VehicleDash|G70BtExport|AndroidRuntime)" > "$out" || true
+    "${car[@]}" logcat -d -v time | grep -E " [VDIWE]/(G70-PAN|NDashboard|VehicleDash|G70BtExport|BtPatch|PanService|AndroidRuntime)" > "$out" || true
     echo "saved $(wc -l < "$out" | tr -d ' ') lines to $out"
     exit 0
 fi

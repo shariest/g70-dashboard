@@ -90,7 +90,7 @@ class SecurityPolicyTest(unittest.TestCase):
 
     def test_native_pan_and_update_boundary(self):
         manifest = (ROOT / "apps/dashboard/AndroidManifest.xml").read_text()
-        for component in ("AutoPan", "PanPanel", "OtaScreen", "Wake"):
+        for component in ("AutoPan", "PanPanel", "OtaScreen", "BtPatchScreen", "Wake"):
             self.assertIn('name="com.github.shariest.g70.dashboard.' + component + '" android:exported="false"', manifest)
         native = list(java_files("pan/src"))
         self.assertEqual({p.name for p in native if "ProcessBuilder" in p.read_text()},

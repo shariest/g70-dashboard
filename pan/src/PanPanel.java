@@ -80,6 +80,7 @@ public final class PanPanel extends Activity implements Runnable {
     }
     public void onResume(){super.onResume();Wake.ensure(this);draw();run();}
     public void onPause(){ui.removeCallbacks(this);super.onPause();}
+    private void openPatch(){startActivity(new Intent(this,BtPatchScreen.class));}
     private void draw(){
         body.removeAllViews();last=Wake.phone(this);
         LinearLayout top=row(66);
@@ -89,7 +90,9 @@ public final class PanPanel extends Activity implements Runnable {
             try{startActivity(new Intent().setClassName(HUB,HUB+".HubActivity").putExtra("page","wifi"));}
             catch(RuntimeException e){Toast.makeText(PanPanel.this,"내 앱을 열 수 없습니다.",Toast.LENGTH_SHORT).show();}
         }});
-        button(top,"앱 업데이트",166,DARK,new Runnable(){public void run(){
+        // The factory Bluetooth has PAN switched off; the patch screen installs it and takes it back out.
+        button(top,"블루투스 패치",150,DARK,new Runnable(){public void run(){openPatch();}});
+        button(top,"앱 업데이트",140,DARK,new Runnable(){public void run(){
             startActivity(new Intent(PanPanel.this,OtaScreen.class));
         }});
         button(top,"닫기",104,DARK,new Runnable(){public void run(){finish();}});
@@ -129,7 +132,10 @@ public final class PanPanel extends Activity implements Runnable {
                     if(intent!=null)startActivity(intent);
                 }});
             }else if(adapter==null||!adapter.isEnabled())line("내비의 블루투스를 켠 뒤 다시 확인하세요.",19,OtaFace.AMBER,78);
-            else if(!AutoPan.supported(this))line("이 내비에서는 블루투스로 인터넷을 공유할 수 없습니다.",18,OtaFace.AMBER,78);
+            else if(!AutoPan.supported(this)){
+                line("순정 블루투스는 인터넷 공유(PAN)가 꺼져 있습니다. 블루투스 패치로 켤 수 있습니다.",18,OtaFace.AMBER,64);
+                button(row(70),"블루투스 패치 열기",0,OtaFace.ICE,new Runnable(){public void run(){openPatch();}});
+            }
             else{
                 Set<BluetoothDevice> paired=adapter.getBondedDevices();
                 if(paired==null||paired.isEmpty())line("순정 블루투스에서 휴대폰을 먼저 페어링하세요.",18,OtaFace.AMBER,78);

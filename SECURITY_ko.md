@@ -9,11 +9,11 @@
 
 ## 2. 다시 빌드해서 비교 (차량용 APK)
 ```sh
-git checkout v0.1.0
-python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --release v0.1.0
+git checkout v0.1.1
+python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --release v0.1.1
 ```
 
-`IDENTICAL`이 나오면 릴리스 설치기에 든 APK와 바이트까지 같습니다. 필요한 것은 JDK 17, Python 3, openssl, Android build-tools입니다. 0.1.0은 macOS에서 build-tools 35.0.0의 aapt2로 빌드했고, 다른 컴퓨터나 다른 버전의 aapt2에서 같은 바이트가 나오는지는 확인하지 못했습니다.
+`IDENTICAL`이 나오면 릴리스 설치기에 든 APK와 바이트까지 같습니다. 필요한 것은 JDK 17, Python 3, openssl, Android build-tools입니다. 0.1.1은 macOS에서 build-tools 35.0.0의 aapt2로 빌드했고, 다른 컴퓨터나 다른 버전의 aapt2에서 같은 바이트가 나오는지는 확인하지 못했습니다.
 
 ## 3. 앱이 하는 일
 

@@ -8,7 +8,7 @@ The Performance page on the test car's head unit, photographed while driving on 
 
 A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for the factory head unit of the Korean-market 2019 Genesis G70 2.0T (Standard Gen5, product `ik19_kr`). It only reads data the car already sends to the head unit and sends nothing to the car. Not an official Genesis or Hyundai app.
 
-> **Version 0.1.0.** Both apps were installed and run on the test car, and the oil, intake, coolant and outside temperatures, the gear and the tyre pressures were seen on its screen; the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
+> **Version 0.1.1.** Both apps were installed and run on the test car in 0.1.0, and the oil, intake, coolant and outside temperatures, the gear and the tyre pressures were seen on its screen; the Bluetooth patch added in 0.1.1, the phone link, USB and wireless update and Wi-Fi have not. The signal decoding was fitted to data captured on a real car. The [G70 guide](docs/G70.md) separates what was checked from what was not.
 
 [Install](#install) · [G70 guide](docs/G70.md) · [Documentation](docs/README.md) · [Security & verification](SECURITY.md) · [Releases](https://github.com/shariest/g70-dashboard/releases/latest)
 

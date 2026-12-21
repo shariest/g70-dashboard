@@ -94,7 +94,7 @@ final class TachoCluster extends ClusterKit {
         sector(c,4,40,fmt("%.0f",oil),"°C",(oil-40)/110,false,acc);
         // grid cells
         value(c,false,true,fmt("%.0f",v(Telemetry.AMBIENT)),"°C");
-        value(c,true,true,fmt("%.0f",v(Telemetry.BAT_SOC)),"%");
+        value(c,true,true,fmt("%.0f",v(Telemetry.noSource(Telemetry.BAT_SOC)?9:Telemetry.BAT_SOC)),"%");   // G70: no SOC; the accelerator
         value(c,false,false,fmt("%.1f",v(Telemetry.BAT_VOLTAGE)),"V");
         value(c,true,false,fmt("%.0f",v(Telemetry.STEERING_SPEED)),"°/s");
         // left middle: the downshift list on a 6MT; a DCT (paddles step one gear) shows its two clutch temperatures instead
@@ -102,6 +102,10 @@ final class TachoCluster extends ClusterKit {
             if(n==0)text(c,"—",63,214,26,MUT,Paint.Align.CENTER,num());
             for(int i=0;i<n;i++){float y=178+i*30;int col=tok[i]?GRN:INK[tg[i]];dot(c,32,y-7,9,col);bold(c,String.valueOf(tg[i]),32,y-1,14,BG,Paint.Align.CENTER);
                 text(c,Fmt.f("%,d",Math.round(tr[i]/50)*50),106,y,19,tok[i]?GRN:FG,Paint.Align.RIGHT,num());}
+        }else if(Telemetry.noSource(Telemetry.CLUTCH_ODD))for(int i=0;i<2;i++){float y=206+i*58;   // G70's automatic: no clutch temperatures; the lever and the steering angle
+            if(i==1)text(c,t("조향각"),26,y-30,12,MUT,Paint.Align.LEFT,Typeface.DEFAULT);   // the lever row sits under the block's own title
+            text(c,i==0?Tiles.text(Telemetry.GEAR_SELECTOR,s,st):fmt("%+.1f",v(Telemetry.STEERING)),88,y,28,FG,Paint.Align.RIGHT,num());
+            if(i==1)text(c,"°",91,y,11,MUT,Paint.Align.LEFT,Typeface.DEFAULT);
         }else for(int i=0;i<2;i++){float tc=v(i==0?Telemetry.CLUTCH_ODD:Telemetry.CLUTCH_EVEN),y=206+i*58;
             int col=Float.isNaN(tc)?MUT:tc>=Telemetry.CLUTCH_HOT?RED:tc>=Telemetry.CLUTCH_WARM?YEL:FG;
             text(c,t(i==0?"홀수단":"짝수단"),26,y-30,12,MUT,Paint.Align.LEFT,Typeface.DEFAULT);
@@ -140,8 +144,8 @@ final class TachoCluster extends ClusterKit {
         fill(c,0,0,W,H,BG);
         boolean mt=prof.trans==VehicleProfile.Trans.MT;
         cell(c,TL,false,true);cell(c,TL,true,true);cell(c,MID,false,false);cell(c,MID,true,false);cell(c,BL,false,true);cell(c,BL,true,true);
-        label(c,false,40,t("외기온"),acc);label(c,true,40,t("배터리 SOC"),acc);label(c,false,322,t("배터리"),acc);label(c,true,322,t("조향 속도"),acc);
-        bold(c,t(mt?"다운":"클러치"),26,148,13,acc,Paint.Align.LEFT);bold(c,t("페달"),W-98,148,13,acc,Paint.Align.LEFT);
+        label(c,false,40,t("외기온"),acc);label(c,true,40,t(Telemetry.noSource(Telemetry.BAT_SOC)?"스로틀":"배터리 SOC"),acc);label(c,false,322,t("배터리"),acc);label(c,true,322,t("조향 속도"),acc);
+        bold(c,t(mt?"다운":Telemetry.noSource(Telemetry.CLUTCH_ODD)?"변속 레버":"클러치"),26,148,13,acc,Paint.Align.LEFT);bold(c,t("페달"),W-98,148,13,acc,Paint.Align.LEFT);
         int bars=2;float bw=30,x0=W-112+8,gap=(82-bars*bw)/(bars-1);String[] names={"BRK","THR"};
         for(int i=0;i<bars;i++){float x=x0+i*(bw+gap);fill(c,x,158,x+bw,250,TRACK);text(c,names[i],x+bw/2,272,14,MUT,Paint.Align.CENTER,num());}
         sectorCell(c,184,220,t("부스트"),acc);sectorCell(c,320,356,t("냉각수"),acc);sectorCell(c,140,176,t("흡기"),acc);sectorCell(c,4,40,t("오일"),acc);

@@ -198,8 +198,9 @@ public final class PitRenderer {
     public void setOverviewLayout(OverviewLayout value){if(value!=null)overviewLayout=value;}
     private static final String[] PREFIX={"엔진 RPM","오일 온도","냉각수 온도","앞 왼쪽 휠","앞 오른쪽 휠","뒤 왼쪽 휠","뒤 오른쪽 휠","속도 km/h","현재 기어","스로틀 %","브레이크 압력 bar","횡가속","종가속","조향각","외기 온도","출력 (계산)","토크 (계산)","부스트 (계산)","앞 왼쪽 공기압","앞 오른쪽 공기압","뒤 왼쪽 공기압","뒤 오른쪽 공기압","TCS","ESC","ABS","배터리 SOC","배터리 전압","조향 속도","e-LSD 수치","흡기 온도"};
     private int index(String prefix){for(int i=0;i<PREFIX.length;i++)if(PREFIX[i].equals(prefix))return i;return -1;}
-    private String value(String prefix){int i=index(prefix);if(i<0||i>=samples.length||!samples[i].valid||Float.isNaN(samples[i].value)||Float.isInfinite(samples[i].value))return "—";
-        if(i==8)return Telemetry.gearLabel((int)samples[i].value);
+    private String value(String prefix){return value(index(prefix));}
+    private String value(int i){if(i==8||i>=PREFIX.length)return Tiles.text(i,samples,null);   // P / R / N from the lever, as on Performance; the lever itself
+        if(i<0||i>=samples.length||!samples[i].valid||Float.isNaN(samples[i].value)||Float.isInfinite(samples[i].value))return "—";
         return Fmt.f(i==0||i==7||(i>=Telemetry.TPMS_FL&&i<=Telemetry.BAT_SOC)||i==Telemetry.STEERING_SPEED?"%.0f":i==11||i==12?"%+.2f":i==13?"%+.1f":i==17||i==Telemetry.BAT_VOLTAGE?"%.2f":"%.1f",Telemetry.displayValue(i,samples[i].value));}
     private boolean changed(String prefix){int i=index(prefix);return i>=0&&i<samples.length&&samples[i].changed;}
     public void draw(Canvas c,int width,int height,boolean cluster,Telemetry model,long now){
@@ -525,7 +526,7 @@ public final class PitRenderer {
         int style=overviewLayout.style(i);
         float l=overviewLayout.left(i),t=overviewLayout.top(i),w=overviewLayout.width(i),x=l+w/2;
         String number=value(PREFIX[i]);
-        int ink=samples[i].valid?WHITE:MUTED;
+        int ink=!"—".equals(number)?WHITE:MUTED;
         if(i==9||i==10){
             int col=i==10?RED:BLUE;
             text(c,i==9?"THROTTLE":"BRAKE",l+14,t+22,12,MUTED,true);
@@ -551,7 +552,7 @@ public final class PitRenderer {
         centered(c,gear?"GEAR":"SPEED",x,t+30,14,gear?BLUE:MUTED,true);
         if(style==0)dial(c,i,x,t+87,gear?38:50,BLUE);
         int size=style==0?(gear?36:46):gear?78:86;
-        fittedCentered(c,number,x,t+86+size*.35f,size,style==0?(gear?52:78):w-16,gear&&samples[i].valid?BLUE:ink,true);
+        fittedCentered(c,number,x,t+86+size*.35f,size,style==0?(gear?52:78):w-16,gear&&ink==WHITE?BLUE:ink,true);
         if(!gear)centered(c,"km/h",x,t+142,14,MUTED,true);
         if(style==1)bar(c,i,l+13,t+(gear?134:149),w-26,4,BLUE);
     }
@@ -589,7 +590,7 @@ public final class PitRenderer {
         float start=l+(style==0?55:11);
         if(style==0)dial(c,i,l+29,t+51,17,BLUE);
         if(style==1)bar(c,i,l+11,t+67,w-22,4,BLUE);
-        String val=value(PREFIX[i]);
+        String val=value(i);
         paint.setTypeface(Typeface.DEFAULT_BOLD);paint.setTextSize(32);
         float size=32*Math.min(1,(ux-start-5)/Math.max(1,paint.measureText(val)));
         DialArt.label(c,val,(start+ux)/2,t+60,size+4,T(samples[i].valid?WHITE:MUTED),ux-start-6);
@@ -602,7 +603,7 @@ public final class PitRenderer {
             for(int n=0;n<4;n++){
                 float x=l+11+(n%2)*70,y=t+44+(n/2)*23;
                 text(c,CORNERS[n],x,y-2,11,MUTED,true);
-                fittedCentered(c,value(PREFIX[i+n]),x+40,y,20,38,WHITE,true);
+                fittedCentered(c,value(i+n),x+40,y,20,38,WHITE,true);
             }
         }else{
             for(int n=0;n<3;n++){

@@ -286,8 +286,9 @@ final class ApexCluster {
         if(!Float.isNaN(px)&&!Float.isNaN(v(Telemetry.BOOST)))dot(c,px,py,4,WHITE);
         for(int i=0;i<2;i++){
             float x=415+190*i;int id=i==0?Telemetry.POWER:Telemetry.TORQUE;
+            if(Telemetry.noSource(id))id=i==0?9:10;   // G70: no calculated power / torque; the pedals (temperatures are below)
             DialArt.plate(c,x,265,x+182,356,14,PLATE,EDGE);
-            float f=clamp(v(id)/(i==0?350:500));
+            float f=id==Telemetry.POWER||id==Telemetry.TORQUE?clamp(v(id)/(i==0?350:500)):clamp(Tiles.fraction(id,v(id)));
             for(int j=0;j<24;j++){
                 float x0=x+15+j*6.4f;
                 line(c,x0,351,x0+2,344,4,j/24f<f?ICE:EDGE);
@@ -350,8 +351,9 @@ final class ApexCluster {
         box(c,415,396,787,468,14,PLATE);
         line(c,600,406,600,458,1,EDGE);
         label(c,"배터리 전압",432,418,150);
-        label(c,"배터리 SOC",619,418,150);
+        boolean soc=!Telemetry.noSource(Telemetry.BAT_SOC);   // G70: no SOC; the lever instead
+        label(c,soc?"배터리 SOC":Telemetry.LABELS[Telemetry.GEAR_SELECTOR],619,418,150);
         text(c,fmt("%.2f",v(Telemetry.BAT_VOLTAGE))+" V",431,451,28,WHITE,154,Paint.Align.LEFT,true);
-        text(c,fmt("%.0f",v(Telemetry.BAT_SOC))+" %",618,451,28,WHITE,150,Paint.Align.LEFT,true);
+        text(c,soc?fmt("%.0f",v(Telemetry.BAT_SOC))+" %":Tiles.text(Telemetry.GEAR_SELECTOR,q,null),618,451,28,WHITE,150,Paint.Align.LEFT,true);
     }
 }

@@ -21,8 +21,8 @@ public final class DriveSignals {
     public static final long FRESH_MS = 1500;
     /** A turn lamp counts as blinking for this long after it was last lit. */
     public static final long BLINK_HOLD_MS = 1100;
-    /** Snapshot gear values besides 1..6. The last received gear is held when packets stop. */
-    public static final int GEAR_UNKNOWN = -1, GEAR_NEUTRAL = 0, GEAR_R = 10;
+    /** Snapshot gear values besides 1..8. The last received gear is held when packets stop. GEAR_P only on the G70 (follow). */
+    public static final int GEAR_UNKNOWN = -1, GEAR_NEUTRAL = 0, GEAR_R = 10, GEAR_P = 11;
 
     public static boolean accepts(int function, int size) {
         return (function == CGW1 && size == 8) || (function == CLU11 && size == 4)
@@ -71,6 +71,30 @@ public final class DriveSignals {
     private long records;
     private long gearAt = Long.MIN_VALUE;
     private int gearRaw, gearFlag, rearView = -1;
+    /** Genesis G70: there is no jsn_kr hscand stream, so the snapshot mirrors the dashboard's own decoded readings, the
+     *  values Performance shows (speed, accelerator, brake pressure, steering, gear and lever). Lamps, the brake switch
+     *  and the park brake are not decoded on that car and stay unknown. */
+    private com.github.shariest.g70.vehicle.Telemetry source;
+    private int lever = -1;
+    public synchronized void follow(com.github.shariest.g70.vehicle.Telemetry telemetry) { source = telemetry; }
+    public synchronized boolean follows() { return source != null; }
+    private float read(int signal, long now) {
+        com.github.shariest.g70.vehicle.Telemetry.Sample k = source.sample(signal, now);
+        return k.valid && !Float.isNaN(k.value) && !Float.isInfinite(k.value) ? k.value : Float.NaN;
+    }
+    /** Copies the Telemetry readings that are valid now; Telemetry's own staleness rule (the one Performance uses) decides. */
+    private void pull(long now) {
+        float speed = read(7, now), accel = read(9, now), bar = read(10, now), steer = read(com.github.shariest.g70.vehicle.Telemetry.STEERING, now);
+        float gear = read(8, now), sel = read(com.github.shariest.g70.vehicle.Telemetry.GEAR_SELECTOR, now);
+        boolean any = false;
+        if (!Float.isNaN(speed)) { speedKmh = speed; speedValid = true; mph = false; speedAt = now; any = true; }
+        if (!Float.isNaN(accel)) { pedal = Math.min(100f, accel); pedalAt = now; any = true; }
+        if (!Float.isNaN(bar)) { cylinder = bar; cylinderValid = true; cylinderAt = now; any = true; }
+        if (!Float.isNaN(steer)) { steerRaw = steer; steerAt = now; any = true; }   // raw SAS, positive = left, as SAS11 below
+        if (!Float.isNaN(gear)) { gearRaw = (int) gear; gearFlag = 0; gearAt = now; }
+        lever = Float.isNaN(sel) ? -1 : (int) sel;   // Telemetry.selectorLabel: 0 P, 1 R, 2 N, 3 D, 4 M
+        if (any) { records++; lastAt = now; }
+    }
 
     /**
      * OEM NModeListener.onNAddInfoReceived payload (19 or 40 bytes): byte 4 gear, byte 5 = 1 marks no valid
@@ -88,7 +112,7 @@ public final class DriveSignals {
 
     public synchronized void clear() {
         speedAt = pedalAt = brakeAt = cylinderAt = cgwAt = lastAt = leftOnAt = rightOnAt = steerAt = gearAt = Long.MIN_VALUE;
-        rearView = -1;
+        rearView = -1; lever = -1;
         records = 0;
     }
 
@@ -140,6 +164,7 @@ public final class DriveSignals {
     public synchronized Snapshot snapshot(long now) { return snapshot(now, new Snapshot()); }
 
     public synchronized Snapshot snapshot(long now, Snapshot s) {
+        if (source != null) pull(now);
         s.records = records;
         s.live = fresh(lastAt, now);
         s.speedKmh = fresh(speedAt, now) && speedValid ? speedKmh : Float.NaN;
@@ -166,6 +191,7 @@ public final class DriveSignals {
         if (rearView == 1 || rearView == 3) s.gear = GEAR_R;
         else if (gearAt == Long.MIN_VALUE) s.gear = GEAR_UNKNOWN;   // never received; afterwards hold the last gear
         else s.gear = gearRaw >= 1 && gearRaw <= 8 && gearFlag != 1 ? gearRaw : GEAR_NEUTRAL;
+        if (lever == 0) s.gear = GEAR_P; else if (lever == 1) s.gear = GEAR_R; else if (lever == 2) s.gear = GEAR_NEUTRAL;
         return s;
     }
 }

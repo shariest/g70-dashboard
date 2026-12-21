@@ -183,7 +183,10 @@ final class RetroCluster extends ClusterKit {
     private static final String[] WARN={"SHIFT","ABS","TCS OFF","ESC OFF","TPMS"};
     private final boolean[] warnOn=new boolean[WARN.length];
     private boolean[] warn(){warnOn[0]=shift();warnOn[1]=on(Telemetry.ABS);warnOn[2]=on(Telemetry.TCS);warnOn[3]=on(Telemetry.ESC);warnOn[4]=tpmsLow();return warnOn;}
-    private String power(){float x=v(Telemetry.POWER);return num(x,3);}
+    /** G70: no calculated power; the intake air temperature takes its readout and labels on every style. */
+    private static final boolean NO_POWER=Telemetry.noSource(Telemetry.POWER);
+    private static final String P_NAME=NO_POWER?"AIR":"POWER",P_UNIT=NO_POWER?"°C":"PS";
+    private String power(){float x=v(NO_POWER?Telemetry.INTAKE:Telemetry.POWER);return num(x,3);}
     /** Turn lamps lit this frame (VehicleDash: Neon Drive's hscand feed, the real lamp phase or a 0.75 s timer). */
     boolean turnL,turnR;
     /** Turn arrows: tips at lx (pointing left) and rx (pointing right); the unlit pair in the glass layer (ghost). */
@@ -323,7 +326,7 @@ final class RetroCluster extends ClusterKit {
         mono(c,"OIL",44,378,13,P_L,Paint.Align.LEFT);for(int i=0;i<12;i++)fill(c,92+i*8,366,98+i*8,380,i>=10?P_RG:P_GG);
         mono(c,"TEMP",206,378,13,P_L,Paint.Align.LEFT);for(int i=0;i<12;i++)fill(c,254+i*8,366,260+i*8,380,i>=9?P_RG:P_GG);
         mono(c,"BATT",44,406,13,P_L,Paint.Align.LEFT);seg7(c,"88.8",142,392,16,P_GG,0,false);mono(c,"V",148,406,13,P_L,Paint.Align.LEFT);
-        mono(c,"POWER",206,406,13,P_L,Paint.Align.LEFT);seg7(c,ghost(3),330,392,16,P_GG,0,false);mono(c,"PS",336,406,13,P_L,Paint.Align.LEFT);
+        mono(c,P_NAME,206,406,13,P_L,Paint.Align.LEFT);seg7(c,ghost(3),330,392,16,P_GG,0,false);mono(c,P_UNIT,336,406,13,P_L,Paint.Align.LEFT);
         mono(c,"RPM x1000",440,126,13,P_L,Paint.Align.LEFT);
         float max=rpmMax();
         for(int i=0;i<48;i++)podBar(c,i,zone((i+1)*max/48,P_GG,P_AG,P_RG));
@@ -389,7 +392,7 @@ final class RetroCluster extends ClusterKit {
         for(int i=0;i<40;i++)radial(c,A_TX,A_CY,84,106,arcDeg(i,40),6.5f,zone((i+1)*max/40,A_CG,A_OG,A_RG));
         for(int k=0;k*1000<=max;k++){float d=-125+k*1000/max*250;mono(c,String.valueOf(k),px(A_TX,122,d),py(A_CY,122,d)+5,15,k*1000>prof.redline?0xffa83a2c:A_L,Paint.Align.CENTER);}
         seg7(c,ghost(4),A_TX+53,A_CY-41,35,A_CG,0,false);mono(c,"RPM",A_TX,A_CY+9,13,A_L,Paint.Align.CENTER);
-        seg7(c,ghost(3),A_TX+19,A_CY+20,16,A_CG,0,false);mono(c,"PS",A_TX,A_CY+50,12,A_L,Paint.Align.CENTER);
+        seg7(c,ghost(3),A_TX+19,A_CY+20,16,A_CG,0,false);mono(c,P_UNIT,A_TX,A_CY+50,12,A_L,Paint.Align.CENTER);
         seg7(c,"8",417,A_CY+50,56,A_OG,0,false);mono(c,"GEAR",400,A_CY+134,12,A_L,Paint.Align.CENTER);
         for(int g=0;g<4;g++){
             for(int i=0;i<14;i++)radial(c,CG_X[g],CG_Y[g],36,54,cgDeg(g,i),4.4f,cgWarn(g,i)?A_RG:A_CG);
@@ -482,7 +485,9 @@ final class RetroCluster extends ClusterKit {
     // 3 LED 매트릭스: orange dot-matrix digits in a black window, rows of keys either side whose lamps light.
     private static final int L_O=0xffff7b1c,L_OG=0xff241106,L_R=0xffff3a2a,L_RG=0xff2a0a07,L_KT=0xffc6c1b9,L_OL=0xffb25d27;
     private static final String[] L_LEFT={"TCS","ESC","ABS","TPMS","WATER","OIL","BATT","SHIFT","BRAKE","LAUNCH"};
-    private static final String[] L_RIGHT={"OIL","WATER","AIR","VOLT","SOC","BOOST","OUT","PS","THR","BRK"};
+    private static final String[] L_RIGHT=Telemetry.noSource(Telemetry.BAT_SOC)   // G70: steering rate and angle where SOC and power sit
+        ?new String[]{"OIL","WATER","AIR","VOLT","RATE","BOOST","OUT","STEER","THR","BRK"}
+        :new String[]{"OIL","WATER","AIR","VOLT","SOC","BOOST","OUT","PS","THR","BRK"};
     private static float lkx(boolean right,int i){return (right?606:20)+(i%2)*90;}
     private static float lky(int i){return 66+(i/2)*56;}
     private void key0(Canvas c,float l,float t,String label){
@@ -521,13 +526,14 @@ final class RetroCluster extends ClusterKit {
         float vv=v(7),th=v(9);   // LAUNCH: standing (under 3 km/h) with the throttle past half
         boolean[] w={on(Telemetry.TCS),on(Telemetry.ESC),on(Telemetry.ABS),tpmsLow(),waterHot(),oilHot(),battLow(),shift(),braking(),!Float.isNaN(vv)&&vv<3&&!Float.isNaN(th)&&th>50};
         for(int i=0;i<10;i++)if(w[i]){float l=lkx(false,i),t=lky(i);round(c,l+30,t+31,l+54,t+36,2.5f,i==0||i==1||i==7||i==9?L_O:L_R);glowing=false;mono(c,L_LEFT[i],l+42,t+20,13,0xffe8ddd0,Paint.Align.CENTER);glowing=true;}
-        float[] val={v(1),v(2),v(Telemetry.INTAKE),v(Telemetry.BAT_VOLTAGE),v(Telemetry.BAT_SOC),v(Telemetry.BOOST),v(Telemetry.AMBIENT),v(Telemetry.POWER),v(9),v(10)};
+        boolean g70=Telemetry.noSource(Telemetry.BAT_SOC);
+        float[] val={v(1),v(2),v(Telemetry.INTAKE),v(Telemetry.BAT_VOLTAGE),v(g70?Telemetry.STEERING_SPEED:Telemetry.BAT_SOC),v(Telemetry.BOOST),v(Telemetry.AMBIENT),v(g70?Telemetry.STEERING:Telemetry.POWER),v(9),v(10)};
         for(int i=0;i<10;i++){
             float x=val[i];String s=i==3||i==5?oneDec(x):Float.isNaN(x)?"--":Integer.toString(Math.round(x));
             mono(c,s,lkx(true,i)+42,lky(i)+41,17,L_O,Paint.Align.CENTER);
         }
         float tq=v(Telemetry.TORQUE);
-        dm(c,right("TQ "+(Float.isNaN(tq)?"---":Integer.toString(Math.round(tq)))+" NM",11),230,370,5,4,0xff50e6ff,false);
+        dm(c,right(g70?"LEVER "+Tiles.text(Telemetry.GEAR_SELECTOR,s,st):"TQ "+(Float.isNaN(tq)?"---":Integer.toString(Math.round(tq)))+" NM",11),230,370,5,4,0xff50e6ff,false);
         String alarm=on(Telemetry.ABS)?"ABS":tpmsLow()?"TPMS LOW":waterHot()?"WATER HOT":oilHot()?"OIL HOT":battLow()?"BATT LOW":null;
         dm(c,right(alarm!=null?alarm:"BOOST "+oneDec(v(Telemetry.BOOST)),11),230,416,5,4,alarm!=null&&blink(now,1000)?L_R:0xff50e6ff,false);
         float lat=v(11),lon=v(12);
@@ -584,7 +590,7 @@ final class RetroCluster extends ClusterKit {
         for(int i=0;i<6;i++){float t=70+i*58;lampGlass(c,24,t,136,t+50,W_TILES[i],W_TILE_COL[i]);}
         for(int j=0;j<4;j++){mono(c,W_COLS[j],682+j*27,88,13,W_L,Paint.Align.CENTER);for(int i=0;i<18;i++)fill(c,672+j*27,380-i*16-12,692+j*27,380-i*16,dim(W_COL_COL[j]));}
         turns(c,170,630,446,12,W_GG,true);
-        mono(c,"POWER",350,452,12,W_L,Paint.Align.RIGHT);seg7(c,ghost(3),420,438,18,W_GG,0,false);mono(c,"PS",426,452,12,W_L,Paint.Align.LEFT);
+        mono(c,P_NAME,350,452,12,W_L,Paint.Align.RIGHT);seg7(c,ghost(3),420,438,18,W_GG,0,false);mono(c,P_UNIT,426,452,12,W_L,Paint.Align.LEFT);
     }
     private void rainbow(Canvas target){
         Canvas c=openScreen(target,RetroFascia.RAINBOW);
@@ -712,7 +718,7 @@ final class RetroCluster extends ClusterKit {
         }
         seg7(c,ghost(3),503,112,112,T_AG,0,false);mono(c,"km/h",400,256,16,T_L,Paint.Align.CENTER);
         mono(c,"GEAR",300,291,11,T_L,Paint.Align.LEFT);seg7(c,"8",332,296,62,T_YG,0,false);
-        mono(c,"POWER  PS",520,296,12,T_L,Paint.Align.RIGHT);seg7(c,ghost(3),520,302,20,T_AG,0,false);
+        mono(c,P_NAME+"  "+P_UNIT,520,296,12,T_L,Paint.Align.RIGHT);seg7(c,ghost(3),520,302,20,T_AG,0,false);
         mono(c,"BOOST",520,344,12,T_L,Paint.Align.RIGHT);seg7(c,"88.8",520,350,20,T_AG,0,false);
         float max=rpmMax();
         for(int i=0;i<T_N;i++){
@@ -781,7 +787,7 @@ final class RetroCluster extends ClusterKit {
         for(int i=0;i<16;i++){fill(c,374,404-i*16-11,392,404-i*16,i>=13?C_RG:C_GG);fill(c,408,404-i*16-11,426,404-i*16,i>=13?C_RG:C_GG);}
         turns(c,24,776,78,12,C_GG,true);
         for(int i=0;i<WARN.length;i++)bold(c,WARN[i],220+i*90,82,13,0xff734935,Paint.Align.CENTER);
-        mono(c,"POWER",372,446,12,C_L,Paint.Align.RIGHT);seg7(c,ghost(3),420,433,16,C_GG,0,false);mono(c,"PS",426,446,12,C_L,Paint.Align.LEFT);
+        mono(c,P_NAME,372,446,12,C_L,Paint.Align.RIGHT);seg7(c,ghost(3),420,433,16,C_GG,0,false);mono(c,P_UNIT,426,446,12,C_L,Paint.Align.LEFT);
     }
     private void circles(Canvas c){
         float v=v(7),rpm=v(0),max=rpmMax();

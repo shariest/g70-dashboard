@@ -16,25 +16,25 @@ A standalone dashboard, **G70 Dashboard**, and the app launcher **My Apps** for 
 
 ## Screens
 
-Drawn on a PC by the real screen code. Engine speed, pedal, steering angle, voltage and the like are one captured moment from the car; the road speed is an example value. Readings the G70 does not provide show a dash.
+Drawn on a PC by the real screen code (`scripts/g70_screens.py`). Every page gets the same moment of a drive in D, 4th gear, as G70 frames: the battery, outside air, oil and tyre frames were captured on the car, the rest are example values in the same layouts. Where a page had a reading the G70 does not send (calculated power and torque, battery SOC, TCS/ESC/ABS, the four wheel speeds), it shows one the G70 does send.
 
 <table>
 <tr><td width="50%"><img src="docs/images/g70/startup.png" alt="Startup" width="100%"><br><b>Startup</b></td><td width="50%"><img src="docs/images/g70/overview.png" alt="Overview" width="100%"><br><b>Overview</b></td></tr>
 <tr><td><img src="docs/images/g70/performance.png" alt="Performance, Marble White" width="100%"><br><b>Performance</b> · Marble White</td><td><img src="docs/images/g70/performance-blue.png" alt="Performance, Royal Blue" width="100%"><br><b>Performance</b> · tap the car to change its colour</td></tr>
-<tr><td><img src="docs/images/g70/mycar-3d.png" alt="My Car, the G70 3D model" width="100%"><br><b>My Car</b> · the 3D model, previewed by <code>scripts/car3d_g70.py</code> (not the head unit's renderer)</td><td><img src="docs/images/g70/race.png" alt="Race" width="100%"><br><b>Race</b></td></tr>
-<tr><td><img src="docs/images/g70/apex.png" alt="Apex" width="100%"><br><b>Apex</b></td><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td></tr>
-<tr><td><img src="docs/images/g70/gauges.png" alt="Gauges" width="100%"><br><b>Gauges</b></td><td><img src="docs/images/g70/tacho.png" alt="Tacho" width="100%"><br><b>Tacho</b></td></tr>
+<tr><td><img src="docs/images/g70/race.png" alt="Race" width="100%"><br><b>Race</b></td><td><img src="docs/images/g70/apex.png" alt="Apex" width="100%"><br><b>Apex</b></td></tr>
+<tr><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td><td><img src="docs/images/g70/gauges.png" alt="Gauges" width="100%"><br><b>Gauges</b></td></tr>
+<tr><td><img src="docs/images/g70/tacho.png" alt="Tacho" width="100%"><br><b>Tacho</b></td><td><img src="docs/images/g70/retro.png" alt="Retro, the VFD style" width="100%"><br><b>Retro</b> · the first of nine styles</td></tr>
 <tr><td><img src="docs/images/g70/g70-apex.png" alt="G70 APEX" width="100%"><br><b>G70 APEX</b> · this fork's page</td><td><img src="docs/images/g70/g70-custom.png" alt="CUSTOM with the sample layout" width="100%"><br><b>CUSTOM</b> · a layout sent from the phone (sample)</td></tr>
 </table>
 
-There are 24 screens: the original project's 22, described in its [README](https://github.com/reikop/veloster-n-dashboard#screens), plus this fork's **G70 APEX** and **CUSTOM** ([design and layout format, Korean](docs/DESIGN_ko.md)). The car is drawn as a G70 seen from above in one of six factory paints (Marble White, Racing Gray, Titanium Black, Royal Blue, Lapis Blue, Blazing Red); the choice is saved. My Car shows a 3D model of the G70 made for this fork, in the same paint; its doors and lamps are moved by hand and do not follow the car yet.
+A G70 offers 23 screens: the original project's 22, described in its [README](https://github.com/reikop/veloster-n-dashboard#screens), plus this fork's **G70 APEX** and **CUSTOM** ([design and layout format, Korean](docs/DESIGN_ko.md)), less the original's **My Car** (3D): the fork's own G70 model was too rough and was removed, and the original's Veloster N model is not a G70. The car is drawn as a G70 seen from above in one of six factory paints (Marble White, Racing Gray, Titanium Black, Royal Blue, Lapis Blue, Blazing Red); the choice is saved.
 
 ## Readings
 
 | State | Readings |
 | --- | --- |
 | Fitted to data captured on the car | Engine speed, accelerator pedal, coolant temperature, oil temperature, intake air temperature, outside temperature, brake pressure, lateral and longitudinal G, shift lever, current gear, steering angle, steering speed, battery voltage, tyre pressure, intake pressure (boost), road speed |
-| Not found yet (shown as a dash) | Tyre temperature, fuel level, engine load, drive mode, door and lamp state |
+| Not found yet (left off the screens) | Tyre temperature, fuel level, engine load, drive mode, door and lamp state |
 
 Readings were checked against captures from one car. Performance shows the outside temperature in 0.5 °C steps or “No signal” if unavailable. The intake air temperature has no cluster figure to compare with and read 4–6 °C above an OBD scanner. The road speed reads a little differently from the car; no correction is applied yet. The sign of the G readings and the pedal ratio while driving are unchecked. Evidence and byte positions: [signal map](docs/G70.md). No guessed value is displayed.
 

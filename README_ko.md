@@ -16,25 +16,25 @@
 
 ## 화면
 
-PC에서 실제 화면 코드로 그린 그림입니다. 회전수·페달·조향각·전압 등은 차에서 캡처한 한순간의 값이고, 속도는 예시 값입니다. G70에서 받지 못하는 값은 "—"로 나옵니다.
+PC에서 실제 화면 코드로 그린 그림입니다(`scripts/g70_screens.py`). 모든 화면에 D 4단 주행의 같은 순간을 G70 프레임으로 넣었습니다. 배터리·외기·유온·타이어 공기압은 차에서 캡처한 프레임이고, 나머지는 같은 형식의 예시 값입니다. G70이 주지 않는 값(계산 출력·토크, 배터리 SOC, TCS/ESC/ABS, 바퀴별 휠 속도)이 있던 칸은 G70이 주는 값으로 바꿨습니다.
 
 <table>
 <tr><td width="50%"><img src="docs/images/g70/startup.png" alt="시동 화면" width="100%"><br><b>시동 화면</b></td><td width="50%"><img src="docs/images/g70/overview.png" alt="전체 조망" width="100%"><br><b>전체 조망</b></td></tr>
 <tr><td><img src="docs/images/g70/performance.png" alt="퍼포먼스, 마블 화이트" width="100%"><br><b>퍼포먼스</b> · 마블 화이트</td><td><img src="docs/images/g70/performance-blue.png" alt="퍼포먼스, 로열 블루" width="100%"><br><b>퍼포먼스</b> · 차를 누르면 색이 바뀝니다</td></tr>
-<tr><td><img src="docs/images/g70/mycar-3d.png" alt="내 차, G70 3D 모델" width="100%"><br><b>내 차</b> · 3D 모델. <code>scripts/car3d_g70.py</code>의 미리보기 그림(헤드유닛 렌더러가 아님)</td><td><img src="docs/images/g70/race.png" alt="레이스" width="100%"><br><b>레이스</b></td></tr>
-<tr><td><img src="docs/images/g70/apex.png" alt="에이펙스" width="100%"><br><b>에이펙스</b></td><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td></tr>
-<tr><td><img src="docs/images/g70/gauges.png" alt="게이지" width="100%"><br><b>게이지</b></td><td><img src="docs/images/g70/tacho.png" alt="타코" width="100%"><br><b>타코</b></td></tr>
+<tr><td><img src="docs/images/g70/race.png" alt="레이스" width="100%"><br><b>레이스</b></td><td><img src="docs/images/g70/apex.png" alt="에이펙스" width="100%"><br><b>에이펙스</b></td></tr>
+<tr><td><img src="docs/images/g70/f1.png" alt="F1" width="100%"><br><b>F1</b></td><td><img src="docs/images/g70/gauges.png" alt="게이지" width="100%"><br><b>게이지</b></td></tr>
+<tr><td><img src="docs/images/g70/tacho.png" alt="타코" width="100%"><br><b>타코</b></td><td><img src="docs/images/g70/retro.png" alt="레트로, VFD 스타일" width="100%"><br><b>레트로</b> · 9가지 중 첫 스타일</td></tr>
 <tr><td><img src="docs/images/g70/g70-apex.png" alt="G70 에이펙스" width="100%"><br><b>G70 에이펙스</b> · 이 포크의 화면</td><td><img src="docs/images/g70/g70-custom.png" alt="커스텀, 예시 레이아웃" width="100%"><br><b>커스텀</b> · 휴대폰에서 보낸 레이아웃(예시)</td></tr>
 </table>
 
-화면은 모두 24개입니다. 원작의 22개에 이 포크가 만든 **G70 에이펙스**와 **커스텀**을 더했습니다. 원작 화면 설명은 [원작 README](https://github.com/reikop/veloster-n-dashboard/blob/main/README_ko.md#화면)에, 두 화면의 구성과 커스텀 파일 형식은 [디자인 문서](docs/DESIGN_ko.md)에 있습니다. 차량 그림은 G70 탑뷰이며 마블 화이트, 레이싱 그레이, 타이타늄 블랙, 로열 블루, 라피스 블루, 블레이징 레드 여섯 색 중에서 고르면 저장됩니다. 내 차 화면은 이 포크가 직접 만든 G70 3D 모델을 같은 색으로 보여줍니다. 문과 램프는 손으로만 움직이고 실제 차 상태는 아직 따라가지 않습니다.
+G70에서 고를 수 있는 화면은 23개입니다. 원작의 22개에 이 포크가 만든 **G70 에이펙스**와 **커스텀**을 더하고, 원작의 **내 차**(3D)는 뺐습니다. 이 포크가 만든 G70 3D 모델은 완성도가 낮아 지웠고, 원작의 벨로스터 N 모델은 G70이 아니기 때문입니다. 원작 화면 설명은 [원작 README](https://github.com/reikop/veloster-n-dashboard/blob/main/README_ko.md#화면)에, 두 화면의 구성과 커스텀 파일 형식은 [디자인 문서](docs/DESIGN_ko.md)에 있습니다. 차량 그림은 G70 탑뷰이며 마블 화이트, 레이싱 그레이, 타이타늄 블랙, 로열 블루, 라피스 블루, 블레이징 레드 여섯 색 중에서 고르면 저장됩니다.
 
 ## 표시하는 값
 
 | 상태 | 값 |
 | --- | --- |
 | 차에서 캡처한 데이터로 맞춤 | 엔진 회전수, 가속 페달, 냉각수 온도, 유온, 흡기 온도, 외기 온도, 브레이크 압력, 가로·세로 G, 변속 레버, 현재 단수, 조향각, 조향 속도, 배터리 전압, 타이어 공기압, 흡기 압력(부스트), 차속 |
-| 아직 못 찾음 ("—"로 표시) | 타이어 온도, 연료량, 엔진 부하, 드라이브 모드, 문·램프 상태 |
+| 아직 못 찾음 (화면에 넣지 않음) | 타이어 온도, 연료량, 엔진 부하, 드라이브 모드, 문·램프 상태 |
 
 차 한 대의 캡처로 확인했습니다. 외기 온도는 0.5 °C 단위로 표시하며, 유효한 값이 없으면 퍼포먼스 화면에 “신호 없음”이 나옵니다. 흡기 온도는 순정 계기판에 비교할 값이 없고 OBD 스캐너보다 4–6 °C 높게 읽혔습니다. 차속은 차량 속도와 조금 다르게 나오며 아직 보정하지 않았습니다. 주행 중 G값의 부호와 페달 비율은 확인하지 못했습니다. 근거와 바이트 위치는 [신호 해석 현황](docs/G70_ko.md#신호-해석-현황)에 있습니다. 추측한 값은 표시하지 않습니다.
 

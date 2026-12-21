@@ -231,6 +231,7 @@ public final class ShowRenderer {
         cellLabel(c,12,y,260,h,"SPEED",fmt("%.0f",v(7)),"km/h",WHITE);
         String gear=Telemetry.gearText(v(8),v(Telemetry.GEAR_SELECTOR),prof);   // P/R/N and "—" like the other pages, never an invented N
         cellLabel(c,272,y,256,h,"GEAR",gear,"",accent);
+        if(Telemetry.noSource(Telemetry.DRIVE_MODE)){cellLabel(c,532,y,256,h,"LEVER",Tiles.text(Telemetry.GEAR_SELECTOR,s,null),"",accent);return;}   // G70: no drive mode signal
         float m=v(Telemetry.DRIVE_MODE);String mode=Float.isNaN(m)?"—":Telemetry.driveModeLabel((int)m);
         cellLabel(c,532,y,256,h,"DRIVE MODE",mode,"",accent);
     }

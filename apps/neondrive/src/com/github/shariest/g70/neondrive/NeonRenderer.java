@@ -741,6 +741,7 @@ public final class NeonRenderer {
      * 3-4 plane, mid-height; before any gear has been received the gate is dim. `right`/`bottom` bound the gate.
      */
     private void drawShiftPattern(Canvas c, float right, float bottom, int gear) {
+        if (gear == DriveSignals.GEAR_P) gear = DriveSignals.GEAR_NEUTRAL;   // the H gate has no P
         boolean known = gear != DriveSignals.GEAR_UNKNOWN;
         float colW = 22, gx1 = right - 6, gx0 = gx1 - colW * 3, top = bottom - 46, bot = bottom - 16, mid = (top + bot) / 2;
         float[] colX = {gx0, gx0 + colW, gx0 + colW * 2, gx1};
@@ -778,7 +779,7 @@ public final class NeonRenderer {
 
     /**
      * 8-speed DCT in the HUD style: P R N D letters with the current one lit and underlined, and while in
-     * drive the gear number (1..8) after the D. P is never lit (no park signal is decoded).
+     * drive the gear number (1..8) after the D. P lights only on the G70, whose lever is decoded.
      */
     private void drawDctGear(Canvas c, float right, float bottom, int gear) {
         boolean known = gear != DriveSignals.GEAR_UNKNOWN;
@@ -787,7 +788,7 @@ public final class NeonRenderer {
         String num = drive ? String.valueOf(gear) : "";
         float numW = PixelFont.COLS * cell, x0 = right - numW - 6 - 4 * step;
         String[] letters = {"P", "R", "N", "D"};
-        int lit = !known ? -1 : gear == DriveSignals.GEAR_R ? 1 : gear == DriveSignals.GEAR_NEUTRAL ? 2 : drive ? 3 : -1;
+        int lit = !known ? -1 : gear == DriveSignals.GEAR_P ? 0 : gear == DriveSignals.GEAR_R ? 1 : gear == DriveSignals.GEAR_NEUTRAL ? 2 : drive ? 3 : -1;
         for (int i = 0; i < 4; i++) {
             float lx = x0 + i * step;
             boolean on = i == lit;

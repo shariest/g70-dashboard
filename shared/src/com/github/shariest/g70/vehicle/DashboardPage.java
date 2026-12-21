@@ -15,7 +15,11 @@ public final class DashboardPage {
     public static final int G70_APEX=23,CUSTOM=24;
     // Screen IDs are persisted in preferences, drive-mode targets and bit masks.
     // Keep 12 reserved so an update never shifts HUD through Apex onto another page.
-    public static final int ID_LIMIT=CUSTOM+1,COUNT=ID_LIMIT-1,RETRO_VFD=8;
+    /** IDs kept but never offered: 12 (merged into Retro) and, on a Genesis G70, 내 차 (the fork's G70 3D model was
+     *  removed on 2026-12-21; the Veloster N model stays for the original car). */
+    private static final int RETIRED=1<<LEGACY_VFD|(VehicleProfile.active==VehicleProfile.G70?1<<CAR3D:0);
+    public static final int ID_LIMIT=CUSTOM+1,COUNT=ID_LIMIT-Integer.bitCount(RETIRED),RETRO_VFD=8;
+    private static boolean retired(int p){return (RETIRED>>p&1)!=0;}
     /** Strip bounds and tab spacing. The strip's left edge is where the clock's cell ends: wider on the 12-hour clock
      *  (clockCell), so it is not a constant. */
     public static float STRIP_LEFT=92;
@@ -35,7 +39,7 @@ public final class DashboardPage {
     public static final String[] NAMES={"전체 조망","F1","게이지","그래프","퍼포먼스","택시","기록","레이스","람다","타코","네온 드라이브","나이트","","HUD","G 원","워프","드래그","카세트","쇼","서킷","내 차","레트로","에이펙스","G70 에이펙스","커스텀"};
     public static final String[] DESC={"모든 값 한눈에","F1 스타일 계기판","고른 값 게이지","시간 그래프","퍼포먼스 화면","택시 미터기","가속 측정·최고값","변속 표시·공기압·G볼","Λ RPM·속도계","원형 RPM·다운시프트","도트 드라이브 화면",
         "밤용 최소 화면","","전투기 HUD","마찰원·G 꼬리","우주선 워프","드래그 출발 신호·0-100","카세트 덱·VU 미터","출력 곡선·부스트·G 원","서킷 지도·랩 타임","3D 모델·램프·핸들 연동","VFD 등 9종 · 좌우 터치","코너·엔진·타이어","브레이크·액셀 막대·기어","폰에서 보낸 대시보드"};
-    private static final int ALL=((1<<ID_LIMIT)-1)&~(1<<LEGACY_VFD);
+    private static final int ALL=((1<<ID_LIMIT)-1)&~RETIRED;
     /** Display order and hidden mask in use (VehicleDash sets them from preferences). */
     private static int[] order=naturalOrder();
     private static int hidden;
@@ -43,9 +47,9 @@ public final class DashboardPage {
     private static int fav=FAV_DEFAULT,current=OVERVIEW;
     private static int[] tabs=tabs(order,0,FAV_DEFAULT,OVERVIEW);
     private DashboardPage(){}
-    public static int normalize(int page){return page==LEGACY_VFD?RETRO:page>=0&&page<ID_LIMIT?page:OVERVIEW;}
+    public static int normalize(int page){return page==LEGACY_VFD?RETRO:page>=0&&page<ID_LIMIT&&!retired(page)?page:OVERVIEW;}
     /** Consecutive numbers for the screen list, independent of the saved IDs. */
-    public static int number(int page){int p=normalize(page);return p<LEGACY_VFD?p+1:p;}
+    public static int number(int page){int p=normalize(page),n=0;for(int q=0;q<=p;q++)if(!retired(q))n++;return n;}
     public static int width(int page){return WIDTH[normalize(page)];}
     private static boolean btn(float l,float x,float y){return x>=l&&x<=l+BTN_W&&y>=TOP&&y<=BOTTOM;}
     public static boolean language(float x,float y){return btn(LANG_LEFT,x,y);}
@@ -62,13 +66,13 @@ public final class DashboardPage {
         if(o!=null)for(int p:o){
             if(p<0||p>=ID_LIMIT||seen[p])return naturalOrder();
             seen[p]=true;
-            if(p!=LEGACY_VFD)out[n++]=p;
+            if(!retired(p))out[n++]=p;
         }
-        for(int p=0;p<ID_LIMIT;p++)if(p!=LEGACY_VFD&&!seen[p])out[n++]=p;
+        for(int p=0;p<ID_LIMIT;p++)if(!retired(p)&&!seen[p])out[n++]=p;
         return out;
     }
     public static int validHidden(int h){
-        h&=~(1<<LEGACY_VFD);
+        h&=~RETIRED;
         return (h&~ALL)!=0||h==ALL?0:h;
     }
     /** Merge the two former entries once when reading a pre-merge screen order.
@@ -148,7 +152,7 @@ public final class DashboardPage {
      *  the 설정 → 화면 order; hidden screens leave their group and a group with none shown is left out. 기록·택시 and
      *  내 차·네온 share a line. */
     public static final int G_DRIVE=0,G_RACE=1,G_STYLE=2,G_LOG=3,G_CAR=4,GROUPS=5;
-    public static final String[] GROUP_NAMES={"주행 데이터","레이스","스타일","기록·택시","내 차·네온"};
+    public static final String[] GROUP_NAMES={"주행 데이터","레이스","스타일","기록·택시",retired(CAR3D)?"네온 드라이브":"내 차·네온"};
     private static final int[] GROUP_OF=new int[ID_LIMIT];
     static{
         member(G_DRIVE,OVERVIEW,GAUGES,GRAPHS,PERFORMANCE,APEX,G70_APEX);

@@ -1222,7 +1222,8 @@ public class EntryChecks {
  }
 }'''
 
-def render(folder):
+def render(folder, harness=HARNESS):
+    """Compiles the pages with the Java2D doubles and runs harness (a PerformancePreview class) with folder as args[0]."""
     java, javac = java_tools()
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -1269,7 +1270,7 @@ public class BitmapFactory {
                           ('com/github/shariest/g70/vehicle/ShiftBeep.java','package com.github.shariest.g70.vehicle; final class ShiftBeep {static final int LATCH=1,UP=2,TAP=3;}')):   # the cassette keys' sound ids only
             q = root / rel; q.parent.mkdir(parents=True, exist_ok=True); q.write_text(body); sources.append(q)
         p = root / 'PerformancePreview.java'
-        p.write_text(HARNESS)
+        p.write_text(harness)
         sources.append(p)
         sources += [ROOT / 'shared/src/com/github/shariest/g70/vehicle' / (name + '.java') for name in ('Telemetry','PitRenderer','ApexCluster','G70ApexRenderer','Palette','CustomLayout','CustomRenderer','DialArt','TpmsCar','G70Silhouette','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','PerformanceRenderer','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
         sources.append(ROOT / 'shared/src/com/github/shariest/g70/i18n/UiText.java')

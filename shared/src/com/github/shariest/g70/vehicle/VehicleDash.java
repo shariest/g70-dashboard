@@ -234,7 +234,7 @@ public final class VehicleDash extends View implements Runnable {
     private void showNeon(){
         if(!standalone)return;
         try{
-            if(neon==null)neon=new com.github.shariest.g70.neondrive.NeonDrivePage(activity,new Runnable(){public void run(){exitNeon();}},mediaState);   // the track already playing shows at once
+            if(neon==null)neon=new com.github.shariest.g70.neondrive.NeonDrivePage(activity,new Runnable(){public void run(){exitNeon();}},mediaState,VehicleProfile.active==VehicleProfile.G70?DATA:null);   // the track already playing shows at once
             android.view.View v=neon.view();
             if(v.getParent()==null){FrameLayout parent=(FrameLayout)activity.findViewById(android.R.id.content);parent.addView(v,new FrameLayout.LayoutParams(-1,-1));}
             v.bringToFront();neon.start();
@@ -470,8 +470,6 @@ public final class VehicleDash extends View implements Runnable {
     }
     /** My Car: longitudinal and lateral g, km/h and steering angle. Missing values are NaN. */
     public static void carReadings(float[] out,long now){ DATA.carReadings(out,now); }
-    /** Genesis G70: the doors, boot, bonnet and windows the car reports open (Telemetry.BODY_* bits; 0 until a bit is mapped). */
-    public static int carBody(long now){ return DATA.carBody(now); }
     public static void wheels(byte[] data) { DATA.wheels(data,SystemClock.elapsedRealtime()); }
     public static void rearView(int data) { DATA.rearView(data); }
     public static void units(byte[] data) { DATA.units(data,SystemClock.elapsedRealtime()); }
@@ -490,10 +488,6 @@ public final class VehicleDash extends View implements Runnable {
     /** Genesis G70: the saved car paint, for the dashboard and the floating window. */
     public static void loadCarPaint(android.content.Context c){
         try{TpmsCar.paint(c.getSharedPreferences("pit_vehicle_ui",0).getInt("g70_paint",0));}catch(ClassCastException ignored){ }
-    }
-    /** Genesis G70: a paint picked on 내 차, kept for every car drawing. */
-    public static void saveCarPaint(android.content.Context c,int paint){
-        TpmsCar.paint(paint);c.getSharedPreferences("pit_vehicle_ui",0).edit().putInt("g70_paint",TpmsCar.paint()).apply();
     }
     protected void onAttachedToWindow() { super.onAttachedToWindow(); Gps.start(activity.getApplicationContext()); artwork.open();mediaReceiver.start(activity.getApplicationContext()); post(this); }
     protected void onDetachedFromWindow() { Gps.stop();removeCallbacks(this);removeCallbacks(editHold);removeCallbacks(stripHold);touching=false;cellPicker.dismiss();if(floatArt==null)mediaReceiver.stop();artwork.close();super.onDetachedFromWindow(); }

@@ -17,11 +17,15 @@ public final class NeonDrivePage {
 
     public NeonDrivePage(Context context, Runnable onExit) { this(context, onExit, null); }
 
-    /** media: the dashboard's now-playing state (its receiver keeps running while the page is up), or null for an own one. */
-    public NeonDrivePage(Context context, Runnable onExit, com.github.shariest.g70.vehicle.MediaState media) {
+    public NeonDrivePage(Context context, Runnable onExit, com.github.shariest.g70.vehicle.MediaState media) { this(context, onExit, media, null); }
+
+    /** media: the dashboard's now-playing state (its receiver keeps running while the page is up), or null for an own one.
+     *  g70: the dashboard's Telemetry on a Genesis G70, which has no hscand stream for Neon Drive (DriveSignals.follow); null elsewhere. */
+    public NeonDrivePage(Context context, Runnable onExit, com.github.shariest.g70.vehicle.MediaState media, com.github.shariest.g70.vehicle.Telemetry g70) {
         feed = new HscanFeed(signals);
         gear = new GearFeed(context, signals);
-        view = new NeonView(context, signals, HscanFeed.supported(), media);
+        if (g70 != null) signals.follow(g70);
+        view = new NeonView(context, signals, HscanFeed.supported() || g70 != null, media);
         view.setExit(onExit);
     }
     public View view() { return view; }

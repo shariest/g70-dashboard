@@ -254,6 +254,7 @@ final class TilePicker {
             return Tiles.text(fl,Tiles.value(fl,s,stats))+"  "+Tiles.text(fl+1,Tiles.value(fl+1,s,stats))+
                 "  /  "+Tiles.text(fl+2,Tiles.value(fl+2,s,stats))+"  "+Tiles.text(fl+3,Tiles.value(fl+3,s,stats))+" psi";
         }
+        if(id==8)return Tiles.text(8,s,stats);
         float v=Tiles.value(id,s,stats);
         if(Float.isNaN(v))return "—";
         String u=Tiles.unit(id);

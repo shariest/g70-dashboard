@@ -64,7 +64,7 @@ public final class RaceRenderer {
         // SPEED and ACCEL stay full in both modes so they mirror RPM and BRAKE on the left (symmetric pairs).
         cell(c,"SPEED",fmt("%.0f",v(7)),"km/h",RC,TOP,R,184,55,WHITE);
         text(c,mediaOn?"×":"♪",R-10,TOP+20,20,BLUE,Paint.Align.RIGHT);   // tap the SPEED cell to toggle the music panel
-        bar(c,"ACCEL "+fmt("%.0f",pedal)+" %","CALC "+fmt("%.0f",v(Telemetry.POWER))+" PS",RC,R,pedal/100,BLUE,false);
+        bar(c,"ACCEL "+fmt("%.0f",pedal)+" %",Telemetry.noSource(Telemetry.POWER)?"":"CALC "+fmt("%.0f",v(Telemetry.POWER))+" PS",RC,R,pedal/100,BLUE,false);
         if(mediaOn)mediaPanel(c);         // music fills the TPMS/steering area; those two go compact inside it
         else{tires(c);steering(c);}
         trip(c);
@@ -170,6 +170,7 @@ public final class RaceRenderer {
     /** Only live status sources. Each alert keeps its own slot even when several are active. */
     private static final int[] SYSTEMS={Telemetry.TCS,Telemetry.ESC,Telemetry.ABS};
     private void status(Canvas c){
+        if(Telemetry.noSource(Telemetry.TCS)){statusG70(c);return;}
         float w=(R-L-5*4)/6;
         for(int i=0;i<6;i++){
             float l=L+i*(w+4);
@@ -188,6 +189,23 @@ public final class RaceRenderer {
             else name="CALC   "+fmt("%.0f",v(Telemetry.TORQUE))+" N·m";
             box(c,l,56,l+w,80,alert==0?PANEL:alert);
             text(c,name,l+w/2,73,13,alert==0?i<4?MUTED:BLUE:BG,Paint.Align.CENTER);
+        }
+    }
+    /** Genesis G70: no TCS / ESC / ABS state, SOC or calculated torque, so three wider chips: outside air, the lever and
+     *  the brake (as above). */
+    private void statusG70(Canvas c){
+        float w=(R-L-2*4)/3;
+        for(int i=0;i<3;i++){
+            float l=L+i*(w+4);String name;int alert=0;
+            if(i==0)name="OUTSIDE   "+fmt("%.1f",v(Telemetry.AMBIENT))+" °C";
+            else if(i==1)name="LEVER   "+Tiles.text(Telemetry.GEAR_SELECTOR,s,st);
+            else{
+                float brake=v(10);boolean pressed=Telemetry.braking(Float.NaN,brake);
+                name=Float.isNaN(brake)?"BRAKE   —":pressed?"BRAKE   ON":"BRAKE";
+                if(pressed)alert=AMBER;
+            }
+            box(c,l,56,l+w,80,alert==0?PANEL:alert);
+            text(c,name,l+w/2,73,13,alert==0?MUTED:BG,Paint.Align.CENTER);
         }
     }
     private boolean blink(){return (now/BLINK_MS)%2==0;}
@@ -298,7 +316,7 @@ public final class RaceRenderer {
             return;
         }
         float val=Tiles.value(sig,s,st);int lv=Tiles.level(sig,val);
-        cell(c,Tiles.caption(sig),Tiles.text(sig,val),Tiles.unit(sig),l,t,rr,b,26,lv==2?D():lv==1?AMBER:WHITE);
+        cell(c,Tiles.caption(sig),Tiles.text(sig,s,st),Tiles.unit(sig),l,t,rr,b,26,lv==2?D():lv==1?AMBER:WHITE);
     }
     private void driveMode(Canvas c){
         float code=v(Telemetry.DRIVE_MODE);
@@ -381,6 +399,11 @@ public final class RaceRenderer {
         for(int i=0;i<3;i++)if(st.finishedAt[i]!=0&&now-st.finishedAt[i]<8000){boolean record=st.last[i]==st.best[i];
             text(c,run(i)+" km/h   "+Fmt.f("%.2f s",st.last[i])+"   BEST "+Fmt.f("%.2f",st.best[i])+(record?"   ★":""),
                 left,469,14,record?GREEN:WHITE,Paint.Align.CENTER);return;}
+        if(Telemetry.noSource(3)){   // no wheel speeds on this car (G70): the three runs' best times instead
+            StringBuilder b=new StringBuilder();
+            for(int i=0;i<3;i++)b.append(i>0?"      ":"").append(run(i)).append(" km/h   ").append(Float.isNaN(st.best[i])?"READY":Fmt.f("BEST %.2f s",st.best[i]));
+            text(c,b.toString(),left,469,13,MUTED,Paint.Align.CENTER);return;
+        }
         for(int i=0;i<4;i++){
             String wheel=i==0?"FL":i==1?"FR":i==2?"RL":"RR";
             text(c,wheel+"   "+fmt("%.1f",v(3+i))+" km/h",L+w*i+w/2,469,13,WHITE,Paint.Align.CENTER);

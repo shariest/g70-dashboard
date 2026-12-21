@@ -22,7 +22,7 @@ public final class GaugeRenderer {
         if("°C".equals(u))return 160;if("G".equals(u))return 2;if("PS".equals(u)||"hp".equals(u))return 350;
         if("Nm".equals(u)||"N·m".equals(u))return 500;if("kPa".equals(u))return 250;
         if("bar".equals(u))return i==10?100:2.5f;if(i==Telemetry.STEERING)return 540;
-        return i==8?6:100;
+        return i==8?VehicleProfile.active.topGear:100;
     }
     private static String axis(float value){return Fmt.f(value==(int)value?"%.0f":"%.1f",value);}
     private final RectF rect=new RectF();
@@ -62,7 +62,10 @@ public final class GaugeRenderer {
         text(c,unit,cx,149,15,BLUE);
         text(c,axis(lo),cx-62,182,13,MUTED);text(c,axis(hi),cx+62,182,13,MUTED);
     }
+    /** The frame's samples, for the gear card's lever (P / R / N); null in the editor's preview. */
+    private Telemetry.Sample[] frame;
     void draw(Canvas c,Telemetry.Sample[] samples,long now,GaugeLayout layout,DashMotion motion){
+        frame=samples;
         int save=c.save();c.clipRect(0,52,800,480);
         text(c,UiText.t("게이지를 길게 눌러 항목 · 모양 · 위치 편집"),300,71,13,MUTED);
         p.setColor(0xff233b46);rect.set(650,54,788,78);c.drawRoundRect(rect,5,5,p);
@@ -97,13 +100,13 @@ public final class GaugeRenderer {
         number(c,UiText.t(Telemetry.LABELS[i]),126,29,18,222,0xffc5ddeb);
         boolean ok=s.valid&&!Float.isNaN(s.value)&&!Float.isInfinite(s.value);
         float displayed=Telemetry.displayValue(i,s.value);
-        String value=ok?(i==8?Telemetry.gearLabel((int)s.value):Fmt.f("rpm".equals(u)||"km/h".equals(u)?"%.0f":"G".equals(u)?"%+.2f":i==Telemetry.STEERING?"%+.1f":"%.1f",displayed)):"—";
+        String value=i==8&&frame!=null?Tiles.text(8,frame,null):ok?(i==8?Telemetry.gearLabel((int)s.value):Fmt.f("rpm".equals(u)||"km/h".equals(u)?"%.0f":"G".equals(u)?"%+.2f":i==Telemetry.STEERING?"%+.1f":"%.1f",displayed)):"—";
         float lo=min(i,u),hi=max(i,u);
         float f=ok?Math.max(0,Math.min(1,(displayed-lo)/(hi-lo))):Float.NaN;
         if(style!=2)f=motion.gauge(i,f,now);
         if(style==0)dial(c,f,lo,hi,value,u);
         else{
-            DialArt.label(c,value,126,style==1?103:126,style==1?63:78,Theme.current().map(ok?WHITE:MUTED),214);
+            DialArt.label(c,value,126,style==1?103:126,style==1?63:78,Theme.current().map(ok||!"—".equals(value)?WHITE:MUTED),214);
             text(c,u,126,style==1?127:163,18,BLUE);
             if(style==1){
                 for(int j=0;j<32;j++){

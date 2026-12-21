@@ -114,7 +114,7 @@ abstract class FormulaDisplay extends ClusterKit {
         String suffix=Tiles.unit(key);
         String caption=Tiles.caption(key);
         DialArt.label(c,caption,x,287,13,MU,w-8);
-        DialArt.label(c,Tiles.text(key,reading)+(suffix.length()>0?" "+suffix:""),x,320,
+        DialArt.label(c,Tiles.text(key,s,st)+(suffix.length()>0?" "+suffix:""),x,320,
             media?24:30,ink,w-10);
         c.restore();
     }
@@ -380,7 +380,7 @@ abstract class FormulaDisplay extends ClusterKit {
         float value=Tiles.value(id,s,st);
         int ink=readingColor(id,value,text);
         String unit=Tiles.unit(id);
-        String number=Tiles.text(id,value);
+        String number=Tiles.text(id,s,st);
         String label=id==9?"THROTTLE":Tiles.caption(id);
         if(tyres){
             DialArt.label(c,label,cx,y+23,15,title,w-8);

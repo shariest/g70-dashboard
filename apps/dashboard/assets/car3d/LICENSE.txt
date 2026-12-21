@@ -14,7 +14,3 @@ Generated using scripts/car3d_motion.mjs, with the painted body vertices locked 
 This adaptation is likewise licensed under CC BY-NC-SA 4.0: credit the author, no commercial use, share alike.
 It is not covered by the repository's MIT licence. Hyundai and Veloster N are trademarks of their owner; this is an
 unofficial model.
-
-g70.bin, g70_lamp_base.png and g70_lamp_glow.png are not part of that model or its adaptation. They are the fork's own
-Genesis G70 model, generated in code by scripts/car3d_g70.py from the car's published size, with no third-party
-model, photo or logo, and are under the repository's MIT licence. Unofficial; Genesis is a trademark of its owner.

@@ -67,7 +67,7 @@ final class NeonView extends View implements Runnable {
         clockOn = prefs.getBoolean("clock", true);
         model.setDemoForced(prefs.getBoolean("demo", false));
         paint = Math.max(0, Math.min(CarPaint.COUNT - 1, prefs.getInt("paint", 0)));
-        renderer.setGearMode(prefs.getInt("gearmode", prefs.getBoolean("dct8", false) ? NeonRenderer.GEARS_DCT : NeonRenderer.GEARS_MANUAL));
+        renderer.setGearMode(prefs.getInt("gearmode", prefs.getBoolean("dct8", false) || signals.follows() ? NeonRenderer.GEARS_DCT : NeonRenderer.GEARS_MANUAL));   // the G70's 8-speed automatic: P R N D
         model.setEightSpeed(renderer.gearMode() == NeonRenderer.GEARS_DCT);
         renderer.setMediaOn(prefs.getBoolean("media", true));
         renderer.setTripOn(prefs.getBoolean("trip", true));

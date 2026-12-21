@@ -110,6 +110,15 @@ public final class Tiles {
     public static int dpfLead(float soot,float trigger,float dp){
         return !Float.isNaN(soot)?Telemetry.DPF_SOOT:!Float.isNaN(trigger)?Telemetry.DPF_TRIGGER:!Float.isNaN(dp)?Telemetry.DPF_DP:Telemetry.DPF_TRIGGER;
     }
+    /** text(s, value(s, ...)), except the gear: it also reads the lever (P / R / N), as on Performance. */
+    public static String text(int s,Telemetry.Sample[] samples,DriveStats st){
+        if(s!=8)return text(s,value(s,samples,st));
+        return Telemetry.gearText(reading(samples,8),reading(samples,Telemetry.GEAR_SELECTOR),VehicleProfile.active);
+    }
+    private static float reading(Telemetry.Sample[] samples,int s){
+        Telemetry.Sample k=samples!=null&&s<samples.length?samples[s]:null;
+        return k!=null&&k.valid&&!Float.isNaN(k.value)&&!Float.isInfinite(k.value)?k.value:Float.NaN;
+    }
     public static String text(int s,float v){
         if(Float.isNaN(v))return "—";
         if(s<TIRES){String w=Telemetry.label(s,v);if(w!=null)return w;}
